@@ -92,15 +92,29 @@ import Stop from 'react-native-svg/src/elements/Stop';
 
 ### Packages with a map
 
-| Package | Versions |
-| --- | --- |
-| [`react-native-svg`](https://github.com/software-mansion/react-native-svg) | `15.0.0` and newer |
+| Package | Versions | Rewritten paths |
+| --- | --- | --- |
+| [`react-native-svg`](https://github.com/software-mansion/react-native-svg) | `15.0.0`+ | `src/...` |
+| [`react-native-reanimated`](https://github.com/software-mansion/react-native-reanimated) | `4.0.0`+ | `src/...` |
+| [`react-native-gesture-handler`](https://github.com/software-mansion/react-native-gesture-handler) | `2.0.0`+ | `src/...` |
+| [`react-native-screens`](https://github.com/software-mansion/react-native-screens) | `4.0.0`+ | `src/...` |
+| [`react-native-skia`](https://github.com/wcandillon/react-native-skia) | `3.0.0`+ | `src/...` |
+| [`react-native-keyboard-controller`](https://github.com/kirillzyusko/react-native-keyboard-controller) | `1.20.0`+ | `src/...` |
+| [`react-native-notify-kit`](https://www.npmjs.com/package/react-native-notify-kit) | `10.0.0`+ | `src/...` |
+| [`@gorhom/bottom-sheet`](https://github.com/gorhom/react-native-bottom-sheet) | `5.0.0`+ | `src/...` |
+| [`@sentry/core`](https://github.com/getsentry/sentry-javascript) | `10.0.0`+ | `build/esm/...` |
+| [`@sentry/react-native`](https://github.com/getsentry/sentry-react-native) | `7.0.0`+ | `dist/js/...` |
+
+Add the ones you use to `packages`. The deep paths of the `@sentry/*` packages aren't listed in their [`exports`](https://nodejs.org/api/packages.html#exports) field, so Metro needs package exports off (or a `resolveRequest` that allows them) to resolve them.
+
+> [!WARNING]
+> A direct import skips everything the package's entry file does when it is loaded. For some of these packages that is **setup code**: `react-native-reanimated` (`initializeReanimatedModule`), `react-native-gesture-handler` (`initialize()` starts the native event receiver), `react-native-skia` (`NativeSetup`) and `react-native-screens` (`NativeScreensModule`). If nothing else in your app loads the package root, that setup never runs. Keep one plain `import 'react-native-reanimated'`-style import (or an import the plugin can't rewrite) in your app's entry file, and test on a device after enabling these.
 
 Like `react-native`, these ship a map per version. The version is read from the **installed** package, so there is nothing to configure: an unknown version falls back to the closest older map (a `15.99.0` install uses the `15.16.2` map). A version older than the first map (`< 15.0.0` for `react-native-svg`) throws a build error.
 
 ### Any other package
 
-A package without a shipped map is resolved from the **installed** package instead: the plugin picks its entry file like Metro does (`react-native`, then `module`, then `main` of its `package.json`) and follows the re-exports (`export * from`, `export { default as X } from`, `import X from '...'; export { X }`, ...) to the file that defines each name. Only the files on the way to the names you import are parsed, once per process. A package that isn't installed, or whose entry has no ES module exports (a CommonJS-only build), throws a build error instead of silently doing nothing.
+A package without a shipped map is resolved from the **installed** package instead: the plugin picks its entry file from the package's `package.json` (`exports["."]`, then `react-native`, `module` and `main`; unlike Metro it prefers `module`, so it can read an ES build when `main` is CommonJS) and follows the re-exports (`export * from`, `export { default as X } from`, `import X from '...'; export { X }`, ...) to the file that defines each name. Only the files on the way to the names you import are parsed, once per process. A package that isn't installed, or whose entry has no ES module exports (a CommonJS-only build), throws a build error instead of silently doing nothing.
 
 ### What gets rewritten
 
@@ -144,8 +158,8 @@ A package without a shipped map is resolved from the **installed** package inste
 
 Each map lives in two shapes:
 
-- [`maps/<package>/<version>.json`](maps) — one pretty-printed file per package version (`react-native` from 0.70.0, `react-native-svg` from 15.0.0). This is the committed source of truth, so adding a version stays a small reviewable diff.
-- `maps.json` — all packages and versions folded into one file with version ranges and interned values (≈22 KB vs ≈1 MB). Generated automatically before tests and before packing, gitignored, and the only map that ships.
+- [`maps/<package>/<version>.json`](maps) — one pretty-printed file per package version (`maps/@scope/<name>/` for scoped packages). This is the committed source of truth, so adding a version stays a small reviewable diff.
+- `maps.json` — all packages and versions folded into one file with version ranges and interned values (≈140 KB for everything). Generated automatically before tests and before packing, gitignored, and the only map that ships.
 
 ```bash
 yarn generate-maps                          # all packages, all versions -> maps/<package>/*.json
@@ -155,7 +169,19 @@ yarn generate-maps 0.88.1                   # bare versions are react-native ver
 yarn build-maps                             # fold maps/**/*.json -> maps.json (also runs on test/prepack)
 ```
 
-`react-native` maps are read from the lazy getters of `react-native/index.js`. `react-native-svg` maps are generated by downloading each published tarball and running the same resolver the plugin uses for unmapped packages over every name the entry exports (needs `tar`).
+`react-native` maps are read from the lazy getters of `react-native/index.js`. Every other package's maps are generated by downloading each published tarball and running the same resolver the plugin uses for unmapped packages over every name the entry exports (needs `tar`).
+
+To add a package, create `scripts/packages/<name>.js` (`/` in a scoped name becomes `__`) and run `yarn generate-maps <name>`:
+
+```js
+module.exports = {
+  name: '@scope/pkg',
+  minVersion: '1.0.0',          // first stable release to support
+  extract: ['src'],             // tarball folders to extract (default: src)
+  entry: 'src/index.ts',        // entry file, when package.json points at a build
+  ignoreExports: true,          // paths are file locations, ignoring `exports`
+};
+```
 
 ## License
 

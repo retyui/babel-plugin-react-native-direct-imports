@@ -1,0 +1,242 @@
+{
+  "BaseButton": [
+    "src/v3/components/GestureButtons",
+    "BaseButton"
+  ],
+  "BorderlessButton": [
+    "src/v3/components/GestureButtons",
+    "BorderlessButton"
+  ],
+  "Directions": [
+    "src/Directions",
+    "Directions"
+  ],
+  "FlatList": [
+    "src/v3/components/GestureComponents",
+    "FlatList"
+  ],
+  "FlingGestureHandler": [
+    "src/handlers/FlingGestureHandler",
+    "FlingGestureHandler"
+  ],
+  "ForceTouchGestureHandler": [
+    "src/handlers/ForceTouchGestureHandler",
+    "ForceTouchGestureHandler"
+  ],
+  "Gesture": [
+    "src/handlers/gestures/gestureObjects",
+    "GestureObjects"
+  ],
+  "GestureDetector": [
+    "src/v3/detectors/GestureDetector",
+    "GestureDetector"
+  ],
+  "GestureDetectorType": [
+    "src/v3/detectors/common",
+    "GestureDetectorType"
+  ],
+  "GestureHandlerRootView": [
+    "src/components/GestureHandlerRootView",
+    "default"
+  ],
+  "GestureStateManager": [
+    "src/v3/gestureStateManager",
+    "GestureStateManager"
+  ],
+  "HoverEffect": [
+    "src/handlers/gestures/hoverGesture",
+    "HoverEffect"
+  ],
+  "InterceptingGestureDetector": [
+    "src/v3/detectors/VirtualDetector/InterceptingGestureDetector",
+    "InterceptingGestureDetector"
+  ],
+  "LegacyBaseButton": [
+    "src/components/GestureButtons",
+    "LegacyBaseButton"
+  ],
+  "LegacyBorderlessButton": [
+    "src/components/GestureButtons",
+    "LegacyBorderlessButton"
+  ],
+  "LegacyDrawerLayoutAndroid": [
+    "src/components/GestureComponents",
+    "LegacyDrawerLayoutAndroid"
+  ],
+  "LegacyFlatList": [
+    "src/components/GestureComponents",
+    "LegacyFlatList"
+  ],
+  "LegacyPressable": [
+    "src/components/Pressable/Pressable",
+    "default"
+  ],
+  "LegacyRawButton": [
+    "src/components/GestureButtons",
+    "LegacyRawButton"
+  ],
+  "LegacyRectButton": [
+    "src/components/GestureButtons",
+    "LegacyRectButton"
+  ],
+  "LegacyRefreshControl": [
+    "src/components/GestureComponents",
+    "LegacyRefreshControl"
+  ],
+  "LegacyScrollView": [
+    "src/components/GestureComponents",
+    "LegacyScrollView"
+  ],
+  "LegacySwitch": [
+    "src/components/GestureComponents",
+    "LegacySwitch"
+  ],
+  "LegacyText": [
+    "src/components/Text",
+    "LegacyText"
+  ],
+  "LegacyTextInput": [
+    "src/components/GestureComponents",
+    "LegacyTextInput"
+  ],
+  "LongPressGestureHandler": [
+    "src/handlers/LongPressGestureHandler",
+    "LongPressGestureHandler"
+  ],
+  "MouseButton": [
+    "src/handlers/gestureHandlerCommon",
+    "MouseButton"
+  ],
+  "NativeViewGestureHandler": [
+    "src/handlers/NativeViewGestureHandler",
+    "NativeViewGestureHandler"
+  ],
+  "PanGestureHandler": [
+    "src/handlers/PanGestureHandler",
+    "PanGestureHandler"
+  ],
+  "PinchGestureHandler": [
+    "src/handlers/PinchGestureHandler",
+    "PinchGestureHandler"
+  ],
+  "PointerType": [
+    "src/PointerType",
+    "PointerType"
+  ],
+  "Pressable": [
+    "src/v3/components/Pressable",
+    "default"
+  ],
+  "RawButton": [
+    "src/v3/components/GestureButtons",
+    "RawButton"
+  ],
+  "RectButton": [
+    "src/v3/components/GestureButtons",
+    "RectButton"
+  ],
+  "RefreshControl": [
+    "src/v3/components/GestureComponents",
+    "RefreshControl"
+  ],
+  "RotationGestureHandler": [
+    "src/handlers/RotationGestureHandler",
+    "RotationGestureHandler"
+  ],
+  "ScrollView": [
+    "src/v3/components/GestureComponents",
+    "ScrollView"
+  ],
+  "State": [
+    "src/State",
+    "State"
+  ],
+  "Switch": [
+    "src/v3/components/GestureComponents",
+    "Switch"
+  ],
+  "TapGestureHandler": [
+    "src/handlers/TapGestureHandler",
+    "TapGestureHandler"
+  ],
+  "TextInput": [
+    "src/v3/components/GestureComponents",
+    "TextInput"
+  ],
+  "Touchable": [
+    "src/v3/components/Touchable/Touchable",
+    "Touchable"
+  ],
+  "TouchableHighlight": [
+    "src/components/touchables/TouchableHighlight",
+    "default"
+  ],
+  "TouchableNativeFeedback": [
+    "src/components/touchables/TouchableNativeFeedback",
+    "default"
+  ],
+  "TouchableOpacity": [
+    "src/components/touchables/TouchableOpacity",
+    "default"
+  ],
+  "TouchableWithoutFeedback": [
+    "src/components/touchables/TouchableWithoutFeedback",
+    "default"
+  ],
+  "VirtualGestureDetector": [
+    "src/v3/detectors/VirtualDetector/VirtualDetector",
+    "VirtualDetector"
+  ],
+  "legacy_createNativeWrapper": [
+    "src/handlers/createNativeWrapper",
+    "default"
+  ],
+  "useCompetingGestures": [
+    "src/v3/hooks/composition/useCompetingGestures",
+    "useCompetingGestures"
+  ],
+  "useExclusiveGestures": [
+    "src/v3/hooks/composition/useExclusiveGestures",
+    "useExclusiveGestures"
+  ],
+  "useFlingGesture": [
+    "src/v3/hooks/gestures/fling/useFlingGesture",
+    "useFlingGesture"
+  ],
+  "useHoverGesture": [
+    "src/v3/hooks/gestures/hover/useHoverGesture",
+    "useHoverGesture"
+  ],
+  "useLongPressGesture": [
+    "src/v3/hooks/gestures/longPress/useLongPressGesture",
+    "useLongPressGesture"
+  ],
+  "useManualGesture": [
+    "src/v3/hooks/gestures/manual/useManualGesture",
+    "useManualGesture"
+  ],
+  "useNativeGesture": [
+    "src/v3/hooks/gestures/native/useNativeGesture",
+    "useNativeGesture"
+  ],
+  "usePanGesture": [
+    "src/v3/hooks/gestures/pan/usePanGesture",
+    "usePanGesture"
+  ],
+  "usePinchGesture": [
+    "src/v3/hooks/gestures/pinch/usePinchGesture",
+    "usePinchGesture"
+  ],
+  "useRotationGesture": [
+    "src/v3/hooks/gestures/rotation/useRotationGesture",
+    "useRotationGesture"
+  ],
+  "useSimultaneousGestures": [
+    "src/v3/hooks/composition/useSimultaneousGestures",
+    "useSimultaneousGestures"
+  ],
+  "useTapGesture": [
+    "src/v3/hooks/gestures/tap/useTapGesture",
+    "useTapGesture"
+  ]
+}

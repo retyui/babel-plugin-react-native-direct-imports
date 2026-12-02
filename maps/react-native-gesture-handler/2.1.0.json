@@ -1,0 +1,178 @@
+{
+  "BaseButton": [
+    "src/components/GestureButtons",
+    "BaseButton"
+  ],
+  "BorderlessButton": [
+    "src/components/GestureButtons",
+    "BorderlessButton"
+  ],
+  "ComposedGesture": [
+    "src/handlers/gestures/gestureComposition",
+    "ComposedGestureType"
+  ],
+  "Directions": [
+    "src/Directions",
+    "Directions"
+  ],
+  "DrawerLayout": [
+    "src/components/DrawerLayout",
+    "default"
+  ],
+  "DrawerLayoutAndroid": [
+    "src/components/GestureComponents",
+    "DrawerLayoutAndroid"
+  ],
+  "ExclusiveGesture": [
+    "src/handlers/gestures/gestureComposition",
+    "ExclusiveGestureType"
+  ],
+  "FlatList": [
+    "src/components/GestureComponents",
+    "FlatList"
+  ],
+  "FlingGesture": [
+    "src/handlers/gestures/flingGesture",
+    "FlingGestureType"
+  ],
+  "FlingGestureHandler": [
+    "src/handlers/FlingGestureHandler",
+    "FlingGestureHandler"
+  ],
+  "ForceTouchGesture": [
+    "src/handlers/gestures/forceTouchGesture",
+    "ForceTouchGestureType"
+  ],
+  "ForceTouchGestureHandler": [
+    "src/handlers/ForceTouchGestureHandler",
+    "ForceTouchGestureHandler"
+  ],
+  "Gesture": [
+    "src/handlers/gestures/gestureObjects",
+    "GestureObjects"
+  ],
+  "GestureDetector": [
+    "src/handlers/gestures/GestureDetector",
+    "GestureDetector"
+  ],
+  "GestureHandlerRootView": [
+    "src/GestureHandlerRootView",
+    "default"
+  ],
+  "GestureStateManager": [
+    "src/handlers/gestures/gestureStateManager",
+    "GestureStateManagerType"
+  ],
+  "LongPressGesture": [
+    "src/handlers/gestures/longPressGesture",
+    "LongPressGestureType"
+  ],
+  "LongPressGestureHandler": [
+    "src/handlers/LongPressGestureHandler",
+    "LongPressGestureHandler"
+  ],
+  "ManualGesture": [
+    "src/handlers/gestures/manualGesture",
+    "ManualGestureType"
+  ],
+  "NativeGesture": [
+    "src/handlers/gestures/nativeGesture",
+    "NativeGestureType"
+  ],
+  "NativeViewGestureHandler": [
+    "src/handlers/NativeViewGestureHandler",
+    "NativeViewGestureHandler"
+  ],
+  "PanGesture": [
+    "src/handlers/gestures/panGesture",
+    "PanGestureType"
+  ],
+  "PanGestureHandler": [
+    "src/handlers/PanGestureHandler",
+    "PanGestureHandler"
+  ],
+  "PinchGesture": [
+    "src/handlers/gestures/pinchGesture",
+    "PinchGestureType"
+  ],
+  "PinchGestureHandler": [
+    "src/handlers/PinchGestureHandler",
+    "PinchGestureHandler"
+  ],
+  "RaceGesture": [
+    "src/handlers/gestures/gestureComposition",
+    "RaceGestureType"
+  ],
+  "RawButton": [
+    "src/components/GestureButtons",
+    "RawButton"
+  ],
+  "RectButton": [
+    "src/components/GestureButtons",
+    "RectButton"
+  ],
+  "RotationGesture": [
+    "src/handlers/gestures/rotationGesture",
+    "RotationGestureType"
+  ],
+  "RotationGestureHandler": [
+    "src/handlers/RotationGestureHandler",
+    "RotationGestureHandler"
+  ],
+  "ScrollView": [
+    "src/components/GestureComponents",
+    "ScrollView"
+  ],
+  "SimultaneousGesture": [
+    "src/handlers/gestures/gestureComposition",
+    "SimultaneousGestureType"
+  ],
+  "State": [
+    "src/State",
+    "State"
+  ],
+  "Swipeable": [
+    "src/components/Swipeable",
+    "default"
+  ],
+  "Switch": [
+    "src/components/GestureComponents",
+    "Switch"
+  ],
+  "TapGesture": [
+    "src/handlers/gestures/tapGesture",
+    "TapGestureType"
+  ],
+  "TapGestureHandler": [
+    "src/handlers/TapGestureHandler",
+    "TapGestureHandler"
+  ],
+  "TextInput": [
+    "src/components/GestureComponents",
+    "TextInput"
+  ],
+  "TouchableHighlight": [
+    "src/components/touchables/TouchableHighlight",
+    "default"
+  ],
+  "TouchableNativeFeedback": [
+    "src/components/touchables/TouchableNativeFeedback",
+    "default"
+  ],
+  "TouchableOpacity": [
+    "src/components/touchables/TouchableOpacity",
+    "default"
+  ],
+  "TouchableWithoutFeedback": [
+    "src/components/touchables/TouchableWithoutFeedback",
+    "default"
+  ],
+  "createNativeWrapper": [
+    "src/handlers/createNativeWrapper",
+    "default"
+  ],
+  "gestureHandlerRootHOC": [
+    "src/gestureHandlerRootHOC",
+    "default"
+  ]
+}

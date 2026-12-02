@@ -183,7 +183,12 @@ const isTypeOnly = (node) =>
   node.importKind === 'typeof' ||
   node.exportKind === 'type';
 
-const createPackageResolver = ({ types: t, parseSync }) => {
+// `options` (used by the map generator, not at runtime):
+//   entry         - entry file relative to the package root, instead of the
+//                   one `package.json` points at
+//   ignoreExports - ignore the `exports` field: paths are file locations, for
+//                   packages whose deep paths are meant to be imported anyway
+const createPackageResolver = ({ types: t, parseSync }, options = {}) => {
   const nameOf = (node) => (t.isIdentifier(node) ? node.name : node.value);
 
   const analyses = new Map();
@@ -353,8 +358,11 @@ const createPackageResolver = ({ types: t, parseSync }) => {
     const manifest = JSON.parse(
       fs.readFileSync(nodePath.join(root, 'package.json'), 'utf8'),
     );
-    const exportsMap = normalizeExports(manifest.exports);
+    const exportsMap = options.ignoreExports
+      ? null
+      : normalizeExports(manifest.exports);
     const field =
+      options.entry ??
       (exportsMap && pickTarget(exportsMap['.'])) ??
       ENTRY_FIELDS.map((key) => manifest[key]).find(
         (value) => typeof value === 'string',

@@ -1,0 +1,150 @@
+{
+  "BaseButton": [
+    "src/components/GestureButtons",
+    "BaseButton"
+  ],
+  "BorderlessButton": [
+    "src/components/GestureButtons",
+    "BorderlessButton"
+  ],
+  "Directions": [
+    "src/Directions",
+    "Directions"
+  ],
+  "DrawerLayout": [
+    "src/components/DrawerLayout",
+    "default"
+  ],
+  "DrawerLayoutAndroid": [
+    "src/components/GestureComponents",
+    "DrawerLayoutAndroid"
+  ],
+  "FlatList": [
+    "src/components/GestureComponents",
+    "FlatList"
+  ],
+  "FlingGestureHandler": [
+    "src/handlers/FlingGestureHandler",
+    "FlingGestureHandler"
+  ],
+  "ForceTouchGestureHandler": [
+    "src/handlers/ForceTouchGestureHandler",
+    "ForceTouchGestureHandler"
+  ],
+  "Gesture": [
+    "src/handlers/gestures/gestureObjects",
+    "GestureObjects"
+  ],
+  "GestureDetector": [
+    "src/handlers/gestures/GestureDetector",
+    "GestureDetector"
+  ],
+  "GestureHandlerRootView": [
+    "src/components/GestureHandlerRootView",
+    "default"
+  ],
+  "HoverEffect": [
+    "src/handlers/gestures/hoverGesture",
+    "HoverEffect"
+  ],
+  "LongPressGestureHandler": [
+    "src/handlers/LongPressGestureHandler",
+    "LongPressGestureHandler"
+  ],
+  "MouseButton": [
+    "src/handlers/gestureHandlerCommon",
+    "MouseButton"
+  ],
+  "NativeViewGestureHandler": [
+    "src/handlers/NativeViewGestureHandler",
+    "NativeViewGestureHandler"
+  ],
+  "PanGestureHandler": [
+    "src/handlers/PanGestureHandler",
+    "PanGestureHandler"
+  ],
+  "PinchGestureHandler": [
+    "src/handlers/PinchGestureHandler",
+    "PinchGestureHandler"
+  ],
+  "PointerType": [
+    "src/PointerType",
+    "PointerType"
+  ],
+  "PureNativeButton": [
+    "src/components/GestureHandlerButton",
+    "default"
+  ],
+  "RawButton": [
+    "src/components/GestureButtons",
+    "RawButton"
+  ],
+  "RectButton": [
+    "src/components/GestureButtons",
+    "RectButton"
+  ],
+  "RefreshControl": [
+    "src/components/GestureComponents",
+    "RefreshControl"
+  ],
+  "RotationGestureHandler": [
+    "src/handlers/RotationGestureHandler",
+    "RotationGestureHandler"
+  ],
+  "ScrollView": [
+    "src/components/GestureComponents",
+    "ScrollView"
+  ],
+  "State": [
+    "src/State",
+    "State"
+  ],
+  "Swipeable": [
+    "src/components/Swipeable",
+    "default"
+  ],
+  "Switch": [
+    "src/components/GestureComponents",
+    "Switch"
+  ],
+  "TapGestureHandler": [
+    "src/handlers/TapGestureHandler",
+    "TapGestureHandler"
+  ],
+  "TextInput": [
+    "src/components/GestureComponents",
+    "TextInput"
+  ],
+  "TouchableHighlight": [
+    "src/components/touchables/TouchableHighlight",
+    "default"
+  ],
+  "TouchableNativeFeedback": [
+    "src/components/touchables/TouchableNativeFeedback",
+    "default"
+  ],
+  "TouchableOpacity": [
+    "src/components/touchables/TouchableOpacity",
+    "default"
+  ],
+  "TouchableWithoutFeedback": [
+    "src/components/touchables/TouchableWithoutFeedback",
+    "default"
+  ],
+  "createNativeWrapper": [
+    "src/handlers/createNativeWrapper",
+    "default"
+  ],
+  "enableExperimentalWebImplementation": [
+    "src/EnableNewWebImplementation",
+    "enableExperimentalWebImplementation"
+  ],
+  "enableLegacyWebImplementation": [
+    "src/EnableNewWebImplementation",
+    "enableLegacyWebImplementation"
+  ],
+  "gestureHandlerRootHOC": [
+    "src/components/gestureHandlerRootHOC",
+    "default"
+  ]
+}

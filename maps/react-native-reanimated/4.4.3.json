@@ -1,0 +1,750 @@
+{
+  "BaseAnimationBuilder": [
+    "src/layoutReanimation/animationBuilder/BaseAnimationBuilder",
+    "BaseAnimationBuilder"
+  ],
+  "BounceIn": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceIn"
+  ],
+  "BounceInDown": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceInDown"
+  ],
+  "BounceInLeft": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceInLeft"
+  ],
+  "BounceInRight": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceInRight"
+  ],
+  "BounceInUp": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceInUp"
+  ],
+  "BounceOut": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceOut"
+  ],
+  "BounceOutDown": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceOutDown"
+  ],
+  "BounceOutLeft": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceOutLeft"
+  ],
+  "BounceOutRight": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceOutRight"
+  ],
+  "BounceOutUp": [
+    "src/layoutReanimation/defaultAnimations/Bounce",
+    "BounceOutUp"
+  ],
+  "ComplexAnimationBuilder": [
+    "src/layoutReanimation/animationBuilder/ComplexAnimationBuilder",
+    "ComplexAnimationBuilder"
+  ],
+  "CurvedTransition": [
+    "src/layoutReanimation/defaultTransitions/CurvedTransition",
+    "CurvedTransition"
+  ],
+  "DynamicColorIOS": [
+    "src/common/style/processors/colors",
+    "DynamicColorIOS"
+  ],
+  "Easing": [
+    "src/Easing",
+    "Easing"
+  ],
+  "EntryExitTransition": [
+    "src/layoutReanimation/defaultTransitions/EntryExitTransition",
+    "EntryExitTransition"
+  ],
+  "Extrapolate": [
+    "src/interpolateColor",
+    "Extrapolate"
+  ],
+  "Extrapolation": [
+    "src/interpolation",
+    "Extrapolation"
+  ],
+  "FadeIn": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeIn"
+  ],
+  "FadeInDown": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeInDown"
+  ],
+  "FadeInLeft": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeInLeft"
+  ],
+  "FadeInRight": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeInRight"
+  ],
+  "FadeInUp": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeInUp"
+  ],
+  "FadeOut": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeOut"
+  ],
+  "FadeOutDown": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeOutDown"
+  ],
+  "FadeOutLeft": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeOutLeft"
+  ],
+  "FadeOutRight": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeOutRight"
+  ],
+  "FadeOutUp": [
+    "src/layoutReanimation/defaultAnimations/Fade",
+    "FadeOutUp"
+  ],
+  "FadingTransition": [
+    "src/layoutReanimation/defaultTransitions/FadingTransition",
+    "FadingTransition"
+  ],
+  "FlipInEasyX": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipInEasyX"
+  ],
+  "FlipInEasyY": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipInEasyY"
+  ],
+  "FlipInXDown": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipInXDown"
+  ],
+  "FlipInXUp": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipInXUp"
+  ],
+  "FlipInYLeft": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipInYLeft"
+  ],
+  "FlipInYRight": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipInYRight"
+  ],
+  "FlipOutEasyX": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipOutEasyX"
+  ],
+  "FlipOutEasyY": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipOutEasyY"
+  ],
+  "FlipOutXDown": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipOutXDown"
+  ],
+  "FlipOutXUp": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipOutXUp"
+  ],
+  "FlipOutYLeft": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipOutYLeft"
+  ],
+  "FlipOutYRight": [
+    "src/layoutReanimation/defaultAnimations/Flip",
+    "FlipOutYRight"
+  ],
+  "GentleSpringConfig": [
+    "src/animation/spring/springConfigs",
+    "GentleSpringConfig"
+  ],
+  "GentleSpringConfigWithDuration": [
+    "src/animation/spring/springConfigs",
+    "GentleSpringConfigWithDuration"
+  ],
+  "IOSReferenceFrame": [
+    "src/commonTypes",
+    "IOSReferenceFrame"
+  ],
+  "InterfaceOrientation": [
+    "src/commonTypes",
+    "InterfaceOrientation"
+  ],
+  "JumpingTransition": [
+    "src/layoutReanimation/defaultTransitions/JumpingTransition",
+    "JumpingTransition"
+  ],
+  "KeyboardState": [
+    "src/commonTypes",
+    "KeyboardState"
+  ],
+  "Keyframe": [
+    "src/layoutReanimation/animationBuilder/Keyframe",
+    "Keyframe"
+  ],
+  "Layout": [
+    "src/layoutReanimation/defaultTransitions/LinearTransition",
+    "Layout"
+  ],
+  "LayoutAnimationConfig": [
+    "src/component/LayoutAnimationConfig",
+    "LayoutAnimationConfig"
+  ],
+  "LightSpeedInLeft": [
+    "src/layoutReanimation/defaultAnimations/Lightspeed",
+    "LightSpeedInLeft"
+  ],
+  "LightSpeedInRight": [
+    "src/layoutReanimation/defaultAnimations/Lightspeed",
+    "LightSpeedInRight"
+  ],
+  "LightSpeedOutLeft": [
+    "src/layoutReanimation/defaultAnimations/Lightspeed",
+    "LightSpeedOutLeft"
+  ],
+  "LightSpeedOutRight": [
+    "src/layoutReanimation/defaultAnimations/Lightspeed",
+    "LightSpeedOutRight"
+  ],
+  "LinearTransition": [
+    "src/layoutReanimation/defaultTransitions/LinearTransition",
+    "LinearTransition"
+  ],
+  "NativeEventsManager": [
+    "src/createAnimatedComponent/NativeEventsManager",
+    "NativeEventsManager"
+  ],
+  "PerformanceMonitor": [
+    "src/component/PerformanceMonitor",
+    "PerformanceMonitor"
+  ],
+  "PinwheelIn": [
+    "src/layoutReanimation/defaultAnimations/Pinwheel",
+    "PinwheelIn"
+  ],
+  "PinwheelOut": [
+    "src/layoutReanimation/defaultAnimations/Pinwheel",
+    "PinwheelOut"
+  ],
+  "PlatformColor": [
+    "src/common/style/processors/colors",
+    "PlatformColor"
+  ],
+  "Reanimated3DefaultSpringConfig": [
+    "src/animation/spring/springConfigs",
+    "Reanimated3DefaultSpringConfig"
+  ],
+  "Reanimated3DefaultSpringConfigWithDuration": [
+    "src/animation/spring/springConfigs",
+    "Reanimated3DefaultSpringConfigWithDuration"
+  ],
+  "ReanimatedLogLevel": [
+    "src/common/logger",
+    "ReanimatedLogLevel"
+  ],
+  "ReduceMotion": [
+    "src/commonTypes",
+    "ReduceMotion"
+  ],
+  "ReducedMotionConfig": [
+    "src/component/ReducedMotionConfig",
+    "ReducedMotionConfig"
+  ],
+  "RollInLeft": [
+    "src/layoutReanimation/defaultAnimations/Roll",
+    "RollInLeft"
+  ],
+  "RollInRight": [
+    "src/layoutReanimation/defaultAnimations/Roll",
+    "RollInRight"
+  ],
+  "RollOutLeft": [
+    "src/layoutReanimation/defaultAnimations/Roll",
+    "RollOutLeft"
+  ],
+  "RollOutRight": [
+    "src/layoutReanimation/defaultAnimations/Roll",
+    "RollOutRight"
+  ],
+  "RotateInDownLeft": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateInDownLeft"
+  ],
+  "RotateInDownRight": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateInDownRight"
+  ],
+  "RotateInUpLeft": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateInUpLeft"
+  ],
+  "RotateInUpRight": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateInUpRight"
+  ],
+  "RotateOutDownLeft": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateOutDownLeft"
+  ],
+  "RotateOutDownRight": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateOutDownRight"
+  ],
+  "RotateOutUpLeft": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateOutUpLeft"
+  ],
+  "RotateOutUpRight": [
+    "src/layoutReanimation/defaultAnimations/Rotate",
+    "RotateOutUpRight"
+  ],
+  "ScreenTransition": [
+    "src/screenTransition/presets",
+    "ScreenTransition"
+  ],
+  "SensorType": [
+    "src/commonTypes",
+    "SensorType"
+  ],
+  "SequencedTransition": [
+    "src/layoutReanimation/defaultTransitions/SequencedTransition",
+    "SequencedTransition"
+  ],
+  "SharedTransition": [
+    "src/layoutReanimation/SharedTransition",
+    "SharedTransition"
+  ],
+  "SlideInDown": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideInDown"
+  ],
+  "SlideInLeft": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideInLeft"
+  ],
+  "SlideInRight": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideInRight"
+  ],
+  "SlideInUp": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideInUp"
+  ],
+  "SlideOutDown": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideOutDown"
+  ],
+  "SlideOutLeft": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideOutLeft"
+  ],
+  "SlideOutRight": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideOutRight"
+  ],
+  "SlideOutUp": [
+    "src/layoutReanimation/defaultAnimations/Slide",
+    "SlideOutUp"
+  ],
+  "SnappySpringConfig": [
+    "src/animation/spring/springConfigs",
+    "SnappySpringConfig"
+  ],
+  "SnappySpringConfigWithDuration": [
+    "src/animation/spring/springConfigs",
+    "SnappySpringConfigWithDuration"
+  ],
+  "StretchInX": [
+    "src/layoutReanimation/defaultAnimations/Stretch",
+    "StretchInX"
+  ],
+  "StretchInY": [
+    "src/layoutReanimation/defaultAnimations/Stretch",
+    "StretchInY"
+  ],
+  "StretchOutX": [
+    "src/layoutReanimation/defaultAnimations/Stretch",
+    "StretchOutX"
+  ],
+  "StretchOutY": [
+    "src/layoutReanimation/defaultAnimations/Stretch",
+    "StretchOutY"
+  ],
+  "WigglySpringConfig": [
+    "src/animation/spring/springConfigs",
+    "WigglySpringConfig"
+  ],
+  "WigglySpringConfigWithDuration": [
+    "src/animation/spring/springConfigs",
+    "WigglySpringConfigWithDuration"
+  ],
+  "ZoomIn": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomIn"
+  ],
+  "ZoomInDown": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInDown"
+  ],
+  "ZoomInEasyDown": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInEasyDown"
+  ],
+  "ZoomInEasyUp": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInEasyUp"
+  ],
+  "ZoomInLeft": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInLeft"
+  ],
+  "ZoomInRight": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInRight"
+  ],
+  "ZoomInRotate": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInRotate"
+  ],
+  "ZoomInUp": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomInUp"
+  ],
+  "ZoomOut": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOut"
+  ],
+  "ZoomOutDown": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutDown"
+  ],
+  "ZoomOutEasyDown": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutEasyDown"
+  ],
+  "ZoomOutEasyUp": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutEasyUp"
+  ],
+  "ZoomOutLeft": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutLeft"
+  ],
+  "ZoomOutRight": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutRight"
+  ],
+  "ZoomOutRotate": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutRotate"
+  ],
+  "ZoomOutUp": [
+    "src/layoutReanimation/defaultAnimations/Zoom",
+    "ZoomOutUp"
+  ],
+  "advanceAnimationByFrame": [
+    "src/jestUtils/index",
+    "advanceAnimationByFrame"
+  ],
+  "advanceAnimationByTime": [
+    "src/jestUtils/index",
+    "advanceAnimationByTime"
+  ],
+  "cancelAnimation": [
+    "src/animation/util",
+    "cancelAnimation"
+  ],
+  "clamp": [
+    "src/interpolation",
+    "clamp"
+  ],
+  "configureReanimatedLogger": [
+    "src/ConfigHelper",
+    "configureReanimatedLogger"
+  ],
+  "convertToRGBA": [
+    "src/Colors",
+    "convertToRGBA"
+  ],
+  "createAnimatedComponent": [
+    "src/createAnimatedComponent/createAnimatedComponent",
+    "createAnimatedComponent"
+  ],
+  "createAnimatedPropAdapter": [
+    "src/PropAdapters",
+    "createAnimatedPropAdapter"
+  ],
+  "createCSSAnimatedComponent": [
+    "src/css/component/createAnimatedComponent",
+    "createAnimatedComponent"
+  ],
+  "createWorkletRuntime": [
+    "src/workletFunctions",
+    "createWorkletRuntime"
+  ],
+  "css": [
+    "src/css/stylesheet/index",
+    "css"
+  ],
+  "cubicBezier": [
+    "src/css/easing/index",
+    "cubicBezier"
+  ],
+  "default": [
+    "src/Animated",
+    "*"
+  ],
+  "defineAnimation": [
+    "src/animation/util",
+    "defineAnimation"
+  ],
+  "dispatchCommand": [
+    "src/platformFunctions/dispatchCommand",
+    "dispatchCommand"
+  ],
+  "enableLayoutAnimations": [
+    "src/core",
+    "enableLayoutAnimations"
+  ],
+  "executeOnUIRuntimeSync": [
+    "src/workletFunctions",
+    "executeOnUIRuntimeSync"
+  ],
+  "finishScreenTransition": [
+    "src/screenTransition/animationManager",
+    "finishScreenTransition"
+  ],
+  "getAnimatedStyle": [
+    "src/jestUtils/index",
+    "getAnimatedStyle"
+  ],
+  "getDynamicFeatureFlag": [
+    "src/featureFlags/index",
+    "getDynamicFeatureFlag"
+  ],
+  "getRelativeCoords": [
+    "src/platformFunctions/getRelativeCoords",
+    "getRelativeCoords"
+  ],
+  "getStaticFeatureFlag": [
+    "src/featureFlags/index",
+    "getStaticFeatureFlag"
+  ],
+  "getUseOfValueInStyleWarning": [
+    "src/pluginUtils",
+    "getUseOfValueInStyleWarning"
+  ],
+  "getViewProp": [
+    "src/core",
+    "getViewProp"
+  ],
+  "interpolate": [
+    "src/interpolation",
+    "interpolate"
+  ],
+  "interpolateColor": [
+    "src/interpolateColor",
+    "interpolateColor"
+  ],
+  "isColor": [
+    "src/Colors",
+    "isColor"
+  ],
+  "isConfigured": [
+    "src/core",
+    "isConfigured"
+  ],
+  "isReanimated3": [
+    "src/core",
+    "isReanimated3"
+  ],
+  "isSharedValue": [
+    "src/isSharedValue",
+    "isSharedValue"
+  ],
+  "isWorkletFunction": [
+    "src/workletFunctions",
+    "isWorkletFunction"
+  ],
+  "linear": [
+    "src/css/easing/index",
+    "linear"
+  ],
+  "makeMutable": [
+    "src/mutables",
+    "makeMutable"
+  ],
+  "makeShareableCloneRecursive": [
+    "src/workletFunctions",
+    "makeShareableCloneRecursive"
+  ],
+  "measure": [
+    "src/platformFunctions/measure",
+    "measure"
+  ],
+  "processColor": [
+    "src/common/style/processors/colors",
+    "processColor"
+  ],
+  "reanimatedVersion": [
+    "src/platform-specific/jsVersion",
+    "jsVersion"
+  ],
+  "runOnJS": [
+    "src/workletFunctions",
+    "runOnJS"
+  ],
+  "runOnRuntime": [
+    "src/workletFunctions",
+    "runOnRuntime"
+  ],
+  "runOnUI": [
+    "src/workletFunctions",
+    "runOnUI"
+  ],
+  "scrollTo": [
+    "src/platformFunctions/scrollTo",
+    "scrollTo"
+  ],
+  "setDynamicFeatureFlag": [
+    "src/featureFlags/index",
+    "setDynamicFeatureFlag"
+  ],
+  "setGestureState": [
+    "src/platformFunctions/setGestureState",
+    "setGestureState"
+  ],
+  "setNativeProps": [
+    "src/platformFunctions/setNativeProps",
+    "setNativeProps"
+  ],
+  "setUpTests": [
+    "src/jestUtils/index",
+    "setUpTests"
+  ],
+  "startMapper": [
+    "src/mappers",
+    "startMapper"
+  ],
+  "startScreenTransition": [
+    "src/screenTransition/animationManager",
+    "startScreenTransition"
+  ],
+  "steps": [
+    "src/css/easing/index",
+    "steps"
+  ],
+  "stopMapper": [
+    "src/mappers",
+    "stopMapper"
+  ],
+  "useAnimatedKeyboard": [
+    "src/hook/useAnimatedKeyboard",
+    "useAnimatedKeyboard"
+  ],
+  "useAnimatedProps": [
+    "src/hook/useAnimatedProps",
+    "useAnimatedProps"
+  ],
+  "useAnimatedReaction": [
+    "src/hook/useAnimatedReaction",
+    "useAnimatedReaction"
+  ],
+  "useAnimatedRef": [
+    "src/hook/useAnimatedRef",
+    "useAnimatedRef"
+  ],
+  "useAnimatedScrollHandler": [
+    "src/hook/useAnimatedScrollHandler",
+    "useAnimatedScrollHandler"
+  ],
+  "useAnimatedSensor": [
+    "src/hook/useAnimatedSensor",
+    "useAnimatedSensor"
+  ],
+  "useAnimatedStyle": [
+    "src/hook/useAnimatedStyle",
+    "useAnimatedStyle"
+  ],
+  "useComposedEventHandler": [
+    "src/hook/useComposedEventHandler",
+    "useComposedEventHandler"
+  ],
+  "useDerivedValue": [
+    "src/hook/useDerivedValue",
+    "useDerivedValue"
+  ],
+  "useEvent": [
+    "src/hook/useEvent",
+    "useEvent"
+  ],
+  "useFrameCallback": [
+    "src/hook/useFrameCallback",
+    "useFrameCallback"
+  ],
+  "useHandler": [
+    "src/hook/useHandler",
+    "useHandler"
+  ],
+  "useReducedMotion": [
+    "src/hook/useReducedMotion",
+    "useReducedMotion"
+  ],
+  "useScrollOffset": [
+    "src/hook/useScrollOffset",
+    "useScrollOffset"
+  ],
+  "useScrollViewOffset": [
+    "src/hook/useScrollOffset",
+    "useScrollOffset"
+  ],
+  "useSharedValue": [
+    "src/hook/useSharedValue",
+    "useSharedValue"
+  ],
+  "useTimestamp": [
+    "src/hook/useTimestamp",
+    "useTimestamp"
+  ],
+  "withClamp": [
+    "src/animation/clamp",
+    "withClamp"
+  ],
+  "withDecay": [
+    "src/animation/decay/decay",
+    "withDecay"
+  ],
+  "withDelay": [
+    "src/animation/delay",
+    "withDelay"
+  ],
+  "withReanimatedTimer": [
+    "src/jestUtils/index",
+    "withReanimatedTimer"
+  ],
+  "withRepeat": [
+    "src/animation/repeat",
+    "withRepeat"
+  ],
+  "withSequence": [
+    "src/animation/sequence",
+    "withSequence"
+  ],
+  "withSpring": [
+    "src/animation/spring/spring",
+    "withSpring"
+  ],
+  "withTiming": [
+    "src/animation/timing",
+    "withTiming"
+  ]
+}

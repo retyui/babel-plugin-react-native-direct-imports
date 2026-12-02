@@ -223,7 +223,12 @@ const downloadTarball = async (url, file) => {
 };
 
 // Resolves every export of the package's entry to the module defining it.
-const generatePackageMap = (packageName) => async (version) => {
+//
+// `config` (see `scripts/packages/*.js`):
+//   extract       - tarball paths to extract (default: `src`)
+//   entry         - entry file relative to the package root
+//   ignoreExports - ignore the package's `exports` field
+const generatePackageMap = (packageName, config = {}) => async (version) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-maps-'));
   try {
     const root = path.join(tmp, 'node_modules', packageName);
@@ -231,7 +236,7 @@ const generatePackageMap = (packageName) => async (version) => {
 
     const tarball = path.join(tmp, 'package.tgz');
     await downloadTarball(
-      `https://registry.npmjs.org/${packageName}/-/${packageName}-${version}.tgz`,
+      `https://registry.npmjs.org/${packageName}/-/${packageName.split('/').pop()}-${version}.tgz`,
       tarball,
     );
     execFileSync('tar', [
@@ -241,10 +246,13 @@ const generatePackageMap = (packageName) => async (version) => {
       root,
       '--strip-components=1',
       'package/package.json',
-      'package/src',
+      ...(config.extract ?? ['src']).map((dir) => `package/${dir}`),
     ]);
 
-    const { resolveImport, listExports } = createPackageResolver(babel);
+    const { resolveImport, listExports } = createPackageResolver(babel, {
+      entry: config.entry,
+      ignoreExports: config.ignoreExports,
+    });
     const map = {};
     for (const name of listExports(packageName, tmp).sort()) {
       const resolved = resolveImport(packageName, tmp, name);
@@ -268,6 +276,30 @@ const PACKAGES = {
     generateMap: generatePackageMap('react-native-svg'),
   },
 };
+
+// One file per extra package in `scripts/packages/<name>.js` (`/` in scoped
+// names becomes `__`):
+//
+//   module.exports = {
+//     name: '@scope/pkg',
+//     minVersion: '1.0.0',          // first supported stable release
+//     extract: ['src'],             // optional, see generatePackageMap
+//     entry: 'src/index.ts',        // optional
+//     ignoreExports: false,         // optional
+//   };
+const PACKAGES_DIR = path.join(__dirname, 'packages');
+if (fs.existsSync(PACKAGES_DIR)) {
+  for (const file of fs.readdirSync(PACKAGES_DIR).sort()) {
+    if (!file.endsWith('.js')) continue;
+    const config = require(path.join(PACKAGES_DIR, file));
+    const [major, minor, patch] = config.minVersion.split('.').map(Number);
+    PACKAGES[config.name] = {
+      isSupported: ([a, b, c]) =>
+        a > major || (a === major && (b > minor || (b === minor && c >= patch))),
+      generateMap: generatePackageMap(config.name, config),
+    };
+  }
+}
 
 const generatePackage = async (packageName, requestedVersions) => {
   const { isSupported, generateMap } = PACKAGES[packageName];

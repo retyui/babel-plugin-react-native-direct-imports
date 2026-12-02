@@ -591,3 +591,102 @@ test('react-native-svg: throws when it is not installed', () => {
     /Can't find the package "react-native-svg"/,
   );
 });
+
+// ---- the other packages with a shipped map ----
+
+const transformWithMap = (packageName, version, code) => {
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-map-'));
+  try {
+    const root = path.join(project, 'node_modules', packageName);
+    fs.mkdirSync(root, { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'package.json'),
+      JSON.stringify({ name: packageName, version }),
+    );
+    return babel
+      .transformSync(code, {
+        plugins: [[plugin, { packages: [packageName] }]],
+        parserOpts: { plugins: ['typescript'] },
+        filename: path.join(project, 'App.tsx'),
+        babelrc: false,
+        configFile: false,
+      })
+      .code.trim()
+      .replace(/"/g, "'");
+  } finally {
+    fs.rmSync(project, { recursive: true, force: true });
+  }
+};
+
+test('shipped maps: react-native-reanimated (src)', () => {
+  assert.strictEqual(
+    transformWithMap(
+      'react-native-reanimated',
+      '4.8.0',
+      "import { useSharedValue, withTiming } from 'react-native-reanimated';",
+    ),
+    [
+      "import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';",
+      "import { withTiming } from 'react-native-reanimated/src/animation/timing';",
+    ].join('\n'),
+  );
+});
+
+test('shipped maps: react-native-gesture-handler differs between 2.x and 3.x', () => {
+  const code = "import { Swipeable } from 'react-native-gesture-handler';";
+  assert.strictEqual(
+    transformWithMap('react-native-gesture-handler', '2.33.1', code),
+    "import Swipeable from 'react-native-gesture-handler/src/components/Swipeable';",
+  );
+  // not exported from the 3.x entry, so it stays
+  assert.strictEqual(
+    transformWithMap('react-native-gesture-handler', '3.5.1', code),
+    code,
+  );
+});
+
+test('shipped maps: scoped @sentry/core uses build/esm paths', () => {
+  assert.strictEqual(
+    transformWithMap(
+      '@sentry/core',
+      '10.0.0',
+      "import { captureException, startSpan } from '@sentry/core';",
+    ),
+    [
+      "import { captureException } from '@sentry/core/build/esm/exports';",
+      "import { startSpan } from '@sentry/core/build/esm/tracing/trace';",
+    ].join('\n'),
+  );
+});
+
+test('shipped maps: @sentry/react-native uses dist/js paths', () => {
+  assert.strictEqual(
+    transformWithMap(
+      '@sentry/react-native',
+      '8.37.0',
+      "import { init, wrap } from '@sentry/react-native';",
+    ),
+    [
+      "import { init } from '@sentry/react-native/dist/js/sdk';",
+      "import { wrap } from '@sentry/react-native/dist/js/sdk';",
+    ].join('\n'),
+  );
+});
+
+test('shipped maps: remaining packages resolve their well-known exports', () => {
+  const cases = [
+    ['react-native-skia', '3.13.1', 'Canvas'],
+    ['react-native-screens', '4.30.1', 'enableScreens'],
+    ['react-native-keyboard-controller', '1.24.0', 'KeyboardProvider'],
+    ['react-native-notify-kit', '10.10.2', 'AndroidImportance'],
+    ['@gorhom/bottom-sheet', '5.2.14', 'BottomSheetModal'],
+  ];
+  for (const [packageName, version, name] of cases) {
+    const output = transformWithMap(
+      packageName,
+      version,
+      `import { ${name} } from '${packageName}';`,
+    );
+    assert.match(output, new RegExp(`from '${packageName}/src/`), packageName);
+  }
+});

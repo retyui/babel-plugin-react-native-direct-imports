@@ -380,9 +380,22 @@ test('the shipped maps.json resolves identically to every committed per-version 
   const fs = require('node:fs');
   const path = require('node:path');
   const mapsDir = path.join(__dirname, '..', 'maps');
+  // Every committed package: `maps/<package>` and `maps/@scope/<package>`.
+  const packageNames = fs
+    .readdirSync(mapsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((entry) =>
+      entry.name.startsWith('@')
+        ? fs
+            .readdirSync(path.join(mapsDir, entry.name))
+            .map((name) => `${entry.name}/${name}`)
+        : [entry.name],
+    );
   const minVersions = { 'react-native': 100, 'react-native-svg': 25 };
+  assert.ok(packageNames.includes('@sentry/core'), 'scoped packages are found');
 
-  for (const [packageName, minVersionCount] of Object.entries(minVersions)) {
+  for (const packageName of packageNames) {
+    const minVersionCount = minVersions[packageName] ?? 1;
     const versions = fs
       .readdirSync(path.join(mapsDir, packageName))
       .filter((file) => file.endsWith('.json'))

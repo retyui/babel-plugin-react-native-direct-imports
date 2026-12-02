@@ -149,10 +149,18 @@ const buildPackage = (packageDir) => {
 };
 
 const build = () => {
+  // `maps/<package>/` or, for scoped packages, `maps/@scope/<name>/`.
+  const subdirs = (dir) =>
+    fs
+      .readdirSync(path.join(MAPS_DIR, dir), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => path.posix.join(dir, entry.name));
   const packageDirs = fs
     .readdirSync(MAPS_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
+    .flatMap((entry) =>
+      entry.name.startsWith('@') ? subdirs(entry.name) : [entry.name],
+    )
     .sort();
 
   if (packageDirs.length === 0) {

@@ -1,0 +1,202 @@
+{
+  "ANIMATION_CONFIGS": [
+    "src/constants",
+    "ANIMATION_CONFIGS"
+  ],
+  "ANIMATION_DURATION": [
+    "src/constants",
+    "ANIMATION_DURATION"
+  ],
+  "ANIMATION_EASING": [
+    "src/constants",
+    "ANIMATION_EASING"
+  ],
+  "ANIMATION_METHOD": [
+    "src/constants",
+    "ANIMATION_METHOD"
+  ],
+  "ANIMATION_SOURCE": [
+    "src/constants",
+    "ANIMATION_SOURCE"
+  ],
+  "ANIMATION_STATE": [
+    "src/constants",
+    "ANIMATION_STATE"
+  ],
+  "BottomSheetBackdrop": [
+    "src/components/bottomSheetBackdrop/BottomSheetBackdrop",
+    "BottomSheetBackdrop"
+  ],
+  "BottomSheetDraggableView": [
+    "src/components/bottomSheetDraggableView/BottomSheetDraggableView",
+    "default"
+  ],
+  "BottomSheetFlashList": [
+    "src/components/bottomSheetScrollable/BottomSheetFlashList",
+    "default"
+  ],
+  "BottomSheetFlatList": [
+    "src/components/bottomSheetScrollable/BottomSheetFlatList",
+    "default"
+  ],
+  "BottomSheetFooter": [
+    "src/components/bottomSheetFooter/BottomSheetFooter",
+    "BottomSheetFooter"
+  ],
+  "BottomSheetFooterContainer": [
+    "src/components/bottomSheetFooter/BottomSheetFooterContainer",
+    "BottomSheetFooterContainer"
+  ],
+  "BottomSheetHandle": [
+    "src/components/bottomSheetHandle/BottomSheetHandle",
+    "default"
+  ],
+  "BottomSheetModal": [
+    "src/components/bottomSheetModal/BottomSheetModal",
+    "default"
+  ],
+  "BottomSheetModalProvider": [
+    "src/components/bottomSheetModalProvider/BottomSheetModalProvider",
+    "default"
+  ],
+  "BottomSheetScrollView": [
+    "src/components/bottomSheetScrollable/BottomSheetScrollView",
+    "default"
+  ],
+  "BottomSheetSectionList": [
+    "src/components/bottomSheetScrollable/BottomSheetSectionList",
+    "default"
+  ],
+  "BottomSheetTextInput": [
+    "src/components/bottomSheetTextInput/BottomSheetTextInput",
+    "default"
+  ],
+  "BottomSheetView": [
+    "src/components/bottomSheetView/BottomSheetView",
+    "default"
+  ],
+  "BottomSheetVirtualizedList": [
+    "src/components/bottomSheetScrollable/BottomSheetVirtualizedList",
+    "default"
+  ],
+  "GESTURE_SOURCE": [
+    "src/constants",
+    "GESTURE_SOURCE"
+  ],
+  "KEYBOARD_BEHAVIOR": [
+    "src/constants",
+    "KEYBOARD_BEHAVIOR"
+  ],
+  "KEYBOARD_BLUR_BEHAVIOR": [
+    "src/constants",
+    "KEYBOARD_BLUR_BEHAVIOR"
+  ],
+  "KEYBOARD_DISMISS_THRESHOLD": [
+    "src/constants",
+    "KEYBOARD_DISMISS_THRESHOLD"
+  ],
+  "KEYBOARD_INPUT_MODE": [
+    "src/constants",
+    "KEYBOARD_INPUT_MODE"
+  ],
+  "KEYBOARD_STATE": [
+    "src/constants",
+    "KEYBOARD_STATE"
+  ],
+  "MODAL_STACK_BEHAVIOR": [
+    "src/constants",
+    "MODAL_STACK_BEHAVIOR"
+  ],
+  "SCREEN_HEIGHT": [
+    "src/constants",
+    "SCREEN_HEIGHT"
+  ],
+  "SCREEN_WIDTH": [
+    "src/constants",
+    "SCREEN_WIDTH"
+  ],
+  "SCROLLABLE_DECELERATION_RATE_MAPPER": [
+    "src/constants",
+    "SCROLLABLE_DECELERATION_RATE_MAPPER"
+  ],
+  "SCROLLABLE_STATE": [
+    "src/constants",
+    "SCROLLABLE_STATE"
+  ],
+  "SCROLLABLE_TYPE": [
+    "src/constants",
+    "SCROLLABLE_TYPE"
+  ],
+  "SHEET_STATE": [
+    "src/constants",
+    "SHEET_STATE"
+  ],
+  "SNAP_POINT_TYPE": [
+    "src/constants",
+    "SNAP_POINT_TYPE"
+  ],
+  "WINDOW_HEIGHT": [
+    "src/constants",
+    "WINDOW_HEIGHT"
+  ],
+  "WINDOW_WIDTH": [
+    "src/constants",
+    "WINDOW_WIDTH"
+  ],
+  "createBottomSheetScrollableComponent": [
+    "src/components/bottomSheetScrollable/createBottomSheetScrollableComponent",
+    "createBottomSheetScrollableComponent"
+  ],
+  "default": [
+    "src/components/bottomSheet/BottomSheet",
+    "default"
+  ],
+  "enableLogging": [
+    "src/utilities/logger",
+    "enableLogging"
+  ],
+  "useBottomSheet": [
+    "src/hooks/useBottomSheet",
+    "useBottomSheet"
+  ],
+  "useBottomSheetGestureHandlers": [
+    "src/hooks/useBottomSheetGestureHandlers",
+    "useBottomSheetGestureHandlers"
+  ],
+  "useBottomSheetInternal": [
+    "src/hooks/useBottomSheetInternal",
+    "useBottomSheetInternal"
+  ],
+  "useBottomSheetModal": [
+    "src/hooks/useBottomSheetModal",
+    "useBottomSheetModal"
+  ],
+  "useBottomSheetModalInternal": [
+    "src/hooks/useBottomSheetModalInternal",
+    "useBottomSheetModalInternal"
+  ],
+  "useBottomSheetSpringConfigs": [
+    "src/hooks/useBottomSheetSpringConfigs",
+    "useBottomSheetSpringConfigs"
+  ],
+  "useBottomSheetTimingConfigs": [
+    "src/hooks/useBottomSheetTimingConfigs",
+    "useBottomSheetTimingConfigs"
+  ],
+  "useGestureEventsHandlersDefault": [
+    "src/hooks/useGestureEventsHandlersDefault",
+    "useGestureEventsHandlersDefault"
+  ],
+  "useScrollEventsHandlersDefault": [
+    "src/hooks/useScrollEventsHandlersDefault",
+    "useScrollEventsHandlersDefault"
+  ],
+  "useScrollHandler": [
+    "src/hooks/useScrollHandler",
+    "useScrollHandler"
+  ],
+  "useScrollableSetter": [
+    "src/hooks/useScrollableSetter",
+    "useScrollableSetter"
+  ]
+}

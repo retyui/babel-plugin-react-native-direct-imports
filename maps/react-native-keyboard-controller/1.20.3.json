@@ -1,0 +1,138 @@
+{
+  "AndroidSoftInputModes": [
+    "src/constants",
+    "AndroidSoftInputModes"
+  ],
+  "DefaultKeyboardToolbarTheme": [
+    "src/components/KeyboardToolbar/colors",
+    "colors"
+  ],
+  "FocusedInputEvents": [
+    "src/bindings",
+    "FocusedInputEvents"
+  ],
+  "KeyboardAvoidingView": [
+    "src/components/KeyboardAvoidingView/index",
+    "default"
+  ],
+  "KeyboardAwareScrollView": [
+    "src/components/KeyboardAwareScrollView/index",
+    "default"
+  ],
+  "KeyboardBackgroundView": [
+    "src/bindings",
+    "KeyboardBackgroundView"
+  ],
+  "KeyboardContext": [
+    "src/context",
+    "KeyboardContext"
+  ],
+  "KeyboardController": [
+    "src/module",
+    "KeyboardController"
+  ],
+  "KeyboardControllerNative": [
+    "src/bindings",
+    "KeyboardControllerNative"
+  ],
+  "KeyboardControllerView": [
+    "src/bindings",
+    "KeyboardControllerView"
+  ],
+  "KeyboardControllerViewCommands": [
+    "src/bindings",
+    "KeyboardControllerViewCommands"
+  ],
+  "KeyboardEvents": [
+    "src/bindings",
+    "KeyboardEvents"
+  ],
+  "KeyboardExtender": [
+    "src/views/KeyboardExtender/index",
+    "default"
+  ],
+  "KeyboardGestureArea": [
+    "src/bindings",
+    "KeyboardGestureArea"
+  ],
+  "KeyboardProvider": [
+    "src/animated",
+    "KeyboardProvider"
+  ],
+  "KeyboardState": [
+    "src/compat",
+    "KeyboardState"
+  ],
+  "KeyboardStickyView": [
+    "src/components/KeyboardStickyView/index",
+    "default"
+  ],
+  "KeyboardToolbar": [
+    "src/components/KeyboardToolbar/index",
+    "default"
+  ],
+  "OverKeyboardView": [
+    "src/views/OverKeyboardView/index",
+    "default"
+  ],
+  "RCTKeyboardExtender": [
+    "src/bindings",
+    "RCTKeyboardExtender"
+  ],
+  "RCTOverKeyboardView": [
+    "src/bindings",
+    "RCTOverKeyboardView"
+  ],
+  "WindowDimensionsEvents": [
+    "src/bindings",
+    "WindowDimensionsEvents"
+  ],
+  "useAnimatedKeyboard": [
+    "src/compat",
+    "useAnimatedKeyboard"
+  ],
+  "useFocusedInputHandler": [
+    "src/hooks/index",
+    "useFocusedInputHandler"
+  ],
+  "useGenericKeyboardHandler": [
+    "src/hooks/index",
+    "useGenericKeyboardHandler"
+  ],
+  "useKeyboardAnimation": [
+    "src/hooks/index",
+    "useKeyboardAnimation"
+  ],
+  "useKeyboardContext": [
+    "src/context",
+    "useKeyboardContext"
+  ],
+  "useKeyboardController": [
+    "src/hooks/index",
+    "useKeyboardController"
+  ],
+  "useKeyboardHandler": [
+    "src/hooks/index",
+    "useKeyboardHandler"
+  ],
+  "useKeyboardState": [
+    "src/hooks/useKeyboardState/index",
+    "useKeyboardState"
+  ],
+  "useReanimatedFocusedInput": [
+    "src/hooks/index",
+    "useReanimatedFocusedInput"
+  ],
+  "useReanimatedKeyboardAnimation": [
+    "src/hooks/index",
+    "useReanimatedKeyboardAnimation"
+  ],
+  "useResizeMode": [
+    "src/hooks/index",
+    "useResizeMode"
+  ],
+  "useWindowDimensions": [
+    "src/hooks/useWindowDimensions/index",
+    "useWindowDimensions"
+  ]
+}

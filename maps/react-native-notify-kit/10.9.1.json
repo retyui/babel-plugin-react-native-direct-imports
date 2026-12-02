@@ -1,0 +1,90 @@
+{
+  "AlarmType": [
+    "src/types/Trigger",
+    "AlarmType"
+  ],
+  "AndroidBadgeIconType": [
+    "src/types/NotificationAndroid",
+    "AndroidBadgeIconType"
+  ],
+  "AndroidCategory": [
+    "src/types/NotificationAndroid",
+    "AndroidCategory"
+  ],
+  "AndroidColor": [
+    "src/types/NotificationAndroid",
+    "AndroidColor"
+  ],
+  "AndroidDefaults": [
+    "src/types/NotificationAndroid",
+    "AndroidDefaults"
+  ],
+  "AndroidFlags": [
+    "src/types/NotificationAndroid",
+    "AndroidFlags"
+  ],
+  "AndroidForegroundServiceBehavior": [
+    "src/types/NotificationAndroid",
+    "AndroidForegroundServiceBehavior"
+  ],
+  "AndroidForegroundServiceType": [
+    "src/types/NotificationAndroid",
+    "AndroidForegroundServiceType"
+  ],
+  "AndroidGroupAlertBehavior": [
+    "src/types/NotificationAndroid",
+    "AndroidGroupAlertBehavior"
+  ],
+  "AndroidImportance": [
+    "src/types/NotificationAndroid",
+    "AndroidImportance"
+  ],
+  "AndroidLaunchActivityFlag": [
+    "src/types/NotificationAndroid",
+    "AndroidLaunchActivityFlag"
+  ],
+  "AndroidNotificationSetting": [
+    "src/types/NotificationAndroid",
+    "AndroidNotificationSetting"
+  ],
+  "AndroidStyle": [
+    "src/types/NotificationAndroid",
+    "AndroidStyle"
+  ],
+  "AndroidVisibility": [
+    "src/types/NotificationAndroid",
+    "AndroidVisibility"
+  ],
+  "AuthorizationStatus": [
+    "src/types/Notification",
+    "AuthorizationStatus"
+  ],
+  "EventType": [
+    "src/types/Notification",
+    "EventType"
+  ],
+  "IOSIntentIdentifier": [
+    "src/types/NotificationIOS",
+    "IOSIntentIdentifier"
+  ],
+  "IOSNotificationSetting": [
+    "src/types/NotificationIOS",
+    "IOSNotificationSetting"
+  ],
+  "IOSShowPreviewsSetting": [
+    "src/types/NotificationIOS",
+    "IOSShowPreviewsSetting"
+  ],
+  "RepeatFrequency": [
+    "src/types/Trigger",
+    "RepeatFrequency"
+  ],
+  "TimeUnit": [
+    "src/types/Trigger",
+    "TimeUnit"
+  ],
+  "TriggerType": [
+    "src/types/Trigger",
+    "TriggerType"
+  ]
+}
