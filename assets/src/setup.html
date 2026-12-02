@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+body{width:1100px}
+.arrow{text-align:center;color:#6b7280;font-size:22px;line-height:1;margin:10px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border-radius:12px;padding:16px 18px;border:1.5px solid}
+.box h3{font-size:16px;margin-bottom:10px}
+.y{border-color:#e0b44c;background:#fffaf0}.y h3{color:#7c4a03}
+.g{border-color:#2f9e5a;background:#f4fbf7}.g h3{color:#1f6b3d}
+.r{border-color:#d1d5db;border-style:dashed;background:#fff;color:#9ca3af;text-align:center;margin-top:18px;border-radius:12px;padding:12px}
+.box .code{font-size:13px;padding:12px 14px}
+.note{font-size:14px;color:#4b5563;margin-top:10px}
+</style></head><body>
+<h1>Setup modules</h1>
+<div class="sub">Some entry files run setup code. The plugin keeps it, without the rest of the barrel.</div>
+<div class="code mono"><span class="k">import</span> { useSharedValue } <span class="k">from</span> <span class="s">'react-native-reanimated'</span>;</div>
+<div class="arrow">▼</div>
+<div class="row">
+ <div class="box y"><h3>① Setup module, imported first</h3>
+  <div class="code mono"><span class="k">import</span> <span class="s">'babel-plugin-react-native-direct-imports/<br>&nbsp;&nbsp;setup/react-native-reanimated/0'</span>;</div>
+  <div class="note">Runs <span class="mono">publicGlobals</span> + <span class="mono">initializeReanimatedModule()</span>.<br>Cached, so it runs once per app.</div></div>
+ <div class="box g"><h3>② Direct import</h3>
+  <div class="code mono"><span class="k">import</span> { useSharedValue } <span class="k">from</span><br>&nbsp;&nbsp;<span class="s">'react-native-reanimated/src/hook/useSharedValue'</span>;</div>
+  <div class="note">Only the file that defines the name.</div></div>
+</div>
+<div class="r">✕ The barrel <span class="mono">src/index.ts</span> and its other re-exports are never loaded</div>
+</body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1.5px solid #2f9e5a;background:#f4fbf7;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.name{font-weight:700;font-size:17px;flex:1}
+.path{font-size:13px;color:#1f6b3d;background:#e8f6ee;border-radius:6px;padding:3px 8px}
+.ver{font-size:13px;color:#4b5563;width:62px;text-align:right}
+.setup{font-size:12px;font-weight:600;color:#7c4a03;background:#fff4d6;border:1px solid #e0b44c;border-radius:999px;padding:2px 9px}
+.legend{margin-top:22px;display:flex;justify-content:center;gap:28px;font-size:14px;color:#4b5563;align-items:center}
+.other{margin-top:18px;border:1.5px dashed #9ca3af;border-radius:12px;padding:14px 18px;text-align:center;color:#374151;font-size:15px}
+</style></head><body>
+<h1>Packages with a shipped map</h1>
+<div class="sub">Add them to <span class="mono">packages</span>. The map is picked from the installed version.</div>
+<div class="grid" id="g"></div>
+<div class="other"><b>Any other package</b> → resolved from its installed files by following the barrel's ES re-exports</div>
+<div class="legend"><span><span class="path mono">src/…</span> rewritten path</span><span><span class="setup">+ setup</span> entry setup code kept, see docs</span></div>
+<script>
+const P=[['react-native-svg','15.0.0+','src/…'],['react-native-reanimated','4.0.0+','src/…',1],['react-native-gesture-handler','2.0.0+','src/…',1],['react-native-screens','4.0.0+','src/…',1],['react-native-skia','3.0.0+','src/…',1],['react-native-keyboard-controller','1.20.0+','src/…'],['react-native-notify-kit','10.0.0+','src/…'],['@gorhom/bottom-sheet','5.0.0+','src/…'],['@sentry/core','10.0.0+','build/esm/…',1],['@sentry/react-native','7.0.0+','dist/js/…']];
+g.innerHTML=P.map(([n,v,p,s])=>`<div class="card"><span class="name mono">${n}</span>${s?'<span class="setup">+ setup</span>':''}<span class="path mono">${p}</span><span class="ver">${v}</span></div>`).join('');
+</script></body></html>
