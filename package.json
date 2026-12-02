@@ -9,14 +9,16 @@
   "main": "index.js",
   "files": [
     "index.js",
-    "maps"
+    "maps.json"
   ],
   "scripts": {
-    "test": "node --test",
+    "test": "node scripts/build-maps.js && node --test",
     "generate-maps": "node scripts/generate-maps.js",
     "changeset": "changeset",
     "version-packages": "changeset version && yarn install --mode=update-lockfile",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "build-maps": "node scripts/build-maps.js",
+    "prepack": "node scripts/build-maps.js"
   },
   "keywords": [
     "babel",
