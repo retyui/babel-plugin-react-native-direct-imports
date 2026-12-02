@@ -1,0 +1,78 @@
+name: Release RC
+
+# Manually publish a release candidate of the selected branch to npm under the
+# `rc` dist-tag (`npm i babel-plugin-react-native-direct-imports@rc`).
+# `latest` is never touched, and nothing is committed or tagged: the version is
+# only set in the checkout that gets published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which release the candidate is for (applied to the version in package.json)
+        type: choice
+        options:
+          - minor
+          - patch
+          - major
+        default: minor
+      dry-run:
+        description: Pack and show what would be published, but don't publish
+        type: boolean
+        default: false
+
+concurrency: ${{ github.workflow }}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  release-rc:
+    name: Publish RC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: corepack enable
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+
+      - run: yarn install --immutable
+
+      - run: yarn test
+
+      - name: Set the RC version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          VERSION=$(node -e "
+            const [major, minor, patch] = require('./package.json').version
+              .replace(/-.*/, '')
+              .split('.')
+              .map(Number);
+            const next = {
+              major: [major + 1, 0, 0],
+              minor: [major, minor + 1, 0],
+              patch: [major, minor, patch + 1],
+            }[process.env.BUMP];
+            console.log(next.join('.') + '-rc.' + process.env.GITHUB_RUN_NUMBER);
+          ")
+          npm pkg set version="$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Publishing $VERSION from $GITHUB_REF_NAME ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish to npm with the rc tag
+        env:
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npm publish --tag rc --provenance --access public --dry-run
+          else
+            npm publish --tag rc --provenance --access public
+          fi
