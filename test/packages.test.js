@@ -210,7 +210,7 @@ test('keeps namespace imports', () => {
 
 test('ignores packages that are not listed in `packages`', () => {
   const code = "import { Defs } from 'fake-svg';";
-  assert.strictEqual(transform(code, {}), code);
+  assert.strictEqual(transform(code, { packages: [] }), code);
 });
 
 test('does not add extra interop with the CommonJS transform', () => {
@@ -232,10 +232,11 @@ test('does not add extra interop with the CommonJS transform', () => {
   assert.doesNotMatch(code, /require\("fake-svg"\)/);
 });
 
-test('still rewrites react-native next to other packages', () => {
+test('rewrites react-native next to other packages', () => {
   assert.strictEqual(
     transform(
       "import { Defs } from 'fake-svg';\nimport { Systrace } from 'react-native';",
+      { packages: ['fake-svg', 'react-native'] },
     ),
     [
       "import Defs from 'fake-svg/src/elements/Defs';",
@@ -285,7 +286,7 @@ test('leaves unknown and type-only re-exports on the original export', () => {
 
 test('does not rewrite re-exports of packages that are not listed', () => {
   const code = "export { Defs } from 'fake-svg';";
-  assert.strictEqual(transform(code, {}), code);
+  assert.strictEqual(transform(code, { packages: [] }), code);
 });
 
 test('re-exports work with the CommonJS transform', () => {
@@ -456,13 +457,13 @@ test('onModuleReexport: warn keeps the code and logs, silent only keeps the code
 
 test('onModuleReexport: also controls `module.exports = require("react-native")`', () => {
   const code = "module.exports = require('react-native');";
-  assert.throws(() => transform(code, {}), /is not allowed/);
-  assert.strictEqual(transform(code, { onModuleReexport: 'silent' }), code);
+  assert.throws(() => transform(code, { packages: ['react-native'] }), /is not allowed/);
+  assert.strictEqual(transform(code, { packages: ['react-native'], onModuleReexport: 'silent' }), code);
 });
 
 test('onModuleReexport: rejects unknown values', () => {
   assert.throws(
-    () => transform('1', { onModuleReexport: 'nope' }),
+    () => transform('1', { packages: [], onModuleReexport: 'nope' }),
     /`onModuleReexport` must be 'error', 'warn' or 'silent'/,
   );
 });

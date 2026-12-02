@@ -3,10 +3,14 @@ const assert = require('node:assert');
 const babel = require('@babel/core');
 const plugin = require('..');
 
+// `react-native` is only rewritten when listed in `packages`.
+const withRN = (p) => (api, options) => p(api, { packages: ['react-native'], ...options });
+const rn = withRN(plugin);
+
 const transform = (code) =>
   babel
     .transformSync(code, {
-      plugins: [plugin],
+      plugins: [rn],
       parserOpts: { plugins: ['typescript'] },
       babelrc: false,
       configFile: false,
@@ -48,7 +52,7 @@ test('does not add interop helpers with the CommonJS transform', () => {
   const { code } = babel.transformSync(
     "import { View, Platform } from 'react-native';\nexport const x = [View, Platform];",
     {
-      plugins: [plugin, '@babel/plugin-transform-modules-commonjs'],
+      plugins: [rn, '@babel/plugin-transform-modules-commonjs'],
       babelrc: false,
       configFile: false,
     },
@@ -86,7 +90,7 @@ test('uses the map for the given reactNativeVersion', () => {
   const { code } = babel.transformSync(
     "import { View } from 'react-native';",
     {
-      plugins: [[plugin, { reactNativeVersion: '0.87.1' }]],
+      plugins: [[rn, { reactNativeVersion: '0.87.1' }]],
       babelrc: false,
       configFile: false,
     },
@@ -98,7 +102,7 @@ test('throws for an unknown reactNativeVersion', () => {
   assert.throws(
     () =>
       babel.transformSync("import { View } from 'react-native';", {
-        plugins: [[plugin, { reactNativeVersion: '0.1.0' }]],
+        plugins: [[rn, { reactNativeVersion: '0.1.0' }]],
         babelrc: false,
         configFile: false,
       }),
@@ -110,7 +114,7 @@ test('requires CommonJS modules as a whole in older versions', () => {
   const { code } = babel.transformSync(
     "import { Image, TurboModuleRegistry } from 'react-native';",
     {
-      plugins: [[plugin, { reactNativeVersion: '0.70.0' }]],
+      plugins: [[rn, { reactNativeVersion: '0.70.0' }]],
       babelrc: false,
       configFile: false,
     },
@@ -156,7 +160,7 @@ test('re-exports work with the CommonJS transform', () => {
   const { code } = babel.transformSync(
     "export { findNodeHandle } from 'react-native';",
     {
-      plugins: [plugin, '@babel/plugin-transform-modules-commonjs'],
+      plugins: [rn, '@babel/plugin-transform-modules-commonjs'],
       babelrc: false,
       configFile: false,
     },
@@ -183,7 +187,7 @@ test('warns once about unstable_batchedUpdates on 0.86+', (t) => {
   const run = (options) =>
     babel.transformSync(
       "import { unstable_batchedUpdates } from 'react-native';",
-      { plugins: [[freshPlugin, options]], babelrc: false, configFile: false },
+      { plugins: [[withRN(freshPlugin), options]], babelrc: false, configFile: false },
     );
 
   run({ silenceBatchedUpdatesWarning: true });
@@ -200,7 +204,7 @@ test('requires unstable_batchedUpdates in versions that have a getter', () => {
   const { code } = babel.transformSync(
     "import { unstable_batchedUpdates } from 'react-native';",
     {
-      plugins: [[plugin, { reactNativeVersion: '0.85.3' }]],
+      plugins: [[rn, { reactNativeVersion: '0.85.3' }]],
       babelrc: false,
       configFile: false,
     },
@@ -371,7 +375,7 @@ test('works with other plugins visiting the same require() call', () => {
       'x.View;',
       "require('react-native').Linking;",
     ].join('\n'),
-    { plugins: [plugin, other], babelrc: false, configFile: false },
+    { plugins: [rn, other], babelrc: false, configFile: false },
   );
   assert.doesNotMatch(code, /require\("react-native"\)/);
 });
@@ -474,4 +478,103 @@ test('throws only when the version predates every known map', () => {
     () => plugin.loadMap('0.1.0'),
     /No map for react-native 0\.1\.0\. Available versions: /,
   );
+});
+
+// ---- installed react-native version ----
+
+const withReactNative = (version, run) => {
+  const os = require('node:os');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-rn-'));
+  try {
+    if (version) {
+      const root = path.join(project, 'node_modules', 'react-native');
+      fs.mkdirSync(root, { recursive: true });
+      fs.writeFileSync(
+        path.join(root, 'package.json'),
+        JSON.stringify({ name: 'react-native', version }),
+      );
+    }
+    return run(path.join(project, 'App.js'));
+  } finally {
+    fs.rmSync(project, { recursive: true, force: true });
+  }
+};
+
+const transformAt = (filename, code, options = {}) =>
+  babel.transformSync(code, {
+    plugins: [[rn, options]],
+    filename,
+    babelrc: false,
+    configFile: false,
+  }).code;
+
+// A name whose module moved between 0.76 and the latest map.
+const movedName = () => {
+  const old = plugin.loadMap('0.76.0');
+  const latest = plugin.loadMap();
+  return Object.keys(old).find(
+    (name) => latest[name] && JSON.stringify(old[name]) !== JSON.stringify(latest[name]),
+  );
+};
+
+test('uses the installed react-native version when reactNativeVersion is not given', () => {
+  const name = movedName();
+  assert.ok(name, 'some name moved between 0.76 and the latest version');
+  const code = `import { ${name} } from 'react-native';`;
+
+  withReactNative('0.76.0-rc.1', (filename) => {
+    assert.strictEqual(
+      transformAt(filename, code),
+      transformAt(filename, code, { reactNativeVersion: '0.76.0' }),
+    );
+    assert.notStrictEqual(
+      transformAt(filename, code),
+      transformAt(filename, code, { reactNativeVersion: require('../maps.json')['react-native'].latest }),
+    );
+    assert.match(transformAt(filename, code), new RegExp(plugin.loadMap('0.76.0')[name][0]));
+  });
+});
+
+test('reactNativeVersion overrides the installed version', () => {
+  const name = movedName();
+  const code = `import { ${name} } from 'react-native';`;
+  withReactNative('0.76.0', (filename) => {
+    assert.match(
+      transformAt(filename, code, { reactNativeVersion: '0.88.1' }),
+      new RegExp(plugin.loadMap('0.88.1')[name][0]),
+    );
+  });
+});
+
+test('falls back to the latest map when react-native is not installed', () => {
+  const name = movedName();
+  const code = `import { ${name} } from 'react-native';`;
+  withReactNative(null, (filename) => {
+    assert.match(transformAt(filename, code), new RegExp(plugin.loadMap()[name][0]));
+  });
+});
+
+test('throws when packages is missing', () => {
+  assert.throws(
+    () => babel.transformSync('', { plugins: [plugin], babelrc: false, configFile: false }),
+    /`packages` is required/,
+  );
+});
+
+test('leaves react-native alone when it is not listed in packages', () => {
+  const code = [
+    "import { View } from 'react-native';",
+    'const {',
+    '  Text',
+    "} = require('react-native');",
+    "module.exports = require('react-native');",
+  ].join('\n');
+  const out = babel.transformSync(code, {
+    plugins: [[plugin, { packages: [] }]],
+    babelrc: false,
+    configFile: false,
+  }).code;
+  assert.strictEqual(out, code);
 });

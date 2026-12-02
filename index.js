@@ -37,7 +37,7 @@
  *
  * Unknown names and type-only imports/exports are left untouched.
  *
- * Other packages can be opted in with the `packages` option. Packages with a
+ * Each package, `react-native` included, is opted in with the `packages` option. Packages with a
  * shipped map (`react-native-svg`) use the map of the installed version; any
  * other package is resolved by following the ES re-exports of its installed
  * entry file (see `resolve-package.js`). They stay `import` declarations:
@@ -56,10 +56,12 @@
  *
  * Options:
  *   reactNativeVersion - which react-native version to generate imports for
- *     (defaults to the latest known one). An unknown version falls back to the
+ *     (default: the version installed next to each compiled file, or the
+ *     latest known one if it isn't installed). An unknown version falls back to the
  *     closest older map, so `0.88.2` and `0.89.0` both use the `0.88.1` map.
- *   packages - names of other packages (besides `react-native`) to rewrite
- *     imports of, e.g. `['react-native-svg']`
+ *   packages (required) - names of the packages to rewrite imports of, e.g.
+ *     `['react-native', 'react-native-svg']`; `react-native` too is only
+ *     rewritten when listed
  *   onModuleReexport - what to do on `module.exports = require('pkg')`:
  *     'error' (default) throws, 'warn' logs and keeps the code, 'silent' keeps it
  *   silenceBatchedUpdatesWarning - hides the `unstable_batchedUpdates` no-op
@@ -172,19 +174,32 @@ module.exports = function reactNativeDirectImports(
   api,
   {
     reactNativeVersion,
-    packages = [],
+    packages,
     onModuleReexport = 'error',
     silenceBatchedUpdatesWarning = false,
   } = {},
 ) {
   const { types: t } = api;
+  if (!Array.isArray(packages)) {
+    throw new Error(
+      `[react-native-direct-imports] \`packages\` is required: list the packages to rewrite imports of, e.g. { packages: ['react-native', 'react-native-svg'] }`,
+    );
+  }
   if (!['error', 'warn', 'silent'].includes(onModuleReexport)) {
     throw new Error(
       `[react-native-direct-imports] \`onModuleReexport\` must be 'error', 'warn' or 'silent', got ${JSON.stringify(onModuleReexport)}`,
     );
   }
-  const MAP = loadMap(reactNativeVersion);
-  const PACKAGES = new Set(packages);
+  // The react-native map of the file being compiled, set in `pre()`:
+  // `reactNativeVersion` when given, otherwise the version installed next to
+  // the file (like the other packages), otherwise the latest known one.
+  // Loaded once here when given, so a wrong version fails right away.
+  // `react-native` is only rewritten when it is listed in `packages`.
+  const REWRITE_RN = packages.includes(RN);
+  const fixedMap =
+    REWRITE_RN && reactNativeVersion != null ? loadMap(reactNativeVersion) : null;
+  let MAP = fixedMap;
+  const PACKAGES = new Set(packages.filter((name) => name !== RN));
   const { resolveImport: resolveByAnalysis } = createPackageResolver(api);
 
   const buildRequire = (source, exportName) => {
@@ -269,7 +284,8 @@ module.exports = function reactNativeDirectImports(
       !scope.hasBinding('require') &&
       node.arguments.length === 1 &&
       t.isStringLiteral(node.arguments[0]) &&
-      (node.arguments[0].value === RN || PACKAGES.has(node.arguments[0].value))
+      ((REWRITE_RN && node.arguments[0].value === RN) ||
+        PACKAGES.has(node.arguments[0].value))
     ) {
       return node.arguments[0].value;
     }
@@ -443,6 +459,22 @@ module.exports = function reactNativeDirectImports(
     const release = String(version).replace(/[-+].*$/, '');
     installedVersions.set(cacheKey, release);
     return release;
+  };
+
+  // Version of `react-native` installed next to the file being compiled, or
+  // `null` (the latest map) when it can't be found.
+  const detectReactNativeVersion = (fromDir) => {
+    const cacheKey = `${RN}\0${fromDir}`;
+    if (installedVersions.has(cacheKey)) return installedVersions.get(cacheKey);
+    const root = findPackageRoot(RN, fromDir);
+    const version = root
+      ? String(
+          JSON.parse(fs.readFileSync(nodePath.join(root, 'package.json'), 'utf8'))
+            .version,
+        ).replace(/[-+].*/, '')
+      : null;
+    installedVersions.set(cacheKey, version);
+    return version;
   };
 
   // `['<package>/<path>', exportName]` for `importedName` of another
@@ -678,6 +710,11 @@ module.exports = function reactNativeDirectImports(
 
   return {
     name: 'react-native-direct-imports',
+    pre() {
+      if (REWRITE_RN) {
+        MAP = fixedMap ?? loadMap(detectReactNativeVersion(dirOf(this)));
+      }
+    },
     visitor: {
       // Rewrites happen on the replaced node itself (not from the inner
       // `require()` call), so other plugins visiting the same nodes don't
@@ -716,7 +753,7 @@ module.exports = function reactNativeDirectImports(
           rewritePackageImport(path, state);
           return;
         }
-        if (node.source.value !== RN || node.importKind === 'type') return;
+        if (!REWRITE_RN || node.source.value !== RN || node.importKind === 'type') return;
 
         if (
           node.specifiers.some((spec) => t.isImportNamespaceSpecifier(spec))
@@ -759,7 +796,7 @@ module.exports = function reactNativeDirectImports(
           rewritePackageReexport(path, state);
           return;
         }
-        if (node.source?.value !== RN || node.exportKind === 'type') return;
+        if (!REWRITE_RN || node.source?.value !== RN || node.exportKind === 'type') return;
 
         const kept = [];
         const direct = [];
