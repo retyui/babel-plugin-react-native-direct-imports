@@ -10,4 +10,4 @@
 
 Without `packages` the plugin throws. To keep the old behavior, add `{ packages: ['react-native'] }`.
 
-`reactNativeVersion` is now optional: by default the plugin reads the installed `react-native` version (looked up from each compiled file), like it does for the other packages, instead of using the latest known map. Passing `reactNativeVersion` still overrides it.
+The `reactNativeVersion` option is removed: the plugin reads the installed `react-native` version (looked up from each compiled file), like it does for the other packages. If `react-native` can't be found, the latest known map is used. Remove `reactNativeVersion` from your config.

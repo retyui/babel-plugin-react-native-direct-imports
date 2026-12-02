@@ -9,7 +9,6 @@ plugins: [
       packages: ['react-native', 'react-native-svg'], // required
       onModuleReexport: 'error',
       silenceBatchedUpdatesWarning: false,
-      // reactNativeVersion: '0.79.2',
     },
   ],
 ];
@@ -39,11 +38,9 @@ Default: `false`.
 
 Hides the warning that is logged once when `unstable_batchedUpdates` is imported on React Native 0.86+. There it [does nothing](https://github.com/react/react-native/commit/1a623a826654db4238cddc22fb958ccb76207a74) and only calls the callback.
 
-## `reactNativeVersion`
+## React Native version
 
-Default: the installed version.
-
-The plugin reads the React Native version from `node_modules/react-native/package.json`. It looks it up from each compiled file, so a monorepo with several versions works too. Set `reactNativeVersion` (for example `'0.79.2'`) only to override it.
+There is no option for it. The plugin reads the installed version from `node_modules/react-native/package.json`, like it does for every other package. It looks it up from each compiled file, so a monorepo with several versions works too.
 
 - If React Native can't be found, the latest known map is used.
 - An unknown version uses the closest older map. A `0.88.2` or `0.89.0` app builds with the `0.88.1` map, so upgrading React Native doesn't break the build. Update the plugin to get the exact map.

@@ -55,10 +55,6 @@
  * the whole `require('pkg')` as it is, since it would be loaded anyway.
  *
  * Options:
- *   reactNativeVersion - which react-native version to generate imports for
- *     (default: the version installed next to each compiled file, or the
- *     latest known one if it isn't installed). An unknown version falls back to the
- *     closest older map, so `0.88.2` and `0.89.0` both use the `0.88.1` map.
  *   packages (required) - names of the packages to rewrite imports of, e.g.
  *     `['react-native', 'react-native-svg']`; `react-native` too is only
  *     rewritten when listed
@@ -173,7 +169,6 @@ const SELF = require('./package.json').name;
 module.exports = function reactNativeDirectImports(
   api,
   {
-    reactNativeVersion,
     packages,
     onModuleReexport = 'error',
     silenceBatchedUpdatesWarning = false,
@@ -190,15 +185,12 @@ module.exports = function reactNativeDirectImports(
       `[react-native-direct-imports] \`onModuleReexport\` must be 'error', 'warn' or 'silent', got ${JSON.stringify(onModuleReexport)}`,
     );
   }
-  // The react-native map of the file being compiled, set in `pre()`:
-  // `reactNativeVersion` when given, otherwise the version installed next to
-  // the file (like the other packages), otherwise the latest known one.
-  // Loaded once here when given, so a wrong version fails right away.
   // `react-native` is only rewritten when it is listed in `packages`.
   const REWRITE_RN = packages.includes(RN);
-  const fixedMap =
-    REWRITE_RN && reactNativeVersion != null ? loadMap(reactNativeVersion) : null;
-  let MAP = fixedMap;
+  // The react-native map of the file being compiled, set in `pre()`: the
+  // version installed next to the file (like the other packages), or the
+  // latest known one when it isn't installed.
+  let MAP = null;
   const PACKAGES = new Set(packages.filter((name) => name !== RN));
   const { resolveImport: resolveByAnalysis } = createPackageResolver(api);
 
@@ -712,7 +704,7 @@ module.exports = function reactNativeDirectImports(
     name: 'react-native-direct-imports',
     pre() {
       if (REWRITE_RN) {
-        MAP = fixedMap ?? loadMap(detectReactNativeVersion(dirOf(this)));
+        MAP = loadMap(detectReactNativeVersion(dirOf(this)));
       }
     },
     visitor: {
