@@ -1,9 +1,32 @@
 name: Release
 
+# - push to `main`: opens/updates the "version packages" PR, or publishes to
+#   npm when that PR is merged (changesets).
+# - manual run ("Run workflow", any branch): publishes a release candidate to
+#   npm under the `rc` dist-tag (`npm i babel-plugin-react-native-direct-imports@rc`).
+#   `latest` is never touched and nothing is committed or tagged.
+#
+# Both live in this file because npm trusted publishing is tied to one workflow
+# file name.
+
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: RC only. Which release the candidate is for (applied to the version in package.json)
+        type: choice
+        options:
+          - minor
+          - patch
+          - major
+        default: minor
+      dry-run:
+        description: RC only. Pack and show what would be published, but don't publish
+        type: boolean
+        default: false
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -15,6 +38,7 @@ permissions:
 jobs:
   release:
     name: Release
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -39,3 +63,54 @@ jobs:
           create-github-releases: true
         env:
           YARN_NPM_PUBLISH_PROVENANCE: "true"
+
+  release-rc:
+    name: Publish RC
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: corepack enable
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+
+      - run: yarn install --immutable
+
+      - run: yarn test
+
+      - name: Set the RC version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          VERSION=$(node -e "
+            const [major, minor, patch] = require('./package.json').version
+              .replace(/-.*/, '')
+              .split('.')
+              .map(Number);
+            const next = {
+              major: [major + 1, 0, 0],
+              minor: [major, minor + 1, 0],
+              patch: [major, minor, patch + 1],
+            }[process.env.BUMP];
+            console.log(next.join('.') + '-rc.' + process.env.GITHUB_RUN_NUMBER);
+          ")
+          npm pkg set version="$VERSION"
+          echo "Publishing $VERSION from $GITHUB_REF_NAME ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish to npm with the rc tag
+        env:
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npm publish --tag rc --provenance --access public --dry-run
+          else
+            npm publish --tag rc --provenance --access public
+          fi
