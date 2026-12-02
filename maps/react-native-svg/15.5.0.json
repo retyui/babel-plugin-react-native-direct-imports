@@ -1,0 +1,382 @@
+{
+  "Circle": [
+    "src/elements/Circle",
+    "default"
+  ],
+  "ClipPath": [
+    "src/elements/ClipPath",
+    "default"
+  ],
+  "Defs": [
+    "src/elements/Defs",
+    "default"
+  ],
+  "Ellipse": [
+    "src/elements/Ellipse",
+    "default"
+  ],
+  "FeBlend": [
+    "src/elements/filters/FeBlend",
+    "default"
+  ],
+  "FeColorMatrix": [
+    "src/elements/filters/FeColorMatrix",
+    "default"
+  ],
+  "FeComponentTransfer": [
+    "src/elements/filters/FeComponentTransfer",
+    "default"
+  ],
+  "FeComposite": [
+    "src/elements/filters/FeComposite",
+    "default"
+  ],
+  "FeConvolveMatrix": [
+    "src/elements/filters/FeConvolveMatrix",
+    "default"
+  ],
+  "FeDiffuseLighting": [
+    "src/elements/filters/FeDiffuseLighting",
+    "default"
+  ],
+  "FeDisplacementMap": [
+    "src/elements/filters/FeDisplacementMap",
+    "default"
+  ],
+  "FeDistantLight": [
+    "src/elements/filters/FeDistantLight",
+    "default"
+  ],
+  "FeDropShadow": [
+    "src/elements/filters/FeDropShadow",
+    "default"
+  ],
+  "FeFlood": [
+    "src/elements/filters/FeFlood",
+    "default"
+  ],
+  "FeFuncA": [
+    "src/elements/filters/FeComponentTransferFunction",
+    "FeFuncA"
+  ],
+  "FeFuncB": [
+    "src/elements/filters/FeComponentTransferFunction",
+    "FeFuncB"
+  ],
+  "FeFuncG": [
+    "src/elements/filters/FeComponentTransferFunction",
+    "FeFuncG"
+  ],
+  "FeFuncR": [
+    "src/elements/filters/FeComponentTransferFunction",
+    "FeFuncR"
+  ],
+  "FeGaussianBlur": [
+    "src/elements/filters/FeGaussianBlur",
+    "default"
+  ],
+  "FeImage": [
+    "src/elements/filters/FeImage",
+    "default"
+  ],
+  "FeMerge": [
+    "src/elements/filters/FeMerge",
+    "default"
+  ],
+  "FeMergeNode": [
+    "src/elements/filters/FeMergeNode",
+    "default"
+  ],
+  "FeMorphology": [
+    "src/elements/filters/FeMorphology",
+    "default"
+  ],
+  "FeOffset": [
+    "src/elements/filters/FeOffset",
+    "default"
+  ],
+  "FePointLight": [
+    "src/elements/filters/FePointLight",
+    "default"
+  ],
+  "FeSpecularLighting": [
+    "src/elements/filters/FeSpecularLighting",
+    "default"
+  ],
+  "FeSpotLight": [
+    "src/elements/filters/FeSpotLight",
+    "default"
+  ],
+  "FeTile": [
+    "src/elements/filters/FeTile",
+    "default"
+  ],
+  "FeTurbulence": [
+    "src/elements/filters/FeTurbulence",
+    "default"
+  ],
+  "Filter": [
+    "src/elements/filters/Filter",
+    "default"
+  ],
+  "ForeignObject": [
+    "src/elements/ForeignObject",
+    "default"
+  ],
+  "G": [
+    "src/elements/G",
+    "default"
+  ],
+  "Image": [
+    "src/elements/Image",
+    "default"
+  ],
+  "Line": [
+    "src/elements/Line",
+    "default"
+  ],
+  "LinearGradient": [
+    "src/elements/LinearGradient",
+    "default"
+  ],
+  "LocalSvg": [
+    "src/deprecated",
+    "LocalSvg"
+  ],
+  "Marker": [
+    "src/elements/Marker",
+    "default"
+  ],
+  "Mask": [
+    "src/elements/Mask",
+    "default"
+  ],
+  "Path": [
+    "src/elements/Path",
+    "default"
+  ],
+  "Pattern": [
+    "src/elements/Pattern",
+    "default"
+  ],
+  "Polygon": [
+    "src/elements/Polygon",
+    "default"
+  ],
+  "Polyline": [
+    "src/elements/Polyline",
+    "default"
+  ],
+  "RNSVGCircle": [
+    "src/fabric/CircleNativeComponent",
+    "default"
+  ],
+  "RNSVGClipPath": [
+    "src/fabric/ClipPathNativeComponent",
+    "default"
+  ],
+  "RNSVGDefs": [
+    "src/fabric/DefsNativeComponent",
+    "default"
+  ],
+  "RNSVGEllipse": [
+    "src/fabric/EllipseNativeComponent",
+    "default"
+  ],
+  "RNSVGFeColorMatrix": [
+    "src/fabric/FeColorMatrixNativeComponent",
+    "default"
+  ],
+  "RNSVGFeGaussianBlur": [
+    "src/fabric/FeGaussianBlurNativeComponent",
+    "default"
+  ],
+  "RNSVGFeMerge": [
+    "src/fabric/FeMergeNativeComponent",
+    "default"
+  ],
+  "RNSVGFeOffset": [
+    "src/fabric/FeOffsetNativeComponent",
+    "default"
+  ],
+  "RNSVGFilter": [
+    "src/fabric/FilterNativeComponent",
+    "default"
+  ],
+  "RNSVGForeignObject": [
+    "src/fabric/ForeignObjectNativeComponent",
+    "default"
+  ],
+  "RNSVGGroup": [
+    "src/fabric/GroupNativeComponent",
+    "default"
+  ],
+  "RNSVGImage": [
+    "src/fabric/ImageNativeComponent",
+    "default"
+  ],
+  "RNSVGLine": [
+    "src/fabric/LineNativeComponent",
+    "default"
+  ],
+  "RNSVGLinearGradient": [
+    "src/fabric/LinearGradientNativeComponent",
+    "default"
+  ],
+  "RNSVGMarker": [
+    "src/fabric/MarkerNativeComponent",
+    "default"
+  ],
+  "RNSVGMask": [
+    "src/fabric/MaskNativeComponent",
+    "default"
+  ],
+  "RNSVGPath": [
+    "src/fabric/PathNativeComponent",
+    "default"
+  ],
+  "RNSVGPattern": [
+    "src/fabric/PatternNativeComponent",
+    "default"
+  ],
+  "RNSVGRadialGradient": [
+    "src/fabric/RadialGradientNativeComponent",
+    "default"
+  ],
+  "RNSVGRect": [
+    "src/fabric/RectNativeComponent",
+    "default"
+  ],
+  "RNSVGSvgAndroid": [
+    "src/fabric/AndroidSvgViewNativeComponent",
+    "default"
+  ],
+  "RNSVGSvgIOS": [
+    "src/fabric/IOSSvgViewNativeComponent",
+    "default"
+  ],
+  "RNSVGSymbol": [
+    "src/fabric/SymbolNativeComponent",
+    "default"
+  ],
+  "RNSVGTSpan": [
+    "src/fabric/TSpanNativeComponent",
+    "default"
+  ],
+  "RNSVGText": [
+    "src/fabric/TextNativeComponent",
+    "default"
+  ],
+  "RNSVGTextPath": [
+    "src/fabric/TextPathNativeComponent",
+    "default"
+  ],
+  "RNSVGUse": [
+    "src/fabric/UseNativeComponent",
+    "default"
+  ],
+  "RadialGradient": [
+    "src/elements/RadialGradient",
+    "default"
+  ],
+  "Rect": [
+    "src/elements/Rect",
+    "default"
+  ],
+  "Shape": [
+    "src/elements/Shape",
+    "default"
+  ],
+  "Stop": [
+    "src/elements/Stop",
+    "default"
+  ],
+  "Svg": [
+    "src/elements/Svg",
+    "default"
+  ],
+  "SvgAst": [
+    "src/xml",
+    "SvgAst"
+  ],
+  "SvgCss": [
+    "src/deprecated",
+    "SvgCss"
+  ],
+  "SvgCssUri": [
+    "src/deprecated",
+    "SvgCssUri"
+  ],
+  "SvgFromUri": [
+    "src/xml",
+    "SvgFromUri"
+  ],
+  "SvgFromXml": [
+    "src/xml",
+    "SvgFromXml"
+  ],
+  "SvgUri": [
+    "src/xml",
+    "SvgUri"
+  ],
+  "SvgWithCss": [
+    "src/deprecated",
+    "SvgWithCss"
+  ],
+  "SvgWithCssUri": [
+    "src/deprecated",
+    "SvgWithCssUri"
+  ],
+  "SvgXml": [
+    "src/xml",
+    "SvgXml"
+  ],
+  "Symbol": [
+    "src/elements/Symbol",
+    "default"
+  ],
+  "TSpan": [
+    "src/elements/TSpan",
+    "default"
+  ],
+  "Text": [
+    "src/elements/Text",
+    "default"
+  ],
+  "TextPath": [
+    "src/elements/TextPath",
+    "default"
+  ],
+  "Use": [
+    "src/elements/Use",
+    "default"
+  ],
+  "WithLocalSvg": [
+    "src/deprecated",
+    "WithLocalSvg"
+  ],
+  "camelCase": [
+    "src/xml",
+    "camelCase"
+  ],
+  "default": [
+    "src/elements/Svg",
+    "default"
+  ],
+  "fetchText": [
+    "src/xml",
+    "fetchText"
+  ],
+  "inlineStyles": [
+    "src/deprecated",
+    "inlineStyles"
+  ],
+  "loadLocalRawResource": [
+    "src/deprecated",
+    "loadLocalRawResource"
+  ],
+  "parse": [
+    "src/xml",
+    "parse"
+  ]
+}

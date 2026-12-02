@@ -380,24 +380,33 @@ test('the shipped maps.json resolves identically to every committed per-version 
   const fs = require('node:fs');
   const path = require('node:path');
   const mapsDir = path.join(__dirname, '..', 'maps');
-  const versions = fs
-    .readdirSync(mapsDir)
-    .filter((file) => file.endsWith('.json'))
-    .map((file) => file.slice(0, -'.json'.length));
+  const minVersions = { 'react-native': 100, 'react-native-svg': 25 };
 
-  assert.ok(versions.length > 100, `expected all versions, got ${versions.length}`);
+  for (const [packageName, minVersionCount] of Object.entries(minVersions)) {
+    const versions = fs
+      .readdirSync(path.join(mapsDir, packageName))
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => file.slice(0, -'.json'.length));
 
-  for (const version of versions) {
-    assert.deepStrictEqual(
-      plugin.loadMap(version),
-      JSON.parse(fs.readFileSync(path.join(mapsDir, `${version}.json`), 'utf8')),
-      `maps.json disagrees with maps/${version}`,
+    assert.ok(
+      versions.length >= minVersionCount,
+      `expected all ${packageName} versions, got ${versions.length}`,
     );
+
+    for (const version of versions) {
+      assert.deepStrictEqual(
+        plugin.loadPackageMap(packageName, version),
+        JSON.parse(
+          fs.readFileSync(path.join(mapsDir, packageName, `${version}.json`), 'utf8'),
+        ),
+        `maps.json disagrees with maps/${packageName}/${version}`,
+      );
+    }
   }
 });
 
 test('defaults to the latest known version', () => {
-  const data = require('../maps.json');
+  const data = require('../maps.json')['react-native'];
   assert.deepStrictEqual(plugin.loadMap(), plugin.loadMap(data.latest));
 });
 
@@ -409,7 +418,7 @@ test('names only present on some versions stay absent outside their window', () 
 });
 
 test('falls back to the closest older map for an unknown version', () => {
-  const data = require('../maps.json');
+  const data = require('../maps.json')['react-native'];
   const latest = data.latest;
 
   // a patch/minor newer than anything known (the common case: the user
@@ -431,7 +440,7 @@ test('falls back to the closest older map for an unknown version', () => {
 });
 
 test('throws only when the version predates every known map', () => {
-  const first = require('../maps.json').versions[0];
+  const first = require('../maps.json')['react-native'].versions[0];
   assert.deepStrictEqual(plugin.loadMap(first), plugin.loadMap(first));
   assert.throws(
     () => plugin.loadMap('0.1.0'),

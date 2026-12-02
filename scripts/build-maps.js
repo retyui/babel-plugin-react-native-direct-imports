@@ -1,9 +1,16 @@
 #!/usr/bin/env node
 /**
- * Dev-only: folds the per-version `maps/<version>.json` files into a single
- * `maps.json` with Format B encoding (version ranges + interned values), which
- * is what gets published to npm. The per-version files stay the source of
- * truth in the repo so they keep diffing cleanly in PRs.
+ * Dev-only: folds the per-version `maps/<package>/<version>.json` files into a
+ * single `maps.json` with Format B encoding (version ranges + interned
+ * values), which is what gets published to npm. The per-version files stay the
+ * source of truth in the repo so they keep diffing cleanly in PRs.
+ *
+ * `maps.json` has one Format B block per package:
+ *
+ *   {
+ *     "react-native": { ...Format B... },
+ *     "react-native-svg": { ...Format B... }
+ *   }
  *
  * Format B:
  *   {
@@ -48,23 +55,26 @@ const compareVersions = (a, b) => {
   return 0;
 };
 
-const readVersionMaps = () => {
+const readVersionMaps = (packageDir) => {
+  const dir = path.join(MAPS_DIR, packageDir);
   const versions = fs
-    .readdirSync(MAPS_DIR)
+    .readdirSync(dir)
     .filter((file) => file.endsWith('.json'))
     .map((file) => file.slice(0, -'.json'.length))
     .sort(compareVersions);
 
   return versions.map((version) => ({
     version,
-    map: JSON.parse(fs.readFileSync(path.join(MAPS_DIR, `${version}.json`), 'utf8')),
+    map: JSON.parse(fs.readFileSync(path.join(dir, `${version}.json`), 'utf8')),
   }));
 };
 
-const build = () => {
-  const entries = readVersionMaps();
+const buildPackage = (packageDir) => {
+  const entries = readVersionMaps(packageDir);
   if (entries.length === 0) {
-    throw new Error('No maps found in maps/ — run `yarn generate-maps` first.');
+    throw new Error(
+      `No maps found in maps/${packageDir}/ — run \`yarn generate-maps\` first.`,
+    );
   }
 
   const versions = entries.map(({ version }) => version);
@@ -123,21 +133,39 @@ const build = () => {
     exports[name] = present.map(({ from, to, value }) => [from, to, value]);
   }
 
-  const output = { format: FORMAT_VERSION, latest, versions, values, exports };
-
-  fs.writeFileSync(OUT, JSON.stringify(output) + '\n');
-
   const uniqueContents = new Set(
     entries.map(({ map }) => JSON.stringify(map)),
   ).size;
-  const windows = Object.values(exports).reduce(
+  const windowCount = Object.values(exports).reduce(
     (sum, value) => sum + (typeof value === 'number' ? 1 : value.length),
     0,
   );
   console.log(
-    `maps.json: ${entries.length} versions -> ${uniqueContents} distinct maps, ` +
-      `${values.length} values, ${windows} windows, ${fs.statSync(OUT).size} bytes`,
+    `${packageDir}: ${entries.length} versions -> ${uniqueContents} distinct maps, ` +
+      `${values.length} values, ${windowCount} windows`,
   );
+
+  return { format: FORMAT_VERSION, latest, versions, values, exports };
+};
+
+const build = () => {
+  const packageDirs = fs
+    .readdirSync(MAPS_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  if (packageDirs.length === 0) {
+    throw new Error('No maps found in maps/ — run `yarn generate-maps` first.');
+  }
+
+  const output = {};
+  for (const packageDir of packageDirs) {
+    output[packageDir] = buildPackage(packageDir);
+  }
+
+  fs.writeFileSync(OUT, JSON.stringify(output) + '\n');
+  console.log(`maps.json: ${fs.statSync(OUT).size} bytes`);
 };
 
 build();

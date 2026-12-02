@@ -63,7 +63,69 @@ Then reset the Metro cache once (`npx react-native start --reset-cache` or `npx 
 
 `reactNativeVersion` picks the React Native version to generate imports for (default: the latest known). An unknown version falls back to the closest older map — a `0.88.2` or `0.89.0` app keeps building with the `0.88.1` map — so upgrading React Native no longer breaks the build, though updating the plugin still gets you the exact map. Only a version older than everything the plugin knows (`< 0.70.0`) fails.
 
+`packages` (default: `[]`) lists other packages to rewrite imports of, see [Other packages](#other-packages).
+
+`onModuleReexport` (default: `'error'`) is what happens on `module.exports = require('react-native')` (or of a listed package), which re-exports the whole package and keeps all of it in the bundle: `'error'` fails the build, `'warn'` logs a warning and leaves the code as it is, `'silent'` just leaves it. For listed packages it also covers `const x = require('pkg'); module.exports = x`.
+
 `silenceBatchedUpdatesWarning` (default: `false`) hides the warning logged once when `unstable_batchedUpdates` is imported on React Native 0.86+, where it [does nothing](https://github.com/react/react-native/commit/1a623a826654db4238cddc22fb958ccb76207a74) and just calls the callback.
+
+## Other packages
+
+The same idea works for other packages. List them in `packages`:
+
+```js
+['react-native-direct-imports', { packages: ['react-native-svg'] }];
+```
+
+```js
+import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+
+// ↓ becomes
+
+import Svg from 'react-native-svg/src/elements/Svg';
+import Defs from 'react-native-svg/src/elements/Defs';
+import LinearGradient from 'react-native-svg/src/elements/LinearGradient';
+import Path from 'react-native-svg/src/elements/Path';
+import Rect from 'react-native-svg/src/elements/Rect';
+import Stop from 'react-native-svg/src/elements/Stop';
+```
+
+### Packages with a map
+
+| Package | Versions |
+| --- | --- |
+| [`react-native-svg`](https://github.com/software-mansion/react-native-svg) | `15.0.0` and newer |
+
+Like `react-native`, these ship a map per version. The version is read from the **installed** package, so there is nothing to configure: an unknown version falls back to the closest older map (a `15.99.0` install uses the `15.16.2` map). A version older than the first map (`< 15.0.0` for `react-native-svg`) throws a build error.
+
+### Any other package
+
+A package without a shipped map is resolved from the **installed** package instead: the plugin picks its entry file like Metro does (`react-native`, then `module`, then `main` of its `package.json`) and follows the re-exports (`export * from`, `export { default as X } from`, `import X from '...'; export { X }`, ...) to the file that defines each name. Only the files on the way to the names you import are parsed, once per process. A package that isn't installed, or whose entry has no ES module exports (a CommonJS-only build), throws a build error instead of silently doing nothing.
+
+### What gets rewritten
+
+- Default and named imports and `export { ... } from 'pkg'` re-exports are rewritten; each one becomes its own `import` / `export ... from`. Namespace imports, type imports and names that aren't in the map (or can't be traced to a file inside the package) stay as they are.
+- `require('pkg')` is rewritten like it is for `react-native`, but all or nothing. These are rewritten:
+
+  ```js
+  const { Svg, Path: P } = require('react-native-svg');
+  const RNSvg = require('react-native-svg');
+  RNSvg.G; RNSvg['Rect'];
+  require('react-native-svg').Circle;
+
+  // ↓ becomes
+
+  const Svg = require('react-native-svg/src/elements/Svg').default,
+    P = require('react-native-svg/src/elements/Path').default;
+  require('react-native-svg/src/elements/G').default; // each usage is a lazy inline require
+  require('react-native-svg/src/elements/Rect').default;
+  require('react-native-svg/src/elements/Circle').default;
+  ```
+
+  If a binding is used any other way, the whole `require` stays as written, because the whole package is loaded through it anyway: `fn(RNSvg)`, `const x = RNSvg`, `RNSvg.Unknown`, `RNSvg.G = ...`, `delete RNSvg.G`, `{ ...RNSvg }`, `Object.keys(RNSvg)`, `RNSvg[name]`, `export const RNSvg = require(...)`, `{ Svg, ...rest } = require(...)`, `{ Svg = fallback } = require(...)`. `module.exports = require('pkg')` and `module.exports = RNSvg` follow [`onModuleReexport`](#usage).
+- `export * from 'pkg'` is not rewritten.
+- Direct imports skip everything else the barrel does, including its side effects.
+- Packages with an [`exports`](https://nodejs.org/api/packages.html#exports) field are resolved through it: the entry is `exports["."]` (conditions `react-native`, `import`, `module`, `default`), and each import gets the public subpath its file is exposed as (`"./shapes/*": "./src/elements/*.ts"` turns `src/elements/Circle.ts` into `pkg/shapes/Circle`). A file that `exports` doesn't expose can't be imported from outside, so that import stays as it is.
 
 ## Notes
 
@@ -80,16 +142,20 @@ Then reset the Metro cache once (`npx react-native start --reset-cache` or `npx 
 
 ## Generating maps (development)
 
-The map lives in two shapes:
+Each map lives in two shapes:
 
-- [`maps/<version>.json`](maps) — one pretty-printed file per React Native version. This is the committed source of truth, so adding a version stays a small reviewable diff.
-- `maps.json` — all versions folded into one file with version ranges and interned values (≈15 KB vs ≈980 KB, and a ≈9 KB npm tarball instead of ≈19 KB). Generated automatically before tests and before packing, gitignored, and the only map that ships.
+- [`maps/<package>/<version>.json`](maps) — one pretty-printed file per package version (`react-native` from 0.70.0, `react-native-svg` from 15.0.0). This is the committed source of truth, so adding a version stays a small reviewable diff.
+- `maps.json` — all packages and versions folded into one file with version ranges and interned values (≈22 KB vs ≈1 MB). Generated automatically before tests and before packing, gitignored, and the only map that ships.
 
 ```bash
-yarn generate-maps            # fetch react-native/index.js for all versions -> maps/*.json
-yarn generate-maps 0.88.1     # specific versions
-yarn build-maps               # fold maps/*.json -> maps.json (also runs on test/prepack)
+yarn generate-maps                          # all packages, all versions -> maps/<package>/*.json
+yarn generate-maps react-native-svg         # one package
+yarn generate-maps react-native-svg 15.16.2 # specific versions
+yarn generate-maps 0.88.1                   # bare versions are react-native versions
+yarn build-maps                             # fold maps/**/*.json -> maps.json (also runs on test/prepack)
 ```
+
+`react-native` maps are read from the lazy getters of `react-native/index.js`. `react-native-svg` maps are generated by downloading each published tarball and running the same resolver the plugin uses for unmapped packages over every name the entry exports (needs `tar`).
 
 ## License
 
