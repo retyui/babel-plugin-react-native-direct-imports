@@ -9,6 +9,7 @@
   "main": "index.js",
   "files": [
     "index.js",
+    "resolve-package.js",
     "maps.json"
   ],
   "scripts": {

@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 /**
- * Dev-only: generates `maps/<version>.json` for every stable react-native
- * release starting from 0.70.0 (no nightlies, no prereleases, no 1000.0.0).
+ * Dev-only: generates `maps/<package>/<version>.json` for the supported
+ * packages (no nightlies, no prereleases):
+ *
+ *   react-native      every stable release from 0.70.0
+ *   react-native-svg  every stable release from 15.0.0
+ *
+ * ## react-native
  *
  * For each version it fetches `react-native/index.js` from jsDelivr, parses the
  * lazy getters and turns them into map entries:
@@ -21,16 +26,33 @@
  * Getters that don't end with `return require(...)` (removed APIs that throw,
  * no-op shims) are skipped.
  *
+ * ## react-native-svg
+ *
+ * For each version it downloads the published tarball, extracts `src/` and
+ * runs the same resolver the plugin uses at runtime for packages without a
+ * map (`resolve-package.js`) over every name the entry exports:
+ *
+ *   Defs -> ['src/elements/Defs', 'default']
+ *   FeFuncA -> ['src/elements/filters/FeComponentTransferFunction', 'FeFuncA']
+ *
+ * Paths are relative to the package root. Names that stay in the entry file
+ * (nothing to redirect to) are skipped.
+ *
  * Usage:
- *   node scripts/generate-maps.js            # all versions
- *   node scripts/generate-maps.js 0.88.1     # selected versions
+ *   node scripts/generate-maps.js                          # everything
+ *   node scripts/generate-maps.js react-native-svg         # one package
+ *   node scripts/generate-maps.js react-native-svg 15.16.2 # selected versions
+ *   node scripts/generate-maps.js 0.88.1                   # react-native versions
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { parse } = require('hermes-parser');
+const babel = require('@babel/core');
+const { createPackageResolver } = require('../resolve-package');
 
-const MIN_MINOR = 70;
 const CONCURRENCY = 4;
 const MAPS_DIR = path.join(__dirname, '..', 'maps');
 const CDN = 'https://cdn.jsdelivr.net/npm/react-native';
@@ -80,15 +102,20 @@ const mapLimit = async (items, limit, fn) => {
 const parseFlow = (code) =>
   parse(code, { flow: 'all', sourceType: 'module', babel: false });
 
-const getStableVersions = async () => {
-  const { versions } = await fetchJson('https://registry.npmjs.org/react-native');
+const compareVersions = (a, b) => {
+  const pa = a.split('.').map(Number);
+  const pb = b.split('.').map(Number);
+  return pa[0] - pb[0] || pa[1] - pb[1] || pa[2] - pb[2];
+};
+
+// Stable releases of `packageName` that pass `isSupported`, ascending.
+const getStableVersions = async (packageName, isSupported) => {
+  const { versions } = await fetchJson(
+    `https://registry.npmjs.org/${packageName}`,
+  );
   return Object.keys(versions)
-    .filter((v) => /^0\.\d+\.\d+$/.test(v) && Number(v.split('.')[1]) >= MIN_MINOR)
-    .sort((a, b) => {
-      const [, am, ap] = a.split('.').map(Number);
-      const [, bm, bp] = b.split('.').map(Number);
-      return am - bm || ap - bp;
-    });
+    .filter((v) => /^\d+\.\d+\.\d+$/.test(v) && isSupported(v.split('.').map(Number)))
+    .sort(compareVersions);
 };
 
 // `require('./X')` / `require('./X').prop` -> { source, prop }
@@ -178,7 +205,7 @@ const extractGetters = (code) => {
   return entries;
 };
 
-const generateMap = async (version) => {
+const generateReactNativeMap = async (version) => {
   const indexCode = await fetchText(`${CDN}@${version}/index.js`);
 
   return Object.fromEntries(
@@ -189,27 +216,103 @@ const generateMap = async (version) => {
   );
 };
 
-const main = async () => {
-  const requested = process.argv.slice(2);
-  const versions = requested.length > 0 ? requested : await getStableVersions();
+const downloadTarball = async (url, file) => {
+  const res = await limited(() => fetch(url));
+  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
+  fs.writeFileSync(file, Buffer.from(await limited(() => res.arrayBuffer())));
+};
 
-  fs.mkdirSync(MAPS_DIR, { recursive: true });
-  console.log(`Generating maps for ${versions.length} react-native versions`);
+// Resolves every export of the package's entry to the module defining it.
+const generatePackageMap = (packageName) => async (version) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-maps-'));
+  try {
+    const root = path.join(tmp, 'node_modules', packageName);
+    fs.mkdirSync(root, { recursive: true });
+
+    const tarball = path.join(tmp, 'package.tgz');
+    await downloadTarball(
+      `https://registry.npmjs.org/${packageName}/-/${packageName}-${version}.tgz`,
+      tarball,
+    );
+    execFileSync('tar', [
+      '-xzf',
+      tarball,
+      '-C',
+      root,
+      '--strip-components=1',
+      'package/package.json',
+      'package/src',
+    ]);
+
+    const { resolveImport, listExports } = createPackageResolver(babel);
+    const map = {};
+    for (const name of listExports(packageName, tmp).sort()) {
+      const resolved = resolveImport(packageName, tmp, name);
+      if (!resolved) continue;
+      const [source, exportName] = resolved;
+      map[name] = [source.slice(packageName.length + 1), exportName];
+    }
+    return map;
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+};
+
+const PACKAGES = {
+  'react-native': {
+    isSupported: ([major, minor]) => major === 0 && minor >= 70,
+    generateMap: generateReactNativeMap,
+  },
+  'react-native-svg': {
+    isSupported: ([major]) => major >= 15,
+    generateMap: generatePackageMap('react-native-svg'),
+  },
+};
+
+const generatePackage = async (packageName, requestedVersions) => {
+  const { isSupported, generateMap } = PACKAGES[packageName];
+  const dir = path.join(MAPS_DIR, packageName);
+  const versions =
+    requestedVersions.length > 0
+      ? requestedVersions
+      : await getStableVersions(packageName, isSupported);
+
+  fs.mkdirSync(dir, { recursive: true });
+  console.log(`Generating maps for ${versions.length} ${packageName} versions`);
 
   let failed = 0;
   await mapLimit(versions, CONCURRENCY, async (version) => {
     try {
       const map = await generateMap(version);
       fs.writeFileSync(
-        path.join(MAPS_DIR, `${version}.json`),
+        path.join(dir, `${version}.json`),
         JSON.stringify(map, null, 2) + '\n',
       );
-      console.log(`✔ ${version} (${Object.keys(map).length} entries)`);
+      console.log(`✔ ${packageName} ${version} (${Object.keys(map).length} entries)`);
     } catch (error) {
       failed++;
-      console.error(`✖ ${version}: ${error.message}`);
+      console.error(`✖ ${packageName} ${version}: ${error.message}`);
     }
   });
+
+  return failed;
+};
+
+const main = async () => {
+  const args = process.argv.slice(2);
+
+  // `generate-maps [package] [versions...]`; bare versions mean react-native.
+  let packageNames = Object.keys(PACKAGES);
+  if (args[0] in PACKAGES) {
+    packageNames = [args.shift()];
+  } else if (args.length > 0) {
+    packageNames = ['react-native'];
+  }
+
+  let failed = 0;
+  for (const packageName of packageNames) {
+    failed += await generatePackage(packageName, args);
+  }
 
   if (failed > 0) process.exitCode = 1;
 };
