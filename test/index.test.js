@@ -407,3 +407,34 @@ test('names only present on some versions stay absent outside their window', () 
   assert.strictEqual(plugin.loadMap('0.85.3').unstable_batchedUpdates.length, 2);
   assert.strictEqual('unstable_batchedUpdates' in plugin.loadMap('0.86.0'), false);
 });
+
+test('falls back to the closest older map for an unknown version', () => {
+  const data = require('../maps.json');
+  const latest = data.latest;
+
+  // a patch/minor newer than anything known (the common case: the user
+  // upgraded react-native before updating the plugin)
+  assert.deepStrictEqual(plugin.loadMap('99.0.0'), plugin.loadMap(latest));
+  assert.deepStrictEqual(
+    plugin.loadMap('0.88.2'),
+    plugin.loadMap(data.versions.at(-1)),
+  );
+
+  // a patch that was never published (0.72.16 and 0.86.1 don't exist)
+  assert.deepStrictEqual(plugin.loadMap('0.72.16'), plugin.loadMap('0.72.15'));
+  assert.deepStrictEqual(plugin.loadMap('0.86.1'), plugin.loadMap('0.86.0'));
+
+  // never resolves a version to a map that post-dates it
+  assert.deepStrictEqual(plugin.loadMap('0.76.0'), plugin.loadMap('0.76.0'));
+  assert.deepStrictEqual(plugin.loadMap('0.76.1'), plugin.loadMap('0.76.1'));
+  assert.notDeepStrictEqual(plugin.loadMap('0.76.0'), plugin.loadMap('0.77.0'));
+});
+
+test('throws only when the version predates every known map', () => {
+  const first = require('../maps.json').versions[0];
+  assert.deepStrictEqual(plugin.loadMap(first), plugin.loadMap(first));
+  assert.throws(
+    () => plugin.loadMap('0.1.0'),
+    /No map for react-native 0\.1\.0\. Available versions: /,
+  );
+});

@@ -39,7 +39,8 @@
  *
  * Options:
  *   reactNativeVersion - which react-native version to generate imports for
- *     (defaults to the latest known one)
+ *     (defaults to the latest known one). An unknown version falls back to the
+ *     closest older map, so `0.88.2` and `0.89.0` both use the `0.88.1` map.
  *   silenceBatchedUpdatesWarning - hides the `unstable_batchedUpdates` no-op
  *     warning on 0.86+
  */
@@ -82,13 +83,26 @@ const pickWindow = (windows, version) => {
 
 const resolvedMaps = new Map();
 
+// `versions` is ascending, so the last one that doesn't post-date `requested`
+// is the closest match: `0.88.2` and `0.89.0` both pick the `0.88.1` map.
+// Returns `null` when the request predates every known map.
+const findMapVersion = (versions, requested) => {
+  let found = null;
+  for (const version of versions) {
+    if (compareVersions(version, requested) > 0) break;
+    found = version;
+  }
+  return found;
+};
+
 const loadMap = (version) => {
   const data = loadData();
-  const selected = version ?? data.latest;
+  const selected =
+    version == null ? data.latest : findMapVersion(data.versions, version);
 
-  if (!data.versions.includes(selected)) {
+  if (selected === null) {
     throw new Error(
-      `[react-native-direct-imports] No map for react-native ${selected}. Available versions: ${data.versions.join(', ')}`,
+      `[react-native-direct-imports] No map for react-native ${version}. Available versions: ${data.versions.join(', ')}`,
     );
   }
 

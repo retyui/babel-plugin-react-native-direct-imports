@@ -61,7 +61,7 @@ module.exports = {
 
 Then reset the Metro cache once (`npx react-native start --reset-cache` or `npx expo start --clear`).
 
-`reactNativeVersion` picks the React Native version to generate imports for (default: the latest known). Every stable release from `0.70.0` is covered. The version must be one the plugin knows about, otherwise the build fails, so update the plugin after upgrading React Native.
+`reactNativeVersion` picks the React Native version to generate imports for (default: the latest known). An unknown version falls back to the closest older map — a `0.88.2` or `0.89.0` app keeps building with the `0.88.1` map — so upgrading React Native no longer breaks the build, though updating the plugin still gets you the exact map. Only a version older than everything the plugin knows (`< 0.70.0`) fails.
 
 `silenceBatchedUpdatesWarning` (default: `false`) hides the warning logged once when `unstable_batchedUpdates` is imported on React Native 0.86+, where it [does nothing](https://github.com/react/react-native/commit/1a623a826654db4238cddc22fb958ccb76207a74) and just calls the callback.
 
