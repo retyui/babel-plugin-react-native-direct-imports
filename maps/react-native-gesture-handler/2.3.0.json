@@ -126,5 +126,9 @@
   "getByGestureTestId": [
     "src/jestUtils",
     "getByGestureTestId"
+  ],
+  "#setup": [
+    "import { initialize } from 'react-native-gesture-handler/src/init';",
+    "initialize();"
   ]
 }

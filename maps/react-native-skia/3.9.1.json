@@ -946,5 +946,8 @@
   "vec": [
     "src/skia/core/Vector",
     "vec"
+  ],
+  "#setup": [
+    "import 'react-native-skia/src/skia/NativeSetup';"
   ]
 }

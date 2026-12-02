@@ -238,5 +238,10 @@
   "useTapGesture": [
     "src/v3/hooks/gestures/tap/useTapGesture",
     "useTapGesture"
+  ],
+  "#setup": [
+    "import 'react-native-gesture-handler/src/globals';",
+    "import { initialize } from 'react-native-gesture-handler/src/init';",
+    "initialize();"
   ]
 }

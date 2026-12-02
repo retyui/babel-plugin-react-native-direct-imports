@@ -38,6 +38,12 @@
  * Paths are relative to the package root. Names that stay in the entry file
  * (nothing to redirect to) are skipped.
  *
+ * Code the entry runs on load (`import './globals'`, `initialize()`) is
+ * stored under the reserved `#setup` key, one line per item, with paths
+ * rewritten to package paths:
+ *
+ *   "#setup": ["import 'pkg/src/globals';", "import { initialize } from 'pkg/src/init';", "initialize();"]
+ *
  * Usage:
  *   node scripts/generate-maps.js                          # everything
  *   node scripts/generate-maps.js react-native-svg         # one package
@@ -249,7 +255,7 @@ const generatePackageMap = (packageName, config = {}) => async (version) => {
       ...(config.extract ?? ['src']).map((dir) => `package/${dir}`),
     ]);
 
-    const { resolveImport, listExports } = createPackageResolver(babel, {
+    const { resolveImport, listExports, listSetup } = createPackageResolver(babel, {
       entry: config.entry,
       ignoreExports: config.ignoreExports,
     });
@@ -260,6 +266,13 @@ const generatePackageMap = (packageName, config = {}) => async (version) => {
       const [source, exportName] = resolved;
       map[name] = [source.slice(packageName.length + 1), exportName];
     }
+
+    // What the entry runs on load (skipped by direct imports): the plugin
+    // imports it as a setup module, see `scripts/build-maps.js`.
+    const setup = listSetup(packageName, tmp, (message) =>
+      console.warn(`  ${packageName} ${version} setup: ${message}`),
+    );
+    if (setup.length > 0) map['#setup'] = setup;
     return map;
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

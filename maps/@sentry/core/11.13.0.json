@@ -1738,5 +1738,9 @@
   "zodErrorsIntegration": [
     "build/esm/integrations/zoderrors",
     "zodErrorsIntegration"
+  ],
+  "#setup": [
+    "import '@sentry/core/build/esm/tracing/index';",
+    "import '@sentry/core/build/esm/integrations/featureFlags/index';"
   ]
 }

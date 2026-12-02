@@ -126,5 +126,9 @@
   "gestureHandlerRootHOC": [
     "src/gestureHandlerRootHOC",
     "default"
+  ],
+  "#setup": [
+    "import { initialize } from 'react-native-gesture-handler/src/init';",
+    "initialize();"
   ]
 }

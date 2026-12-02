@@ -107,8 +107,28 @@ import Stop from 'react-native-svg/src/elements/Stop';
 
 Add the ones you use to `packages`. The deep paths of the `@sentry/*` packages aren't listed in their [`exports`](https://nodejs.org/api/packages.html#exports) field, so Metro needs package exports off (or a `resolveRequest` that allows them) to resolve them.
 
-> [!WARNING]
-> A direct import skips everything the package's entry file does when it is loaded. For some of these packages that is **setup code**: `react-native-reanimated` (`initializeReanimatedModule`), `react-native-gesture-handler` (`initialize()` starts the native event receiver), `react-native-skia` (`NativeSetup`) and `react-native-screens` (`NativeScreensModule`). If nothing else in your app loads the package root, that setup never runs. Keep one plain `import 'react-native-reanimated'`-style import (or an import the plugin can't rewrite) in your app's entry file, and test on a device after enabling these.
+#### Setup modules
+
+Some entry files run **setup code** when they are loaded, which a direct import alone would skip: `react-native-reanimated` (`initializeReanimatedModule(...)`), `react-native-gesture-handler` (`initialize()` starts the native event receiver), `react-native-skia` (`NativeSetup`), `react-native-screens` (`NativeScreensModule`) and `@sentry/core` 11.x. For these, the plugin ships that code (and only that code, not the re-exports) as a small setup module per version, and imports it first in every file where it rewrites the package:
+
+```js
+import { useSharedValue } from 'react-native-reanimated';
+
+// ↓ becomes
+
+import 'babel-plugin-react-native-direct-imports/setup/react-native-reanimated/0';
+import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';
+```
+
+```js
+// babel-plugin-react-native-direct-imports/setup/react-native-reanimated/0.js
+import 'react-native-reanimated/src/publicGlobals';
+import { initializeReanimatedModule } from 'react-native-reanimated/src/initializers';
+import { ReanimatedModule } from 'react-native-reanimated/src/ReanimatedModule/index';
+initializeReanimatedModule(ReanimatedModule);
+```
+
+Modules are cached, so the setup runs once per app. The setup modules are generated from each version's entry file: side-effect imports, top-level calls and the imports they use are kept; exports and declarations (like `react-native-notify-kit`'s `new NotifeeApiModule()`) are not. Packages without a shipped map get no setup module.
 
 Like `react-native`, these ship a map per version. The version is read from the **installed** package, so there is nothing to configure: an unknown version falls back to the closest older map (a `15.99.0` install uses the `15.16.2` map). A version older than the first map (`< 15.0.0` for `react-native-svg`) throws a build error.
 
@@ -138,7 +158,7 @@ A package without a shipped map is resolved from the **installed** package inste
 
   If a binding is used any other way, the whole `require` stays as written, because the whole package is loaded through it anyway: `fn(RNSvg)`, `const x = RNSvg`, `RNSvg.Unknown`, `RNSvg.G = ...`, `delete RNSvg.G`, `{ ...RNSvg }`, `Object.keys(RNSvg)`, `RNSvg[name]`, `export const RNSvg = require(...)`, `{ Svg, ...rest } = require(...)`, `{ Svg = fallback } = require(...)`. `module.exports = require('pkg')` and `module.exports = RNSvg` follow [`onModuleReexport`](#usage).
 - `export * from 'pkg'` is not rewritten.
-- Direct imports skip everything else the barrel does, including its side effects.
+- Direct imports skip everything else the barrel does, including its side effects, except the setup of the [packages with a map](#setup-modules).
 - Packages with an [`exports`](https://nodejs.org/api/packages.html#exports) field are resolved through it: the entry is `exports["."]` (conditions `react-native`, `import`, `module`, `default`), and each import gets the public subpath its file is exposed as (`"./shapes/*": "./src/elements/*.ts"` turns `src/elements/Circle.ts` into `pkg/shapes/Circle`). A file that `exports` doesn't expose can't be imported from outside, so that import stays as it is.
 
 ## Notes

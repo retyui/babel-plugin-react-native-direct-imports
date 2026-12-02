@@ -754,5 +754,11 @@
   "withTiming": [
     "src/animation/timing",
     "withTiming"
+  ],
+  "#setup": [
+    "import 'react-native-reanimated/src/publicGlobals';",
+    "import { initializeReanimatedModule } from 'react-native-reanimated/src/initializers';",
+    "import { ReanimatedModule } from 'react-native-reanimated/src/ReanimatedModule/index';",
+    "initializeReanimatedModule(ReanimatedModule);"
   ]
 }

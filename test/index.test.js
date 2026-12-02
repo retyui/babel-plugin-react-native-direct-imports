@@ -407,12 +407,27 @@ test('the shipped maps.json resolves identically to every committed per-version 
     );
 
     for (const version of versions) {
+      const { '#setup': setup, ...map } = JSON.parse(
+        fs.readFileSync(path.join(mapsDir, packageName, `${version}.json`), 'utf8'),
+      );
       assert.deepStrictEqual(
         plugin.loadPackageMap(packageName, version),
-        JSON.parse(
-          fs.readFileSync(path.join(mapsDir, packageName, `${version}.json`), 'utf8'),
-        ),
+        map,
         `maps.json disagrees with maps/${packageName}/${version}`,
+      );
+
+      // The setup module that ships for this version has exactly its setup.
+      const setupIndex = plugin.loadPackageSetup(packageName, version);
+      if (!setup) {
+        assert.strictEqual(setupIndex, null, `${packageName}@${version} has no setup`);
+        continue;
+      }
+      const setupFile = path.join(__dirname, '..', 'setup', packageName, `${setupIndex}.js`);
+      const lines = fs.readFileSync(setupFile, 'utf8').trim().split('\n');
+      assert.deepStrictEqual(
+        lines.filter((line) => !line.startsWith('//')),
+        setup,
+        `setup/${packageName}/${setupIndex}.js disagrees with maps/${packageName}/${version}`,
       );
     }
   }

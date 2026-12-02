@@ -110,5 +110,8 @@
   "useTransitionProgress": [
     "src/useTransitionProgress",
     "default"
+  ],
+  "#setup": [
+    "import 'react-native-screens/src/fabric/NativeScreensModule';"
   ]
 }
