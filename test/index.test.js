@@ -375,3 +375,35 @@ test('works with other plugins visiting the same require() call', () => {
   );
   assert.doesNotMatch(code, /require\("react-native"\)/);
 });
+
+test('the shipped maps.json resolves identically to every committed per-version map', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const mapsDir = path.join(__dirname, '..', 'maps');
+  const versions = fs
+    .readdirSync(mapsDir)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => file.slice(0, -'.json'.length));
+
+  assert.ok(versions.length > 100, `expected all versions, got ${versions.length}`);
+
+  for (const version of versions) {
+    assert.deepStrictEqual(
+      plugin.loadMap(version),
+      JSON.parse(fs.readFileSync(path.join(mapsDir, `${version}.json`), 'utf8')),
+      `maps.json disagrees with maps/${version}`,
+    );
+  }
+});
+
+test('defaults to the latest known version', () => {
+  const data = require('../maps.json');
+  assert.deepStrictEqual(plugin.loadMap(), plugin.loadMap(data.latest));
+});
+
+test('names only present on some versions stay absent outside their window', () => {
+  // `unstable_batchedUpdates` lost its getter in 0.86, so it must not resolve
+  // there; names added later must not resolve before their window.
+  assert.strictEqual(plugin.loadMap('0.85.3').unstable_batchedUpdates.length, 2);
+  assert.strictEqual('unstable_batchedUpdates' in plugin.loadMap('0.86.0'), false);
+});
