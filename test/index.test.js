@@ -355,6 +355,29 @@ test('declares the JSX tag where the binding was required', () => {
   );
 });
 
+test('registers the JSX tag variable in the scope for plugins that run later', () => {
+  const seen = {};
+  const probe = () => ({
+    visitor: {
+      Program: {
+        exit(path) {
+          seen.view = path.scope.getBinding('_View')?.kind;
+        },
+      },
+    },
+  });
+  babel.transformSync(
+    "var rn = require('react-native'); module.exports = <rn.View />;",
+    {
+      plugins: [rn, probe],
+      parserOpts: { plugins: ['jsx'] },
+      babelrc: false,
+      configFile: false,
+    },
+  );
+  assert.strictEqual(seen.view, 'var');
+});
+
 test('does not reuse a name that is taken for a JSX tag', () => {
   assert.strictEqual(
     transformJsx(

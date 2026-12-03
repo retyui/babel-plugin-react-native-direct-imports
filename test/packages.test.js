@@ -906,6 +906,49 @@ test('setup: CommonJS files get a require() of the setup module', () => {
   );
 });
 
+test('setup: JSX member tags get the setup first, then their variable', () => {
+  const transformJsx = (code) => {
+    const project = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-jsx-'));
+    try {
+      const root = path.join(project, 'node_modules', 'react-native-reanimated');
+      fs.mkdirSync(root, { recursive: true });
+      fs.writeFileSync(
+        path.join(root, 'package.json'),
+        JSON.stringify({ name: 'react-native-reanimated', version: '4.8.0' }),
+      );
+      return babel
+        .transformSync(code, {
+          plugins: [[plugin, { packages: ['react-native-reanimated'] }]],
+          parserOpts: { plugins: ['jsx'] },
+          filename: path.join(project, 'App.js'),
+          babelrc: false,
+          configFile: false,
+        })
+        .code.trim()
+        .replace(/"/g, "'");
+    } finally {
+      fs.rmSync(project, { recursive: true, force: true });
+    }
+  };
+
+  const output = transformJsx(
+    [
+      "const R = require('react-native-reanimated');",
+      'module.exports = <R.BounceIn />;',
+    ].join('\n'),
+  ).split('\n');
+
+  assert.match(
+    output[0],
+    /^require\('babel-plugin-react-native-direct-imports\/setup\/react-native-reanimated\/\d+'\);$/,
+  );
+  assert.match(
+    output[1],
+    /^var _BounceIn = require\('react-native-reanimated\/src\/.*'\)\.BounceIn;$/,
+  );
+  assert.strictEqual(output[2], 'module.exports = <_BounceIn />;');
+});
+
 test('setup: re-exports add it too', () => {
   const output = transformWithMap(
     'react-native-gesture-handler',

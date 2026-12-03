@@ -32,6 +32,16 @@
  *   require('react-native/Libraries/Alert/Alert').default.alert('Hi');
  *   const View = require('react-native/Libraries/Components/View/View').default;
  *
+ * A JSX tag can't hold a `require()`, so `<x.View>` points at a variable
+ * declared where the binding was required. It loads when that line runs (Metro's
+ * `inlineRequires` makes it lazy again):
+ *
+ *   var react_native_1 = require('react-native');
+ *   <react_native_1.View />
+ *   // ->
+ *   var _View = require('react-native/Libraries/Components/View/View').default;
+ *   <_View />
+ *
  * The `require('react-native')` binding is removed only when every usage was
  * rewritten (`x.Unknown`, `foo(x)`, ... keep it).
  *
@@ -380,11 +390,16 @@ module.exports = function reactNativeDirectImports(
       if (!expression) return false;
 
       local = declaratorPath.scope.generateUidIdentifier(name);
-      declaratorPath
+      const [declarationPath] = declaratorPath
         .getStatementParent()
         .insertBefore(
           t.variableDeclaration('var', [t.variableDeclarator(local, expression)]),
         );
+      // so plugins running after this one see the binding
+      (
+        declaratorPath.scope.getFunctionParent() ||
+        declaratorPath.scope.getProgramParent()
+      ).registerDeclaration(declarationPath);
       declared.set(name, local);
     }
 
