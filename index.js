@@ -492,8 +492,10 @@ module.exports = function reactNativeDirectImports(
 
   // A direct import skips what the package's entry runs on load
   // (`initializeReanimatedModule(...)`, `initialize()`, ...), so the first
-  // rewrite of a package with setup in a file adds its setup module at the
-  // top, once per file. Modules are cached, so the setup runs once per app:
+  // rewrite of a package with setup in a file adds its setup module right
+  // before that statement (where the package used to load, so imports above
+  // it, like polyfills, still run first), once per file. Modules are cached,
+  // so the setup runs once per app:
   //
   //   import 'babel-plugin-react-native-direct-imports/setup/react-native-reanimated/0';
   //
@@ -516,8 +518,8 @@ module.exports = function reactNativeDirectImports(
         t.isExportDefaultDeclaration(node) ||
         t.isExportAllDeclaration(node),
     );
-    program.unshiftContainer(
-      'body',
+    const statement = path.find((p) => p.parentPath?.isProgram());
+    statement.insertBefore(
       isModule
         ? t.importDeclaration([], source)
         : t.expressionStatement(
@@ -580,6 +582,7 @@ module.exports = function reactNativeDirectImports(
       members.push(memberPath);
     }
 
+    addSetup(declaratorPath, state, pkg);
     for (const memberPath of members) replaceMember(memberPath, state, pkg);
     declaratorPath.remove();
   };

@@ -777,6 +777,43 @@ test('setup: the first rewrite of a package with setup adds its setup module, on
   ]);
 });
 
+test('setup: goes right before the first rewritten import, after the imports above it', () => {
+  const output = transformWithMap(
+    'react-native-reanimated',
+    '4.8.0',
+    [
+      "import './polyfills';",
+      "import { View } from './View';",
+      "import { useSharedValue } from 'react-native-reanimated';",
+    ].join('\n'),
+  ).split('\n');
+
+  assert.deepStrictEqual(output.slice(0, 2), [
+    "import './polyfills';",
+    "import { View } from './View';",
+  ]);
+  assert.match(output[2], REANIMATED_SETUP);
+  assert.strictEqual(
+    output[3],
+    "import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';",
+  );
+});
+
+test('setup: a require() binding gets it before its declaration', () => {
+  const output = transformWithMap(
+    'react-native-reanimated',
+    '4.8.0',
+    [
+      "require('./polyfills');",
+      "const Reanimated = require('react-native-reanimated');",
+      'function useIt() { return Reanimated.useSharedValue(0); }',
+    ].join('\n'),
+  ).split('\n');
+
+  assert.strictEqual(output[0], "require('./polyfills');");
+  assert.match(output[1], /^require\('babel-plugin-react-native-direct-imports\/setup\/react-native-reanimated\/\d+'\);$/);
+});
+
 test('setup: CommonJS files get a require() of the setup module', () => {
   const output = transformWithMap(
     'react-native-reanimated',
