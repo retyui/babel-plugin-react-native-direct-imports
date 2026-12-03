@@ -2,6 +2,8 @@
 
 ## How `react-native` imports are rewritten
 
+This applies when `react-native` is listed in [`packages`](./options.md#packages). Otherwise its imports are left as they are.
+
 - Default and named imports, and re-exports (`export { X } from 'react-native'`), are rewritten.
 - `require('react-native')` in compiled CommonJS code (for example in `node_modules`) is rewritten too.
 - Unknown names and type-only imports are left as they are.

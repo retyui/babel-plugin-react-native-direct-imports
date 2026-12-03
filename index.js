@@ -38,7 +38,7 @@
  * Unknown names and type-only imports/exports are left untouched.
  *
  * Each package, `react-native` included, is opted in with the `packages` option. Packages with a
- * shipped map (`react-native-svg`) use the map of the installed version; any
+ * shipped map (`maps/`: `react-native-svg`, `react-native-reanimated`, ...) use the map of the installed version; any
  * other package is resolved by following the ES re-exports of its installed
  * entry file (see `resolve-package.js`). They stay `import` declarations:
  *
@@ -47,6 +47,9 @@
  *   import Svg from 'react-native-svg/src/elements/Svg';
  *   import Defs from 'react-native-svg/src/elements/Defs';
  *   import Path from 'react-native-svg/src/elements/Path';
+ *
+ * Packages whose entry runs code on load (`react-native-reanimated`, ...) also
+ * get their setup module imported once per file (see `addSetup`).
  *
  * `export { Defs } from 'pkg'` re-exports are rewritten the same way, and so is
  * `require('pkg')`, all or nothing: when every usage of

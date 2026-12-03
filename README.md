@@ -72,7 +72,7 @@ Read more: [Other packages](./docs/packages.md) (versions, setup modules, what g
 
 ## Good to know
 
-- `import * as RN from 'react-native'` and `module.exports = require('react-native')` fail the build.
+- With `react-native` listed, `import * as RN from 'react-native'` and `module.exports = require('react-native')` fail the build.
 - `@sentry/*` deep paths need Metro package exports off. See [details](./docs/packages.md#packages-with-a-map).
 - On `react-native-worklets` bundle mode, use `0.14.0` or newer. See [compatibility](./docs/notes.md#compatibility).
 
