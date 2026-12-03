@@ -1,0 +1,1910 @@
+{
+  "ANTHROPIC_AI_INTEGRATION_NAME": [
+    "build/esm/tracing/anthropic-ai/constants",
+    "ANTHROPIC_AI_INTEGRATION_NAME"
+  ],
+  "CONSOLE_LEVELS": [
+    "build/esm/utils/debug-logger",
+    "CONSOLE_LEVELS"
+  ],
+  "Client": [
+    "build/esm/client",
+    "Client"
+  ],
+  "DEFAULT_ENVIRONMENT": [
+    "build/esm/constants",
+    "DEFAULT_ENVIRONMENT"
+  ],
+  "DEFAULT_RETRY_AFTER": [
+    "build/esm/utils/ratelimit",
+    "DEFAULT_RETRY_AFTER"
+  ],
+  "DEV_ENVIRONMENT": [
+    "build/esm/constants",
+    "DEV_ENVIRONMENT"
+  ],
+  "GEN_AI_CONVERSATION_ID_ATTRIBUTE": [
+    "build/esm/semanticAttributes",
+    "GEN_AI_CONVERSATION_ID_ATTRIBUTE"
+  ],
+  "GEN_AI_INPUT_MESSAGES_ORIGINAL_LENGTH_ATTRIBUTE": [
+    "build/esm/tracing/ai/gen-ai-attributes",
+    "GEN_AI_INPUT_MESSAGES_ORIGINAL_LENGTH_ATTRIBUTE"
+  ],
+  "GEN_AI_REQUEST_MODEL_ATTRIBUTE": [
+    "build/esm/tracing/ai/gen-ai-attributes",
+    "GEN_AI_REQUEST_MODEL_ATTRIBUTE"
+  ],
+  "GEN_AI_SYSTEM_INSTRUCTIONS_ATTRIBUTE": [
+    "build/esm/tracing/ai/gen-ai-attributes",
+    "GEN_AI_SYSTEM_INSTRUCTIONS_ATTRIBUTE"
+  ],
+  "GLOBAL_OBJ": [
+    "build/esm/utils/worldwide",
+    "GLOBAL_OBJ"
+  ],
+  "GOOGLE_GENAI_INTEGRATION_NAME": [
+    "build/esm/tracing/google-genai/constants",
+    "GOOGLE_GENAI_INTEGRATION_NAME"
+  ],
+  "HTTP_ON_CLIENT_REQUEST": [
+    "build/esm/integrations/http/constants",
+    "HTTP_ON_CLIENT_REQUEST"
+  ],
+  "HTTP_ON_SERVER_REQUEST": [
+    "build/esm/integrations/http/constants",
+    "HTTP_ON_SERVER_REQUEST"
+  ],
+  "INTERNAL_getSegmentSpan": [
+    "build/esm/utils/spanUtils",
+    "INTERNAL_getSegmentSpan"
+  ],
+  "LANGCHAIN_INTEGRATION_NAME": [
+    "build/esm/tracing/langchain/constants",
+    "LANGCHAIN_INTEGRATION_NAME"
+  ],
+  "LANGGRAPH_INTEGRATION_NAME": [
+    "build/esm/tracing/langgraph/constants",
+    "LANGGRAPH_INTEGRATION_NAME"
+  ],
+  "LRUMap": [
+    "build/esm/utils/lru",
+    "LRUMap"
+  ],
+  "MAX_BAGGAGE_STRING_LENGTH": [
+    "build/esm/utils/baggage",
+    "MAX_BAGGAGE_STRING_LENGTH"
+  ],
+  "MAX_BODY_BYTE_LENGTH": [
+    "build/esm/utils/request",
+    "MAX_BODY_BYTE_LENGTH"
+  ],
+  "MULTIPLEXED_TRANSPORT_EXTRA_KEY": [
+    "build/esm/transports/multiplexed",
+    "MULTIPLEXED_TRANSPORT_EXTRA_KEY"
+  ],
+  "OPENAI_INTEGRATION_NAME": [
+    "build/esm/tracing/openai/constants",
+    "OPENAI_INTEGRATION_NAME"
+  ],
+  "SDK_VERSION": [
+    "build/esm/utils/version",
+    "SDK_VERSION"
+  ],
+  "SEMANTIC_ATTRIBUTE_CACHE_HIT": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_CACHE_HIT"
+  ],
+  "SEMANTIC_ATTRIBUTE_CACHE_ITEM_SIZE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_CACHE_ITEM_SIZE"
+  ],
+  "SEMANTIC_ATTRIBUTE_CACHE_KEY": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_CACHE_KEY"
+  ],
+  "SEMANTIC_ATTRIBUTE_EXCLUSIVE_TIME": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_EXCLUSIVE_TIME"
+  ],
+  "SEMANTIC_ATTRIBUTE_HTTP_REQUEST_METHOD": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_HTTP_REQUEST_METHOD"
+  ],
+  "SEMANTIC_ATTRIBUTE_PROFILE_ID": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_PROFILE_ID"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_CUSTOM_SPAN_NAME": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_CUSTOM_SPAN_NAME"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_ENVIRONMENT": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_ENVIRONMENT"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_IDLE_SPAN_FINISH_REASON": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_IDLE_SPAN_FINISH_REASON"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_UNIT": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_UNIT"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_VALUE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_VALUE"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_OP": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_OP"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_ORIGIN": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_ORIGIN"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_PREVIOUS_TRACE_SAMPLE_RATE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_PREVIOUS_TRACE_SAMPLE_RATE"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_RELEASE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_RELEASE"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SAMPLE_RATE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SAMPLE_RATE"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SDK_INTEGRATIONS": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SDK_INTEGRATIONS"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SDK_NAME": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SDK_NAME"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SDK_VERSION": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SDK_VERSION"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SEGMENT_ID": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SEGMENT_ID"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SEGMENT_NAME": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SEGMENT_NAME"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_SOURCE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_SOURCE"
+  ],
+  "SEMANTIC_ATTRIBUTE_SENTRY_STATUS_MESSAGE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_SENTRY_STATUS_MESSAGE"
+  ],
+  "SEMANTIC_ATTRIBUTE_URL_FULL": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_URL_FULL"
+  ],
+  "SEMANTIC_ATTRIBUTE_USER_EMAIL": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_USER_EMAIL"
+  ],
+  "SEMANTIC_ATTRIBUTE_USER_ID": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_USER_ID"
+  ],
+  "SEMANTIC_ATTRIBUTE_USER_IP_ADDRESS": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_USER_IP_ADDRESS"
+  ],
+  "SEMANTIC_ATTRIBUTE_USER_USERNAME": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_ATTRIBUTE_USER_USERNAME"
+  ],
+  "SEMANTIC_LINK_ATTRIBUTE_LINK_TYPE": [
+    "build/esm/semanticAttributes",
+    "SEMANTIC_LINK_ATTRIBUTE_LINK_TYPE"
+  ],
+  "SENTRY_API_VERSION": [
+    "build/esm/api",
+    "SENTRY_API_VERSION"
+  ],
+  "SENTRY_BAGGAGE_KEY_PREFIX": [
+    "build/esm/utils/baggage",
+    "SENTRY_BAGGAGE_KEY_PREFIX"
+  ],
+  "SENTRY_BAGGAGE_KEY_PREFIX_REGEX": [
+    "build/esm/utils/baggage",
+    "SENTRY_BAGGAGE_KEY_PREFIX_REGEX"
+  ],
+  "SENTRY_BUFFER_FULL_ERROR": [
+    "build/esm/utils/promisebuffer",
+    "SENTRY_BUFFER_FULL_ERROR"
+  ],
+  "SPAN_KIND": [
+    "build/esm/spanKind",
+    "SPAN_KIND"
+  ],
+  "SPAN_STATUS_ERROR": [
+    "build/esm/tracing/spanstatus",
+    "SPAN_STATUS_ERROR"
+  ],
+  "SPAN_STATUS_OK": [
+    "build/esm/tracing/spanstatus",
+    "SPAN_STATUS_OK"
+  ],
+  "SPAN_STATUS_UNSET": [
+    "build/esm/tracing/spanstatus",
+    "SPAN_STATUS_UNSET"
+  ],
+  "SUPPRESS_TRACING_KEY": [
+    "build/esm/tracing/trace",
+    "SUPPRESS_TRACING_KEY"
+  ],
+  "Scope": [
+    "build/esm/scope",
+    "Scope"
+  ],
+  "SentryError": [
+    "build/esm/utils/error",
+    "SentryError"
+  ],
+  "SentryNonRecordingSpan": [
+    "build/esm/tracing/sentryNonRecordingSpan",
+    "SentryNonRecordingSpan"
+  ],
+  "SentrySpan": [
+    "build/esm/tracing/sentrySpan",
+    "SentrySpan"
+  ],
+  "ServerRuntimeClient": [
+    "build/esm/server-runtime-client",
+    "ServerRuntimeClient"
+  ],
+  "SpanBuffer": [
+    "build/esm/tracing/spans/spanBuffer",
+    "SpanBuffer"
+  ],
+  "SyncPromise": [
+    "build/esm/utils/syncpromise",
+    "SyncPromise"
+  ],
+  "TRACEPARENT_REGEXP": [
+    "build/esm/utils/tracing",
+    "TRACEPARENT_REGEXP"
+  ],
+  "TRACING_DEFAULTS": [
+    "build/esm/tracing/idleSpan",
+    "TRACING_DEFAULTS"
+  ],
+  "UNKNOWN_FUNCTION": [
+    "build/esm/utils/stacktrace",
+    "UNKNOWN_FUNCTION"
+  ],
+  "_INTERNAL_FLAG_BUFFER_SIZE": [
+    "build/esm/utils/featureFlags",
+    "_INTERNAL_FLAG_BUFFER_SIZE"
+  ],
+  "_INTERNAL_MAX_FLAGS_PER_SPAN": [
+    "build/esm/utils/featureFlags",
+    "_INTERNAL_MAX_FLAGS_PER_SPAN"
+  ],
+  "_INTERNAL_addFeatureFlagToActiveSpan": [
+    "build/esm/utils/featureFlags",
+    "_INTERNAL_addFeatureFlagToActiveSpan"
+  ],
+  "_INTERNAL_buildPostgresConnectionContext": [
+    "build/esm/integrations/postgresjs",
+    "_buildConnectionContext"
+  ],
+  "_INTERNAL_captureLog": [
+    "build/esm/logs/internal",
+    "_INTERNAL_captureLog"
+  ],
+  "_INTERNAL_captureMetric": [
+    "build/esm/metrics/internal",
+    "_INTERNAL_captureMetric"
+  ],
+  "_INTERNAL_captureSerializedLog": [
+    "build/esm/logs/internal",
+    "_INTERNAL_captureSerializedLog"
+  ],
+  "_INTERNAL_captureSerializedMetric": [
+    "build/esm/metrics/internal",
+    "_INTERNAL_captureSerializedMetric"
+  ],
+  "_INTERNAL_cleanupToolCallSpanContext": [
+    "build/esm/tracing/vercel-ai/utils",
+    "_INTERNAL_cleanupToolCallSpanContext"
+  ],
+  "_INTERNAL_clearAiProviderSkips": [
+    "build/esm/utils/ai/providerSkip",
+    "_INTERNAL_clearAiProviderSkips"
+  ],
+  "_INTERNAL_copyFlagsFromScopeToEvent": [
+    "build/esm/utils/featureFlags",
+    "_INTERNAL_copyFlagsFromScopeToEvent"
+  ],
+  "_INTERNAL_createTracingChannelBinding": [
+    "build/esm/asyncContext/tracing-channel-binding",
+    "_INTERNAL_createTracingChannelBinding"
+  ],
+  "_INTERNAL_enhanceErrorWithSentryInfo": [
+    "build/esm/utils/eventbuilder",
+    "_enhanceErrorWithSentryInfo"
+  ],
+  "_INTERNAL_filterCookies": [
+    "build/esm/utils/data-collection/filterCookies",
+    "filterCookies"
+  ],
+  "_INTERNAL_filterKeyValueData": [
+    "build/esm/utils/data-collection/filterKeyValueData",
+    "filterKeyValueData"
+  ],
+  "_INTERNAL_filterQueryParams": [
+    "build/esm/utils/data-collection/filterQueryParams",
+    "filterQueryParams"
+  ],
+  "_INTERNAL_flushLogsBuffer": [
+    "build/esm/logs/internal",
+    "_INTERNAL_flushLogsBuffer"
+  ],
+  "_INTERNAL_flushMetricsBuffer": [
+    "build/esm/metrics/internal",
+    "_INTERNAL_flushMetricsBuffer"
+  ],
+  "_INTERNAL_getLangChainEmbeddingsSpanOptions": [
+    "build/esm/tracing/langchain/embeddings",
+    "_INTERNAL_getLangChainEmbeddingsSpanOptions"
+  ],
+  "_INTERNAL_getLangGraphCreateAgentSpanOptions": [
+    "build/esm/tracing/langgraph/index",
+    "_INTERNAL_getLangGraphCreateAgentSpanOptions"
+  ],
+  "_INTERNAL_getSpanContextForToolCallId": [
+    "build/esm/tracing/vercel-ai/utils",
+    "_INTERNAL_getSpanContextForToolCallId"
+  ],
+  "_INTERNAL_getSqlQuerySummary": [
+    "build/esm/utils/sql",
+    "getSqlQuerySummary"
+  ],
+  "_INTERNAL_getTracingHeadersForFetchRequest": [
+    "build/esm/fetch",
+    "_INTERNAL_getTracingHeadersForFetchRequest"
+  ],
+  "_INTERNAL_insertFlagToScope": [
+    "build/esm/utils/featureFlags",
+    "_INTERNAL_insertFlagToScope"
+  ],
+  "_INTERNAL_mergeLangChainCallbackHandler": [
+    "build/esm/tracing/langchain/utils",
+    "_INTERNAL_mergeLangChainCallbackHandler"
+  ],
+  "_INTERNAL_reconstructPostgresQuery": [
+    "build/esm/integrations/postgresjs",
+    "_reconstructQuery"
+  ],
+  "_INTERNAL_safeDateNow": [
+    "build/esm/utils/randomSafeContext",
+    "safeDateNow"
+  ],
+  "_INTERNAL_safeMathRandom": [
+    "build/esm/utils/randomSafeContext",
+    "safeMathRandom"
+  ],
+  "_INTERNAL_safeUnref": [
+    "build/esm/utils/timer",
+    "safeUnref"
+  ],
+  "_INTERNAL_sanitizeSqlQuery": [
+    "build/esm/integrations/postgresjs",
+    "_sanitizeSqlQuery"
+  ],
+  "_INTERNAL_setDeferSegmentSpanCapture": [
+    "build/esm/tracing/deferSegmentSpanCapture",
+    "_INTERNAL_setDeferSegmentSpanCapture"
+  ],
+  "_INTERNAL_setPostgresConnectionAttributes": [
+    "build/esm/integrations/postgresjs",
+    "_setConnectionAttributes"
+  ],
+  "_INTERNAL_setPostgresOperationName": [
+    "build/esm/integrations/postgresjs",
+    "_setOperationName"
+  ],
+  "_INTERNAL_setSpanForScope": [
+    "build/esm/utils/spanOnScope",
+    "_setSpanForScope"
+  ],
+  "_INTERNAL_shouldSkipAiProviderWrapping": [
+    "build/esm/utils/ai/providerSkip",
+    "_INTERNAL_shouldSkipAiProviderWrapping"
+  ],
+  "_INTERNAL_skipAiProviderWrapping": [
+    "build/esm/utils/ai/providerSkip",
+    "_INTERNAL_skipAiProviderWrapping"
+  ],
+  "_INTERNAL_startInactiveSpan": [
+    "build/esm/tracing/trace",
+    "_INTERNAL_startInactiveSpan"
+  ],
+  "_INTERNAL_toolCallSpanContextMap": [
+    "build/esm/tracing/vercel-ai/constants",
+    "toolCallSpanContextMap"
+  ],
+  "_INTERNAL_withRandomSafeContext": [
+    "build/esm/utils/randomSafeContext",
+    "withRandomSafeContext"
+  ],
+  "addAnthropicRequestAttributes": [
+    "build/esm/tracing/anthropic-ai/index",
+    "addPrivateRequestAttributes"
+  ],
+  "addAnthropicResponseAttributes": [
+    "build/esm/tracing/anthropic-ai/index",
+    "addResponseAttributes"
+  ],
+  "addAutoIpAddressToSession": [
+    "build/esm/utils/ipAddress",
+    "addAutoIpAddressToSession"
+  ],
+  "addAutoIpAddressToUser": [
+    "build/esm/utils/ipAddress",
+    "addAutoIpAddressToUser"
+  ],
+  "addBreadcrumb": [
+    "build/esm/breadcrumbs",
+    "addBreadcrumb"
+  ],
+  "addChildSpanToSpan": [
+    "build/esm/utils/spanUtils",
+    "addChildSpanToSpan"
+  ],
+  "addConsoleInstrumentationFilter": [
+    "build/esm/instrument/console",
+    "addConsoleInstrumentationFilter"
+  ],
+  "addConsoleInstrumentationHandler": [
+    "build/esm/instrument/console",
+    "addConsoleInstrumentationHandler"
+  ],
+  "addContextToFrame": [
+    "build/esm/utils/misc",
+    "addContextToFrame"
+  ],
+  "addEventProcessor": [
+    "build/esm/exports",
+    "addEventProcessor"
+  ],
+  "addExceptionMechanism": [
+    "build/esm/utils/misc",
+    "addExceptionMechanism"
+  ],
+  "addExceptionTypeValue": [
+    "build/esm/utils/misc",
+    "addExceptionTypeValue"
+  ],
+  "addFetchEndInstrumentationHandler": [
+    "build/esm/instrument/fetch",
+    "addFetchEndInstrumentationHandler"
+  ],
+  "addFetchInstrumentationHandler": [
+    "build/esm/instrument/fetch",
+    "addFetchInstrumentationHandler"
+  ],
+  "addGlobalErrorInstrumentationHandler": [
+    "build/esm/instrument/globalError",
+    "addGlobalErrorInstrumentationHandler"
+  ],
+  "addGlobalUnhandledRejectionInstrumentationHandler": [
+    "build/esm/instrument/globalUnhandledRejection",
+    "addGlobalUnhandledRejectionInstrumentationHandler"
+  ],
+  "addGoogleGenAIRequestAttributes": [
+    "build/esm/tracing/google-genai/index",
+    "addPrivateRequestAttributes"
+  ],
+  "addGoogleGenAIResponseAttributes": [
+    "build/esm/tracing/google-genai/index",
+    "addResponseAttributes"
+  ],
+  "addHandler": [
+    "build/esm/instrument/handlers",
+    "addHandler"
+  ],
+  "addIntegration": [
+    "build/esm/integration",
+    "addIntegration"
+  ],
+  "addItemToEnvelope": [
+    "build/esm/utils/envelope",
+    "addItemToEnvelope"
+  ],
+  "addNonEnumerableProperty": [
+    "build/esm/utils/object",
+    "addNonEnumerableProperty"
+  ],
+  "addOpenAiRequestAttributes": [
+    "build/esm/tracing/openai/index",
+    "addRequestAttributes"
+  ],
+  "addOpenAiResponseAttributes": [
+    "build/esm/tracing/openai/utils",
+    "addResponseAttributes"
+  ],
+  "addOutgoingRequestBreadcrumb": [
+    "build/esm/integrations/http/add-outgoing-request-breadcrumb",
+    "addOutgoingRequestBreadcrumb"
+  ],
+  "addVercelAiProcessors": [
+    "build/esm/tracing/vercel-ai/index",
+    "addVercelAiProcessors"
+  ],
+  "applyAggregateErrorsToEvent": [
+    "build/esm/utils/aggregate-errors",
+    "applyAggregateErrorsToEvent"
+  ],
+  "applyScopeDataToEvent": [
+    "build/esm/utils/scopeData",
+    "applyScopeDataToEvent"
+  ],
+  "applySdkMetadata": [
+    "build/esm/utils/sdkMetadata",
+    "applySdkMetadata"
+  ],
+  "baggageHeaderToDynamicSamplingContext": [
+    "build/esm/utils/baggage",
+    "baggageHeaderToDynamicSamplingContext"
+  ],
+  "basename": [
+    "build/esm/utils/path",
+    "basename"
+  ],
+  "bindScopeToEmitter": [
+    "build/esm/tracing/bindScopeToEmitter",
+    "bindScopeToEmitter"
+  ],
+  "browserPerformanceTimeOrigin": [
+    "build/esm/utils/time",
+    "browserPerformanceTimeOrigin"
+  ],
+  "callFrameToStackFrame": [
+    "build/esm/utils/anr",
+    "callFrameToStackFrame"
+  ],
+  "captureBodyFromWinterCGRequest": [
+    "build/esm/utils/request",
+    "captureBodyFromWinterCGRequest"
+  ],
+  "captureCheckIn": [
+    "build/esm/exports",
+    "captureCheckIn"
+  ],
+  "captureConsoleIntegration": [
+    "build/esm/integrations/captureconsole",
+    "captureConsoleIntegration"
+  ],
+  "captureEvent": [
+    "build/esm/exports",
+    "captureEvent"
+  ],
+  "captureException": [
+    "build/esm/exports",
+    "captureException"
+  ],
+  "captureFeedback": [
+    "build/esm/feedback",
+    "captureFeedback"
+  ],
+  "captureMessage": [
+    "build/esm/exports",
+    "captureMessage"
+  ],
+  "captureSession": [
+    "build/esm/exports",
+    "captureSession"
+  ],
+  "captureSpan": [
+    "build/esm/tracing/spans/captureSpan",
+    "captureSpan"
+  ],
+  "checkOrSetAlreadyCaught": [
+    "build/esm/utils/misc",
+    "checkOrSetAlreadyCaught"
+  ],
+  "close": [
+    "build/esm/exports",
+    "close"
+  ],
+  "closeSession": [
+    "build/esm/session",
+    "closeSession"
+  ],
+  "consoleIntegration": [
+    "build/esm/integrations/console",
+    "consoleIntegration"
+  ],
+  "consoleLoggingIntegration": [
+    "build/esm/logs/console-integration",
+    "consoleLoggingIntegration"
+  ],
+  "consoleSandbox": [
+    "build/esm/utils/debug-logger",
+    "consoleSandbox"
+  ],
+  "continueTrace": [
+    "build/esm/tracing/trace",
+    "continueTrace"
+  ],
+  "conversationIdIntegration": [
+    "build/esm/integrations/conversationId",
+    "conversationIdIntegration"
+  ],
+  "convertSpanLinksForEnvelope": [
+    "build/esm/utils/spanUtils",
+    "convertSpanLinksForEnvelope"
+  ],
+  "convertToPlainObject": [
+    "build/esm/utils/object",
+    "convertToPlainObject"
+  ],
+  "createAttachmentEnvelopeItem": [
+    "build/esm/utils/envelope",
+    "createAttachmentEnvelopeItem"
+  ],
+  "createCheckInEnvelope": [
+    "build/esm/checkin",
+    "createCheckInEnvelope"
+  ],
+  "createClientReportEnvelope": [
+    "build/esm/utils/clientreport",
+    "createClientReportEnvelope"
+  ],
+  "createConsolaReporter": [
+    "build/esm/integrations/consola",
+    "createConsolaReporter"
+  ],
+  "createEnvelope": [
+    "build/esm/utils/envelope",
+    "createEnvelope"
+  ],
+  "createEventEnvelope": [
+    "build/esm/envelope",
+    "createEventEnvelope"
+  ],
+  "createEventEnvelopeHeaders": [
+    "build/esm/utils/envelope",
+    "createEventEnvelopeHeaders"
+  ],
+  "createLangChainCallbackHandler": [
+    "build/esm/tracing/langchain/index",
+    "createLangChainCallbackHandler"
+  ],
+  "createSessionEnvelope": [
+    "build/esm/envelope",
+    "createSessionEnvelope"
+  ],
+  "createSpanEnvelope": [
+    "build/esm/envelope",
+    "createSpanEnvelope"
+  ],
+  "createSpanEnvelopeItem": [
+    "build/esm/utils/envelope",
+    "createSpanEnvelopeItem"
+  ],
+  "createStackParser": [
+    "build/esm/utils/stacktrace",
+    "createStackParser"
+  ],
+  "createTransport": [
+    "build/esm/transports/base",
+    "createTransport"
+  ],
+  "dateTimestampInSeconds": [
+    "build/esm/utils/time",
+    "dateTimestampInSeconds"
+  ],
+  "debounce": [
+    "build/esm/utils/debounce",
+    "debounce"
+  ],
+  "debug": [
+    "build/esm/utils/debug-logger",
+    "debug"
+  ],
+  "dedupeIntegration": [
+    "build/esm/integrations/dedupe",
+    "dedupeIntegration"
+  ],
+  "defineIntegration": [
+    "build/esm/integration",
+    "defineIntegration"
+  ],
+  "derefWeakRef": [
+    "build/esm/utils/weakRef",
+    "derefWeakRef"
+  ],
+  "dirname": [
+    "build/esm/utils/path",
+    "dirname"
+  ],
+  "disabledUntil": [
+    "build/esm/utils/ratelimit",
+    "disabledUntil"
+  ],
+  "dropUndefinedKeys": [
+    "build/esm/utils/object",
+    "dropUndefinedKeys"
+  ],
+  "dsnFromString": [
+    "build/esm/utils/dsn",
+    "dsnFromString"
+  ],
+  "dsnToString": [
+    "build/esm/utils/dsn",
+    "dsnToString"
+  ],
+  "dynamicSamplingContextToSentryBaggageHeader": [
+    "build/esm/utils/baggage",
+    "dynamicSamplingContextToSentryBaggageHeader"
+  ],
+  "endSession": [
+    "build/esm/exports",
+    "endSession"
+  ],
+  "envToBool": [
+    "build/esm/utils/envToBool",
+    "envToBool"
+  ],
+  "envelopeContainsItemType": [
+    "build/esm/utils/envelope",
+    "envelopeContainsItemType"
+  ],
+  "envelopeItemTypeToDataCategory": [
+    "build/esm/utils/envelope",
+    "envelopeItemTypeToDataCategory"
+  ],
+  "escapeStringForRegex": [
+    "build/esm/vendor/escapeStringForRegex",
+    "escapeStringForRegex"
+  ],
+  "eventFiltersIntegration": [
+    "build/esm/integrations/eventFilters",
+    "eventFiltersIntegration"
+  ],
+  "eventFromMessage": [
+    "build/esm/utils/eventbuilder",
+    "eventFromMessage"
+  ],
+  "eventFromUnknownInput": [
+    "build/esm/utils/eventbuilder",
+    "eventFromUnknownInput"
+  ],
+  "exceptionFromError": [
+    "build/esm/utils/eventbuilder",
+    "exceptionFromError"
+  ],
+  "expressErrorHandler": [
+    "build/esm/integrations/express/index",
+    "expressErrorHandler"
+  ],
+  "extendIntegration": [
+    "build/esm/integration",
+    "extendIntegration"
+  ],
+  "extraErrorDataIntegration": [
+    "build/esm/integrations/extraerrordata",
+    "extraErrorDataIntegration"
+  ],
+  "extractAgentNameFromParams": [
+    "build/esm/tracing/langgraph/utils",
+    "extractAgentNameFromParams"
+  ],
+  "extractAnthropicRequestAttributes": [
+    "build/esm/tracing/anthropic-ai/index",
+    "extractRequestAttributes"
+  ],
+  "extractExceptionKeysForMessage": [
+    "build/esm/utils/object",
+    "extractExceptionKeysForMessage"
+  ],
+  "extractGoogleGenAIRequestAttributes": [
+    "build/esm/tracing/google-genai/index",
+    "extractRequestAttributes"
+  ],
+  "extractLLMFromParams": [
+    "build/esm/tracing/langgraph/utils",
+    "extractLLMFromParams"
+  ],
+  "extractOpenAiRequestAttributes": [
+    "build/esm/tracing/openai/index",
+    "extractRequestAttributes"
+  ],
+  "extractOpenAiRequestParameters": [
+    "build/esm/tracing/openai/utils",
+    "extractRequestParameters"
+  ],
+  "extractQueryParamsFromUrl": [
+    "build/esm/utils/request",
+    "extractQueryParamsFromUrl"
+  ],
+  "extractTraceparentData": [
+    "build/esm/utils/tracing",
+    "extractTraceparentData"
+  ],
+  "featureFlagsIntegration": [
+    "build/esm/integrations/featureFlags/featureFlagsIntegration",
+    "featureFlagsIntegration"
+  ],
+  "filenameIsInApp": [
+    "build/esm/utils/node-stack-trace",
+    "filenameIsInApp"
+  ],
+  "fill": [
+    "build/esm/utils/object",
+    "fill"
+  ],
+  "flush": [
+    "build/esm/exports",
+    "flush"
+  ],
+  "flushIfServerless": [
+    "build/esm/utils/flushIfServerless",
+    "flushIfServerless"
+  ],
+  "fmt": [
+    "build/esm/utils/parameterize",
+    "fmt"
+  ],
+  "forEachEnvelopeItem": [
+    "build/esm/utils/envelope",
+    "forEachEnvelopeItem"
+  ],
+  "functionToStringIntegration": [
+    "build/esm/integrations/functiontostring",
+    "functionToStringIntegration"
+  ],
+  "generateSentryTraceHeader": [
+    "build/esm/utils/tracing",
+    "generateSentryTraceHeader"
+  ],
+  "generateSpanId": [
+    "build/esm/utils/propagationContext",
+    "generateSpanId"
+  ],
+  "generateTraceId": [
+    "build/esm/utils/propagationContext",
+    "generateTraceId"
+  ],
+  "generateTraceparentHeader": [
+    "build/esm/utils/tracing",
+    "generateTraceparentHeader"
+  ],
+  "getActiveSpan": [
+    "build/esm/utils/spanUtils",
+    "getActiveSpan"
+  ],
+  "getAsyncContextStrategy": [
+    "build/esm/asyncContext/index",
+    "getAsyncContextStrategy"
+  ],
+  "getBreadcrumbLogLevelFromHttpStatusCode": [
+    "build/esm/utils/breadcrumb-log-level",
+    "getBreadcrumbLogLevelFromHttpStatusCode"
+  ],
+  "getCapturedScopesOnSpan": [
+    "build/esm/tracing/utils",
+    "getCapturedScopesOnSpan"
+  ],
+  "getClient": [
+    "build/esm/currentScopes",
+    "getClient"
+  ],
+  "getCombinedScopeData": [
+    "build/esm/utils/scopeData",
+    "getCombinedScopeData"
+  ],
+  "getComponentName": [
+    "build/esm/utils/browser",
+    "getComponentName"
+  ],
+  "getCurrentScope": [
+    "build/esm/currentScopes",
+    "getCurrentScope"
+  ],
+  "getDebugImagesForResources": [
+    "build/esm/utils/debug-ids",
+    "getDebugImagesForResources"
+  ],
+  "getDefaultCurrentScope": [
+    "build/esm/defaultScopes",
+    "getDefaultCurrentScope"
+  ],
+  "getDefaultIsolationScope": [
+    "build/esm/defaultScopes",
+    "getDefaultIsolationScope"
+  ],
+  "getDynamicSamplingContextFromClient": [
+    "build/esm/tracing/dynamicSamplingContext",
+    "getDynamicSamplingContextFromClient"
+  ],
+  "getDynamicSamplingContextFromScope": [
+    "build/esm/tracing/dynamicSamplingContext",
+    "getDynamicSamplingContextFromScope"
+  ],
+  "getDynamicSamplingContextFromSpan": [
+    "build/esm/tracing/dynamicSamplingContext",
+    "getDynamicSamplingContextFromSpan"
+  ],
+  "getEnvelopeEndpointWithUrlEncodedAuth": [
+    "build/esm/api",
+    "getEnvelopeEndpointWithUrlEncodedAuth"
+  ],
+  "getEventDescription": [
+    "build/esm/utils/misc",
+    "getEventDescription"
+  ],
+  "getExternalPropagationContext": [
+    "build/esm/currentScopes",
+    "getExternalPropagationContext"
+  ],
+  "getFilenameToDebugIdMap": [
+    "build/esm/utils/debug-ids",
+    "getFilenameToDebugIdMap"
+  ],
+  "getFilenameToMetadataMap": [
+    "build/esm/metadata",
+    "getFilenameToMetadataMap"
+  ],
+  "getFramesFromEvent": [
+    "build/esm/utils/stacktrace",
+    "getFramesFromEvent"
+  ],
+  "getFunctionName": [
+    "build/esm/utils/stacktrace",
+    "getFunctionName"
+  ],
+  "getGlobalScope": [
+    "build/esm/currentScopes",
+    "getGlobalScope"
+  ],
+  "getGlobalSingleton": [
+    "build/esm/carrier",
+    "getGlobalSingleton"
+  ],
+  "getHttpClientSubscriptions": [
+    "build/esm/integrations/http/client-subscriptions",
+    "getHttpClientSubscriptions"
+  ],
+  "getHttpServerSubscriptions": [
+    "build/esm/integrations/http/server-subscription",
+    "getHttpServerSubscriptions"
+  ],
+  "getHttpSpanDetailsFromUrlObject": [
+    "build/esm/utils/url",
+    "getHttpSpanDetailsFromUrlObject"
+  ],
+  "getIntegrationsToSetup": [
+    "build/esm/integration",
+    "getIntegrationsToSetup"
+  ],
+  "getIsolationScope": [
+    "build/esm/currentScopes",
+    "getIsolationScope"
+  ],
+  "getLocationHref": [
+    "build/esm/utils/browser",
+    "getLocationHref"
+  ],
+  "getMainCarrier": [
+    "build/esm/carrier",
+    "getMainCarrier"
+  ],
+  "getMaxBodyByteLength": [
+    "build/esm/utils/request",
+    "getMaxBodyByteLength"
+  ],
+  "getOriginalFunction": [
+    "build/esm/utils/object",
+    "getOriginalFunction"
+  ],
+  "getProviderMetadataAttributes": [
+    "build/esm/tracing/vercel-ai/index",
+    "getProviderMetadataAttributes"
+  ],
+  "getReportDialogEndpoint": [
+    "build/esm/api",
+    "getReportDialogEndpoint"
+  ],
+  "getRequestOptions": [
+    "build/esm/integrations/http/get-request-url",
+    "getRequestOptions"
+  ],
+  "getRequestUrl": [
+    "build/esm/integrations/http/get-request-url",
+    "getRequestUrl"
+  ],
+  "getRequestUrlFromClientRequest": [
+    "build/esm/integrations/http/get-request-url",
+    "getRequestUrlFromClientRequest"
+  ],
+  "getRequestUrlObject": [
+    "build/esm/integrations/http/get-request-url",
+    "getRequestUrlObject"
+  ],
+  "getRootSpan": [
+    "build/esm/utils/spanUtils",
+    "getRootSpan"
+  ],
+  "getSDKSource": [
+    "build/esm/utils/env",
+    "getSDKSource"
+  ],
+  "getSanitizedUrlString": [
+    "build/esm/utils/url",
+    "getSanitizedUrlString"
+  ],
+  "getSanitizedUrlStringFromUrlObject": [
+    "build/esm/utils/url",
+    "getSanitizedUrlStringFromUrlObject"
+  ],
+  "getSdkMetadataForEnvelopeHeader": [
+    "build/esm/utils/envelope",
+    "getSdkMetadataForEnvelopeHeader"
+  ],
+  "getSpanDescendants": [
+    "build/esm/utils/spanUtils",
+    "getSpanDescendants"
+  ],
+  "getSpanStatusFromHttpCode": [
+    "build/esm/tracing/spanstatus",
+    "getSpanStatusFromHttpCode"
+  ],
+  "getStatusMessage": [
+    "build/esm/utils/spanUtils",
+    "getStatusMessage"
+  ],
+  "getTraceContextFromScope": [
+    "build/esm/currentScopes",
+    "getTraceContextFromScope"
+  ],
+  "getTraceData": [
+    "build/esm/utils/traceData",
+    "getTraceData"
+  ],
+  "getTraceMetaTags": [
+    "build/esm/utils/meta",
+    "getTraceMetaTags"
+  ],
+  "getTruncatedJsonString": [
+    "build/esm/tracing/ai/utils",
+    "getTruncatedJsonString"
+  ],
+  "growthbookIntegration": [
+    "build/esm/integrations/featureFlags/growthbook",
+    "growthbookIntegration"
+  ],
+  "handleCallbackErrors": [
+    "build/esm/utils/handleCallbackErrors",
+    "handleCallbackErrors"
+  ],
+  "handleTunnelRequest": [
+    "build/esm/utils/tunnel",
+    "handleTunnelRequest"
+  ],
+  "hasExternalPropagationContext": [
+    "build/esm/currentScopes",
+    "hasExternalPropagationContext"
+  ],
+  "hasSpanStreamingEnabled": [
+    "build/esm/tracing/spans/hasSpanStreamingEnabled",
+    "hasSpanStreamingEnabled"
+  ],
+  "hasSpansEnabled": [
+    "build/esm/utils/hasSpansEnabled",
+    "hasSpansEnabled"
+  ],
+  "headersToDict": [
+    "build/esm/utils/request",
+    "headersToDict"
+  ],
+  "htmlTreeAsString": [
+    "build/esm/utils/browser",
+    "htmlTreeAsString"
+  ],
+  "httpHeadersToSpanAttributes": [
+    "build/esm/utils/request",
+    "httpHeadersToSpanAttributes"
+  ],
+  "httpRequestToRequestData": [
+    "build/esm/utils/request",
+    "httpRequestToRequestData"
+  ],
+  "inboundFiltersIntegration": [
+    "build/esm/integrations/eventFilters",
+    "inboundFiltersIntegration"
+  ],
+  "initAndBind": [
+    "build/esm/sdk",
+    "initAndBind"
+  ],
+  "installedIntegrations": [
+    "build/esm/integration",
+    "installedIntegrations"
+  ],
+  "instrumentAnthropicAiClient": [
+    "build/esm/tracing/anthropic-ai/index",
+    "instrumentAnthropicAiClient"
+  ],
+  "instrumentAsyncIterableStream": [
+    "build/esm/tracing/anthropic-ai/streaming",
+    "instrumentAsyncIterableStream"
+  ],
+  "instrumentCompiledGraphInvoke": [
+    "build/esm/tracing/langgraph/index",
+    "instrumentCompiledGraphInvoke"
+  ],
+  "instrumentCreateReactAgent": [
+    "build/esm/tracing/langgraph/index",
+    "instrumentCreateReactAgent"
+  ],
+  "instrumentFetchRequest": [
+    "build/esm/fetch",
+    "instrumentFetchRequest"
+  ],
+  "instrumentGoogleGenAIClient": [
+    "build/esm/tracing/google-genai/index",
+    "instrumentGoogleGenAIClient"
+  ],
+  "instrumentGoogleGenAIStream": [
+    "build/esm/tracing/google-genai/streaming",
+    "instrumentStream"
+  ],
+  "instrumentLangChainEmbeddings": [
+    "build/esm/tracing/langchain/embeddings",
+    "instrumentLangChainEmbeddings"
+  ],
+  "instrumentLangGraph": [
+    "build/esm/tracing/langgraph/index",
+    "instrumentLangGraph"
+  ],
+  "instrumentMessageStream": [
+    "build/esm/tracing/anthropic-ai/streaming",
+    "instrumentMessageStream"
+  ],
+  "instrumentOpenAiClient": [
+    "build/esm/tracing/openai/index",
+    "instrumentOpenAiClient"
+  ],
+  "instrumentOpenAiStream": [
+    "build/esm/tracing/openai/streaming",
+    "instrumentStream"
+  ],
+  "instrumentPostgresJsSql": [
+    "build/esm/integrations/postgresjs",
+    "instrumentPostgresJsSql"
+  ],
+  "instrumentStateGraphCompile": [
+    "build/esm/tracing/langgraph/index",
+    "instrumentStateGraphCompile"
+  ],
+  "instrumentSupabaseClient": [
+    "build/esm/integrations/supabase",
+    "instrumentSupabaseClient"
+  ],
+  "instrumentWorkersAiClient": [
+    "build/esm/tracing/workers-ai/index",
+    "instrumentWorkersAiClient"
+  ],
+  "isAbsolute": [
+    "build/esm/utils/path",
+    "isAbsolute"
+  ],
+  "isAlreadyCaptured": [
+    "build/esm/utils/misc",
+    "isAlreadyCaptured"
+  ],
+  "isBrowser": [
+    "build/esm/utils/isBrowser",
+    "isBrowser"
+  ],
+  "isBrowserBundle": [
+    "build/esm/utils/env",
+    "isBrowserBundle"
+  ],
+  "isDOMError": [
+    "build/esm/utils/is",
+    "isDOMError"
+  ],
+  "isDOMException": [
+    "build/esm/utils/is",
+    "isDOMException"
+  ],
+  "isElement": [
+    "build/esm/utils/is",
+    "isElement"
+  ],
+  "isEnabled": [
+    "build/esm/exports",
+    "isEnabled"
+  ],
+  "isError": [
+    "build/esm/utils/is",
+    "isError"
+  ],
+  "isErrorEvent": [
+    "build/esm/utils/is",
+    "isErrorEvent"
+  ],
+  "isEvent": [
+    "build/esm/utils/is",
+    "isEvent"
+  ],
+  "isInitialized": [
+    "build/esm/exports",
+    "isInitialized"
+  ],
+  "isInstanceOf": [
+    "build/esm/utils/is",
+    "isInstanceOf"
+  ],
+  "isMatchingPattern": [
+    "build/esm/utils/string",
+    "isMatchingPattern"
+  ],
+  "isNativeFunction": [
+    "build/esm/utils/supports",
+    "isNativeFunction"
+  ],
+  "isNodeEnv": [
+    "build/esm/utils/node",
+    "isNodeEnv"
+  ],
+  "isObjectLike": [
+    "build/esm/utils/is",
+    "isObjectLike"
+  ],
+  "isParameterizedString": [
+    "build/esm/utils/is",
+    "isParameterizedString"
+  ],
+  "isPlainObject": [
+    "build/esm/utils/is",
+    "isPlainObject"
+  ],
+  "isPrimitive": [
+    "build/esm/utils/is",
+    "isPrimitive"
+  ],
+  "isRateLimited": [
+    "build/esm/utils/ratelimit",
+    "isRateLimited"
+  ],
+  "isRegExp": [
+    "build/esm/utils/is",
+    "isRegExp"
+  ],
+  "isSentryRequestUrl": [
+    "build/esm/utils/isSentryRequestUrl",
+    "isSentryRequestUrl"
+  ],
+  "isStaticAssetRequest": [
+    "build/esm/integrations/http/server-subscription",
+    "isStaticAssetRequest"
+  ],
+  "isStreamedBeforeSendSpanCallback": [
+    "build/esm/tracing/spans/beforeSendSpan",
+    "isStreamedBeforeSendSpanCallback"
+  ],
+  "isString": [
+    "build/esm/utils/is",
+    "isString"
+  ],
+  "isSyntheticEvent": [
+    "build/esm/utils/is",
+    "isSyntheticEvent"
+  ],
+  "isThenable": [
+    "build/esm/utils/is",
+    "isThenable"
+  ],
+  "isTracingSuppressed": [
+    "build/esm/tracing/trace",
+    "isTracingSuppressed"
+  ],
+  "isURLObjectRelative": [
+    "build/esm/utils/url",
+    "isURLObjectRelative"
+  ],
+  "isVueViewModel": [
+    "build/esm/utils/is",
+    "isVueViewModel"
+  ],
+  "join": [
+    "build/esm/utils/path",
+    "join"
+  ],
+  "lastEventId": [
+    "build/esm/exports",
+    "lastEventId"
+  ],
+  "linkedErrorsIntegration": [
+    "build/esm/integrations/linkederrors",
+    "linkedErrorsIntegration"
+  ],
+  "loadModule": [
+    "build/esm/utils/node",
+    "loadModule"
+  ],
+  "logSpanEnd": [
+    "build/esm/tracing/logSpans",
+    "logSpanEnd"
+  ],
+  "logSpanStart": [
+    "build/esm/tracing/logSpans",
+    "logSpanStart"
+  ],
+  "logger": [
+    "build/esm/logs/public-api",
+    "*"
+  ],
+  "makeDsn": [
+    "build/esm/utils/dsn",
+    "makeDsn"
+  ],
+  "makeMultiplexedTransport": [
+    "build/esm/transports/multiplexed",
+    "makeMultiplexedTransport"
+  ],
+  "makeOfflineTransport": [
+    "build/esm/transports/offline",
+    "makeOfflineTransport"
+  ],
+  "makePromiseBuffer": [
+    "build/esm/utils/promisebuffer",
+    "makePromiseBuffer"
+  ],
+  "makeSession": [
+    "build/esm/session",
+    "makeSession"
+  ],
+  "makeWeakRef": [
+    "build/esm/utils/weakRef",
+    "makeWeakRef"
+  ],
+  "markFunctionWrapped": [
+    "build/esm/utils/object",
+    "markFunctionWrapped"
+  ],
+  "markSpanAsTracerProviderSpan": [
+    "build/esm/tracing/utils",
+    "markSpanAsTracerProviderSpan"
+  ],
+  "markSpanForOtelSourceInference": [
+    "build/esm/tracing/utils",
+    "markSpanForOtelSourceInference"
+  ],
+  "markSpanSourceAsExplicit": [
+    "build/esm/tracing/utils",
+    "markSpanSourceAsExplicit"
+  ],
+  "maybeInstrument": [
+    "build/esm/instrument/handlers",
+    "maybeInstrument"
+  ],
+  "mergeBaggageHeaders": [
+    "build/esm/utils/baggage",
+    "mergeBaggageHeaders"
+  ],
+  "mergeScopeData": [
+    "build/esm/utils/scopeData",
+    "mergeScopeData"
+  ],
+  "metrics": [
+    "build/esm/metrics/public-api",
+    "*"
+  ],
+  "moduleMetadataIntegration": [
+    "build/esm/integrations/moduleMetadata",
+    "moduleMetadataIntegration"
+  ],
+  "node": [
+    "build/esm/utils/node-stack-trace",
+    "node"
+  ],
+  "nodeStackLineParser": [
+    "build/esm/utils/node-stack-trace",
+    "nodeStackLineParser"
+  ],
+  "normalize": [
+    "build/esm/utils/normalize",
+    "normalize"
+  ],
+  "normalizePath": [
+    "build/esm/utils/path",
+    "normalizePath"
+  ],
+  "normalizeToSize": [
+    "build/esm/utils/normalize",
+    "normalizeToSize"
+  ],
+  "normalizeUrlToBase": [
+    "build/esm/utils/normalize",
+    "normalizeUrlToBase"
+  ],
+  "notifyEventProcessors": [
+    "build/esm/eventProcessors",
+    "notifyEventProcessors"
+  ],
+  "objectToBaggageHeader": [
+    "build/esm/utils/baggage",
+    "objectToBaggageHeader"
+  ],
+  "objectify": [
+    "build/esm/utils/object",
+    "objectify"
+  ],
+  "originalConsoleMethods": [
+    "build/esm/utils/debug-logger",
+    "originalConsoleMethods"
+  ],
+  "parameterize": [
+    "build/esm/utils/parameterize",
+    "parameterize"
+  ],
+  "parseBaggageHeader": [
+    "build/esm/utils/baggage",
+    "parseBaggageHeader"
+  ],
+  "parseEnvelope": [
+    "build/esm/utils/envelope",
+    "parseEnvelope"
+  ],
+  "parseRetryAfterHeader": [
+    "build/esm/utils/ratelimit",
+    "parseRetryAfterHeader"
+  ],
+  "parseSampleRate": [
+    "build/esm/utils/parseSampleRate",
+    "parseSampleRate"
+  ],
+  "parseSemver": [
+    "build/esm/utils/misc",
+    "parseSemver"
+  ],
+  "parseStackFrames": [
+    "build/esm/utils/eventbuilder",
+    "parseStackFrames"
+  ],
+  "parseStringToURLObject": [
+    "build/esm/utils/url",
+    "parseStringToURLObject"
+  ],
+  "parseUrl": [
+    "build/esm/utils/url",
+    "parseUrl"
+  ],
+  "patchExpressModule": [
+    "build/esm/integrations/express/index",
+    "patchExpressModule"
+  ],
+  "patchHttpModuleClient": [
+    "build/esm/integrations/http/client-patch",
+    "patchHttpModuleClient"
+  ],
+  "prepareEvent": [
+    "build/esm/utils/prepareEvent",
+    "prepareEvent"
+  ],
+  "profiler": [
+    "build/esm/profiling",
+    "profiler"
+  ],
+  "propagationContextFromHeaders": [
+    "build/esm/utils/tracing",
+    "propagationContextFromHeaders"
+  ],
+  "recordRequestSession": [
+    "build/esm/integrations/http/record-request-session",
+    "recordRequestSession"
+  ],
+  "registerExternalPropagationContext": [
+    "build/esm/currentScopes",
+    "registerExternalPropagationContext"
+  ],
+  "registerSpanErrorInstrumentation": [
+    "build/esm/tracing/errors",
+    "registerSpanErrorInstrumentation"
+  ],
+  "rejectedSyncPromise": [
+    "build/esm/utils/syncpromise",
+    "rejectedSyncPromise"
+  ],
+  "relative": [
+    "build/esm/utils/path",
+    "relative"
+  ],
+  "replaceExports": [
+    "build/esm/utils/exports",
+    "replaceExports"
+  ],
+  "requestDataIntegration": [
+    "build/esm/integrations/requestdata",
+    "requestDataIntegration"
+  ],
+  "resetInstrumentationHandlers": [
+    "build/esm/instrument/handlers",
+    "resetInstrumentationHandlers"
+  ],
+  "resolve": [
+    "build/esm/utils/path",
+    "resolve"
+  ],
+  "resolveAIRecordingOptions": [
+    "build/esm/tracing/ai/utils",
+    "resolveAIRecordingOptions"
+  ],
+  "resolvedSyncPromise": [
+    "build/esm/utils/syncpromise",
+    "resolvedSyncPromise"
+  ],
+  "rewriteFramesIntegration": [
+    "build/esm/integrations/rewriteframes",
+    "rewriteFramesIntegration"
+  ],
+  "safeJoin": [
+    "build/esm/utils/string",
+    "safeJoin"
+  ],
+  "safeSetSpanJSONAttributes": [
+    "build/esm/tracing/spans/captureSpan",
+    "safeSetSpanJSONAttributes"
+  ],
+  "sampleSpan": [
+    "build/esm/tracing/sampling",
+    "sampleSpan"
+  ],
+  "serializeEnvelope": [
+    "build/esm/utils/envelope",
+    "serializeEnvelope"
+  ],
+  "setAsyncContextStrategy": [
+    "build/esm/asyncContext/index",
+    "setAsyncContextStrategy"
+  ],
+  "setAttribute": [
+    "build/esm/exports",
+    "setAttribute"
+  ],
+  "setAttributes": [
+    "build/esm/exports",
+    "setAttributes"
+  ],
+  "setCapturedScopesOnSpan": [
+    "build/esm/tracing/utils",
+    "setCapturedScopesOnSpan"
+  ],
+  "setContext": [
+    "build/esm/exports",
+    "setContext"
+  ],
+  "setConversationId": [
+    "build/esm/exports",
+    "setConversationId"
+  ],
+  "setCurrentClient": [
+    "build/esm/sdk",
+    "setCurrentClient"
+  ],
+  "setExtra": [
+    "build/esm/exports",
+    "setExtra"
+  ],
+  "setExtras": [
+    "build/esm/exports",
+    "setExtras"
+  ],
+  "setHttpStatus": [
+    "build/esm/tracing/spanstatus",
+    "setHttpStatus"
+  ],
+  "setMeasurement": [
+    "build/esm/tracing/measurement",
+    "setMeasurement"
+  ],
+  "setNormalizationDepthOverrideHint": [
+    "build/esm/utils/normalizationHints",
+    "setNormalizationDepthOverrideHint"
+  ],
+  "setNormalizeStringifier": [
+    "build/esm/utils/normalize",
+    "setNormalizeStringifier"
+  ],
+  "setSkipNormalizationHint": [
+    "build/esm/utils/normalizationHints",
+    "setSkipNormalizationHint"
+  ],
+  "setTag": [
+    "build/esm/exports",
+    "setTag"
+  ],
+  "setTags": [
+    "build/esm/exports",
+    "setTags"
+  ],
+  "setUser": [
+    "build/esm/exports",
+    "setUser"
+  ],
+  "setupExpressErrorHandler": [
+    "build/esm/integrations/express/index",
+    "setupExpressErrorHandler"
+  ],
+  "severityLevelFromString": [
+    "build/esm/utils/severity",
+    "severityLevelFromString"
+  ],
+  "shouldContinueTrace": [
+    "build/esm/utils/tracing",
+    "shouldContinueTrace"
+  ],
+  "shouldEnableTruncation": [
+    "build/esm/tracing/ai/utils",
+    "shouldEnableTruncation"
+  ],
+  "shouldIgnoreSpan": [
+    "build/esm/utils/should-ignore-span",
+    "shouldIgnoreSpan"
+  ],
+  "shouldPropagateTraceForUrl": [
+    "build/esm/utils/tracePropagationTargets",
+    "shouldPropagateTraceForUrl"
+  ],
+  "snipLine": [
+    "build/esm/utils/string",
+    "snipLine"
+  ],
+  "spanIsIgnored": [
+    "build/esm/tracing/trace",
+    "spanIsIgnored"
+  ],
+  "spanIsSampled": [
+    "build/esm/utils/spanUtils",
+    "spanIsSampled"
+  ],
+  "spanIsSentrySpan": [
+    "build/esm/utils/spanUtils",
+    "spanIsSentrySpan"
+  ],
+  "spanIsTracerProviderSpan": [
+    "build/esm/tracing/utils",
+    "spanIsTracerProviderSpan"
+  ],
+  "spanKindToName": [
+    "build/esm/spanKind",
+    "spanKindToName"
+  ],
+  "spanShouldInferOtelSource": [
+    "build/esm/tracing/utils",
+    "spanShouldInferOtelSource"
+  ],
+  "spanSourceWasExplicitlySet": [
+    "build/esm/tracing/utils",
+    "spanSourceWasExplicitlySet"
+  ],
+  "spanStreamingIntegration": [
+    "build/esm/integrations/spanStreaming",
+    "spanStreamingIntegration"
+  ],
+  "spanTimeInputToSeconds": [
+    "build/esm/utils/spanUtils",
+    "spanTimeInputToSeconds"
+  ],
+  "spanToBaggageHeader": [
+    "build/esm/tracing/dynamicSamplingContext",
+    "spanToBaggageHeader"
+  ],
+  "spanToJSON": [
+    "build/esm/utils/spanUtils",
+    "spanToJSON"
+  ],
+  "spanToStreamedSpanJSON": [
+    "build/esm/utils/spanUtils",
+    "spanToStreamedSpanJSON"
+  ],
+  "spanToTraceContext": [
+    "build/esm/utils/spanUtils",
+    "spanToTraceContext"
+  ],
+  "spanToTraceHeader": [
+    "build/esm/utils/spanUtils",
+    "spanToTraceHeader"
+  ],
+  "stackParserFromStackParserOptions": [
+    "build/esm/utils/stacktrace",
+    "stackParserFromStackParserOptions"
+  ],
+  "startIdleSpan": [
+    "build/esm/tracing/idleSpan",
+    "startIdleSpan"
+  ],
+  "startInactiveSpan": [
+    "build/esm/tracing/trace",
+    "startInactiveSpan"
+  ],
+  "startNewTrace": [
+    "build/esm/tracing/trace",
+    "startNewTrace"
+  ],
+  "startSession": [
+    "build/esm/exports",
+    "startSession"
+  ],
+  "startSpan": [
+    "build/esm/tracing/trace",
+    "startSpan"
+  ],
+  "startSpanManual": [
+    "build/esm/tracing/trace",
+    "startSpanManual"
+  ],
+  "stringMatchesSomePattern": [
+    "build/esm/utils/string",
+    "stringMatchesSomePattern"
+  ],
+  "stringify": [
+    "build/esm/utils/string",
+    "stringify"
+  ],
+  "stripDataUrlContent": [
+    "build/esm/utils/url",
+    "stripDataUrlContent"
+  ],
+  "stripSentryFramesAndReverse": [
+    "build/esm/utils/stacktrace",
+    "stripSentryFramesAndReverse"
+  ],
+  "stripUrlQueryAndFragment": [
+    "build/esm/utils/url",
+    "stripUrlQueryAndFragment"
+  ],
+  "supabaseIntegration": [
+    "build/esm/integrations/supabase",
+    "supabaseIntegration"
+  ],
+  "supportsDOMError": [
+    "build/esm/utils/supports",
+    "supportsDOMError"
+  ],
+  "supportsDOMException": [
+    "build/esm/utils/supports",
+    "supportsDOMException"
+  ],
+  "supportsErrorEvent": [
+    "build/esm/utils/supports",
+    "supportsErrorEvent"
+  ],
+  "supportsFetch": [
+    "build/esm/utils/supports",
+    "supportsFetch"
+  ],
+  "supportsHistory": [
+    "build/esm/utils/supports",
+    "supportsHistory"
+  ],
+  "supportsNativeFetch": [
+    "build/esm/utils/supports",
+    "supportsNativeFetch"
+  ],
+  "supportsReferrerPolicy": [
+    "build/esm/utils/supports",
+    "supportsReferrerPolicy"
+  ],
+  "supportsReportingObserver": [
+    "build/esm/utils/supports",
+    "supportsReportingObserver"
+  ],
+  "suppressTracing": [
+    "build/esm/tracing/trace",
+    "suppressTracing"
+  ],
+  "thirdPartyErrorFilterIntegration": [
+    "build/esm/integrations/third-party-errors-filter",
+    "thirdPartyErrorFilterIntegration"
+  ],
+  "timedEventsToMeasurements": [
+    "build/esm/tracing/measurement",
+    "timedEventsToMeasurements"
+  ],
+  "timestampInSeconds": [
+    "build/esm/utils/time",
+    "timestampInSeconds"
+  ],
+  "triggerHandlers": [
+    "build/esm/instrument/handlers",
+    "triggerHandlers"
+  ],
+  "trpcMiddleware": [
+    "build/esm/trpc",
+    "trpcMiddleware"
+  ],
+  "truncate": [
+    "build/esm/utils/string",
+    "truncate"
+  ],
+  "uniq": [
+    "build/esm/utils/array",
+    "uniq"
+  ],
+  "updateRateLimits": [
+    "build/esm/utils/ratelimit",
+    "updateRateLimits"
+  ],
+  "updateSession": [
+    "build/esm/session",
+    "updateSession"
+  ],
+  "updateSpanName": [
+    "build/esm/utils/spanUtils",
+    "updateSpanName"
+  ],
+  "uuid4": [
+    "build/esm/utils/misc",
+    "uuid4"
+  ],
+  "vercelWaitUntil": [
+    "build/esm/utils/vercelWaitUntil",
+    "vercelWaitUntil"
+  ],
+  "waitForTracingChannelBinding": [
+    "build/esm/asyncContext/tracing-channel-binding",
+    "waitForTracingChannelBinding"
+  ],
+  "watchdogTimer": [
+    "build/esm/utils/anr",
+    "watchdogTimer"
+  ],
+  "winterCGHeadersToDict": [
+    "build/esm/utils/request",
+    "winterCGHeadersToDict"
+  ],
+  "winterCGRequestToRequestData": [
+    "build/esm/utils/request",
+    "winterCGRequestToRequestData"
+  ],
+  "withActiveSpan": [
+    "build/esm/tracing/trace",
+    "withActiveSpan"
+  ],
+  "withIsolationScope": [
+    "build/esm/currentScopes",
+    "withIsolationScope"
+  ],
+  "withMonitor": [
+    "build/esm/exports",
+    "withMonitor"
+  ],
+  "withScope": [
+    "build/esm/currentScopes",
+    "withScope"
+  ],
+  "withStreamedSpan": [
+    "build/esm/tracing/spans/beforeSendSpan",
+    "withStreamedSpan"
+  ],
+  "wrapMcpServerWithSentry": [
+    "build/esm/integrations/mcp-server/index",
+    "wrapMcpServerWithSentry"
+  ],
+  "wrapToolsWithSpans": [
+    "build/esm/tracing/langgraph/utils",
+    "wrapToolsWithSpans"
+  ],
+  "zodErrorsIntegration": [
+    "build/esm/integrations/zoderrors",
+    "zodErrorsIntegration"
+  ]
+}

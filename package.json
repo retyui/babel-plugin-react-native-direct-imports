@@ -10,7 +10,8 @@
   "files": [
     "index.js",
     "resolve-package.js",
-    "maps.json"
+    "maps.json",
+    "setup"
   ],
   "scripts": {
     "test": "node scripts/build-maps.js && node --test",

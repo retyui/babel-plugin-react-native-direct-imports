@@ -37,8 +37,8 @@
  *
  * Unknown names and type-only imports/exports are left untouched.
  *
- * Other packages can be opted in with the `packages` option. Packages with a
- * shipped map (`react-native-svg`) use the map of the installed version; any
+ * Each package, `react-native` included, is opted in with the `packages` option. Packages with a
+ * shipped map (`maps/`: `react-native-svg`, `react-native-reanimated`, ...) use the map of the installed version; any
  * other package is resolved by following the ES re-exports of its installed
  * entry file (see `resolve-package.js`). They stay `import` declarations:
  *
@@ -48,6 +48,9 @@
  *   import Defs from 'react-native-svg/src/elements/Defs';
  *   import Path from 'react-native-svg/src/elements/Path';
  *
+ * Packages whose entry runs code on load (`react-native-reanimated`, ...) also
+ * get their setup module imported where the package used to load (see `setupSource`).
+ *
  * `export { Defs } from 'pkg'` re-exports are rewritten the same way, and so is
  * `require('pkg')`, all or nothing: when every usage of
  * `const RNSvg = require('pkg')` is a known `RNSvg.Name` they all become inline
@@ -55,11 +58,9 @@
  * the whole `require('pkg')` as it is, since it would be loaded anyway.
  *
  * Options:
- *   reactNativeVersion - which react-native version to generate imports for
- *     (defaults to the latest known one). An unknown version falls back to the
- *     closest older map, so `0.88.2` and `0.89.0` both use the `0.88.1` map.
- *   packages - names of other packages (besides `react-native`) to rewrite
- *     imports of, e.g. `['react-native-svg']`
+ *   packages (required) - names of the packages to rewrite imports of, e.g.
+ *     `['react-native', 'react-native-svg']`; `react-native` too is only
+ *     rewritten when listed
  *   onModuleReexport - what to do on `module.exports = require('pkg')`:
  *     'error' (default) throws, 'warn' logs and keeps the code, 'silent' keeps it
  *   silenceBatchedUpdatesWarning - hides the `unstable_batchedUpdates` no-op
@@ -155,23 +156,48 @@ const loadPackageMap = (packageName, version) => {
 
 const loadMap = (version) => loadPackageMap(RN, version);
 
+// Index of the setup module (`setup/<package>/<index>.js`, written by
+// `scripts/build-maps.js`) of `packageName`'s map for `version`, or `null`
+// when its entry runs nothing on load.
+const loadPackageSetup = (packageName, version) => {
+  const data = loadData()[packageName];
+  const selected =
+    version == null ? data.latest : findMapVersion(data.versions, version);
+  if (selected === null || !data.setup) return null;
+  return pickWindow(data.setup, selected);
+};
+
+const SELF = require('./package.json').name;
+
 module.exports = function reactNativeDirectImports(
   api,
   {
-    reactNativeVersion,
-    packages = [],
+    packages,
     onModuleReexport = 'error',
     silenceBatchedUpdatesWarning = false,
   } = {},
 ) {
   const { types: t } = api;
+  if (!Array.isArray(packages)) {
+    throw new Error(
+      `[react-native-direct-imports] \`packages\` is required: list the packages to rewrite imports of, e.g. { packages: ['react-native', 'react-native-svg'] }`,
+    );
+  }
   if (!['error', 'warn', 'silent'].includes(onModuleReexport)) {
     throw new Error(
       `[react-native-direct-imports] \`onModuleReexport\` must be 'error', 'warn' or 'silent', got ${JSON.stringify(onModuleReexport)}`,
     );
   }
-  const MAP = loadMap(reactNativeVersion);
-  const PACKAGES = new Set(packages);
+  // `react-native` is only rewritten when it is listed in `packages`.
+  const REWRITE_RN = packages.includes(RN);
+  // The react-native version of the file being compiled, set in `pre()`: the
+  // version installed next to the file (like the other packages), or `null`
+  // (the latest known map) when it isn't installed. Its map is loaded on the
+  // first react-native import, so files that don't import it never fail.
+  let rnVersion = null;
+  let MAP = null;
+  const rnMap = () => (MAP ??= loadMap(rnVersion));
+  const PACKAGES = new Set(packages.filter((name) => name !== RN));
   const { resolveImport: resolveByAnalysis } = createPackageResolver(api);
 
   const buildRequire = (source, exportName) => {
@@ -206,7 +232,7 @@ module.exports = function reactNativeDirectImports(
   // Returns the direct `require()` expression for a name from
   // `react-native`, or `null` if the name is not in the map.
   const buildDirectExpression = (importedName) => {
-    const entry = MAP[importedName];
+    const entry = rnMap()[importedName];
     if (!entry && importedName === 'unstable_batchedUpdates') {
       return buildBatchedUpdates();
     }
@@ -256,7 +282,8 @@ module.exports = function reactNativeDirectImports(
       !scope.hasBinding('require') &&
       node.arguments.length === 1 &&
       t.isStringLiteral(node.arguments[0]) &&
-      (node.arguments[0].value === RN || PACKAGES.has(node.arguments[0].value))
+      ((REWRITE_RN && node.arguments[0].value === RN) ||
+        PACKAGES.has(node.arguments[0].value))
     ) {
       return node.arguments[0].value;
     }
@@ -306,21 +333,24 @@ module.exports = function reactNativeDirectImports(
 
   // Replaces `x.View` with the direct `require()` expression. Returns `false`
   // if the member can't be rewritten. `pkg` is the package `x` was required
-  // from.
-  const replaceMember = (memberPath, state, pkg = RN) => {
+  // from. `inline` is set for `require('pkg').Name`, which gets the setup of
+  // `pkg` where it is evaluated.
+  const replaceMember = (memberPath, state, pkg = RN, inline = false) => {
     if (isMutation(memberPath)) return false;
 
     const name = memberName(memberPath.node);
     const expression =
       pkg === RN
         ? (name === 'Platform' &&
-            MAP.Platform &&
+            rnMap().Platform &&
             platformIdentifier(memberPath, state)) ||
           buildDirectExpression(name)
         : buildPackageExpression(pkg, name, state);
     if (!expression) return false;
 
-    memberPath.replaceWith(expression);
+    memberPath.replaceWith(
+      inline ? withSetup(expression, state, pkg) : expression,
+    );
     return true;
   };
 
@@ -330,6 +360,13 @@ module.exports = function reactNativeDirectImports(
     const { name } = declaratorPath.node.id;
     const binding = declaratorPath.scope.getBinding(name);
     if (!binding || binding.path !== declaratorPath || !binding.constant) {
+      return;
+    }
+
+    // const x = require('react-native'); module.exports = x;
+    const reexport = binding.referencePaths.find(isModuleExportsValue);
+    if (reexport) {
+      reportModuleReexport(reexport.parentPath, RN);
       return;
     }
 
@@ -431,6 +468,24 @@ module.exports = function reactNativeDirectImports(
     return release;
   };
 
+  // Version of `react-native` installed next to the file being compiled, or
+  // `null` (the latest map) when it can't be found. Nightlies
+  // (`0.0.0-<date>-<sha>`) are built from main, so they use the latest map too.
+  const detectReactNativeVersion = (fromDir) => {
+    const cacheKey = `${RN}\0${fromDir}`;
+    if (installedVersions.has(cacheKey)) return installedVersions.get(cacheKey);
+    const root = findPackageRoot(RN, fromDir);
+    let version = root
+      ? String(
+          JSON.parse(fs.readFileSync(nodePath.join(root, 'package.json'), 'utf8'))
+            .version,
+        ).replace(/[-+].*/, '')
+      : null;
+    if (version === '0.0.0') version = null;
+    installedVersions.set(cacheKey, version);
+    return version;
+  };
+
   // `['<package>/<path>', exportName]` for `importedName` of another
   // package, or `null` to keep the import. Packages with a shipped map use the
   // map of the installed version; any other package is resolved by following
@@ -445,6 +500,81 @@ module.exports = function reactNativeDirectImports(
     );
     const entry = map[importedName];
     return entry ? [`${packageName}/${entry[0]}`, entry[1]] : null;
+  };
+
+  // A direct import skips what the package's entry runs on load
+  // (`initializeReanimatedModule(...)`, `initialize()`, ...), so rewrites of
+  // a package with setup add its setup module where the package used to load.
+  // Modules are cached, so the setup runs once per app:
+  //
+  //   import { useSharedValue } from 'react-native-reanimated';
+  //   // ->
+  //   import 'babel-plugin-react-native-direct-imports/setup/react-native-reanimated/0';
+  //   import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';
+  //
+  // `import`/`export ... from` get an `import` right before them (imports
+  // above it, like polyfills, still run first). `require()` keeps its
+  // evaluation site, so a conditional or lazy `require('pkg')` only runs the
+  // setup when it runs:
+  //
+  //   const G = require('pkg');  ->  require('<setup>'); const G = ...;
+  //   if (c) require('pkg').X;   ->  if (c) (require('<setup>'), require('pkg/x')).X;
+  //
+  // Once a setup runs unconditionally at the top level of the file, later
+  // rewrites of the same package in it don't add another.
+
+  // The setup module of `pkg` for the file being compiled, or `null`.
+  const setupSource = (state, pkg) => {
+    if (!hasMap(pkg)) return null;
+    state.setupSources ??= new Map();
+    if (!state.setupSources.has(pkg)) {
+      const index = loadPackageSetup(pkg, installedVersion(pkg, dirOf(state)));
+      state.setupSources.set(
+        pkg,
+        index === null ? null : `${SELF}/setup/${pkg}/${index}`,
+      );
+    }
+    return state.setupSources.get(pkg);
+  };
+
+  // Whether the setup of `pkg` already runs unconditionally above `path`.
+  const hasTopLevelSetup = (state, pkg) => state.setupAdded?.has(pkg) ?? false;
+  const markTopLevelSetup = (state, pkg) => {
+    state.setupAdded ??= new Set();
+    state.setupAdded.add(pkg);
+  };
+
+  const requireSetup = (source) =>
+    t.callExpression(t.identifier('require'), [t.stringLiteral(source)]);
+
+  // `import`/`export ... from 'pkg'` (always top-level).
+  const addSetupImport = (path, state, pkg) => {
+    const source = setupSource(state, pkg);
+    if (source === null || hasTopLevelSetup(state, pkg)) return;
+    markTopLevelSetup(state, pkg);
+    path.insertBefore(t.importDeclaration([], t.stringLiteral(source)));
+  };
+
+  // `const ... = require('pkg')`: before its declaration.
+  const addSetupRequire = (declaratorPath, state, pkg) => {
+    const source = setupSource(state, pkg);
+    if (source === null || hasTopLevelSetup(state, pkg)) return;
+    const statement = declaratorPath.getStatementParent();
+    if (statement.parentPath.isProgram()) markTopLevelSetup(state, pkg);
+    statement.insertBefore(t.expressionStatement(requireSetup(source)));
+  };
+
+  // `require('pkg').Name` -> `(require('<setup>'), require('pkg/x')).Name`
+  const withSetup = (expression, state, pkg) => {
+    const source = setupSource(state, pkg);
+    if (source === null || hasTopLevelSetup(state, pkg)) return expression;
+    const wrap = (call) => t.sequenceExpression([requireSetup(source), call]);
+    if (t.isMemberExpression(expression)) {
+      // Wrapping the object keeps `this` of `require('pkg').fn()`.
+      expression.object = wrap(expression.object);
+      return expression;
+    }
+    return wrap(expression);
   };
 
   // `require('<path>').<exportName>` for `importedName` of another package,
@@ -501,6 +631,7 @@ module.exports = function reactNativeDirectImports(
       members.push(memberPath);
     }
 
+    addSetupRequire(declaratorPath, state, pkg);
     for (const memberPath of members) replaceMember(memberPath, state, pkg);
     declaratorPath.remove();
   };
@@ -525,7 +656,9 @@ module.exports = function reactNativeDirectImports(
       declarators.push(t.variableDeclarator(prop.value, expression));
     }
 
-    if (declarators.length > 0) declaratorPath.replaceWithMultiple(declarators);
+    if (declarators.length === 0) return;
+    addSetupRequire(declaratorPath, state, pkg);
+    declaratorPath.replaceWithMultiple(declarators);
   };
 
   // An export name as a Babel node (names like `'a-b'` are string literals).
@@ -562,6 +695,7 @@ module.exports = function reactNativeDirectImports(
     }
 
     if (direct.length === 0) return;
+    addSetupImport(path, state, node.source.value);
 
     if (kept.length > 0) {
       node.specifiers = kept;
@@ -613,6 +747,7 @@ module.exports = function reactNativeDirectImports(
     }
 
     if (direct.length === 0) return;
+    addSetupImport(path, state, node.source.value);
 
     if (kept.length > 0) {
       node.specifiers = kept;
@@ -624,6 +759,12 @@ module.exports = function reactNativeDirectImports(
 
   return {
     name: 'react-native-direct-imports',
+    pre() {
+      if (REWRITE_RN) {
+        rnVersion = detectReactNativeVersion(dirOf(this));
+        MAP = null;
+      }
+    },
     visitor: {
       // Rewrites happen on the replaced node itself (not from the inner
       // `require()` call), so other plugins visiting the same nodes don't
@@ -639,7 +780,7 @@ module.exports = function reactNativeDirectImports(
       // require('react-native').Linking
       MemberExpression(path, state) {
         const pkg = requiredPackage(path.node.object, path.scope);
-        if (pkg) replaceMember(path, state, pkg);
+        if (pkg) replaceMember(path, state, pkg, pkg !== RN);
       },
 
       VariableDeclarator(path, state) {
@@ -662,7 +803,7 @@ module.exports = function reactNativeDirectImports(
           rewritePackageImport(path, state);
           return;
         }
-        if (node.source.value !== RN || node.importKind === 'type') return;
+        if (!REWRITE_RN || node.source.value !== RN || node.importKind === 'type') return;
 
         if (
           node.specifiers.some((spec) => t.isImportNamespaceSpecifier(spec))
@@ -705,7 +846,7 @@ module.exports = function reactNativeDirectImports(
           rewritePackageReexport(path, state);
           return;
         }
-        if (node.source?.value !== RN || node.exportKind === 'type') return;
+        if (!REWRITE_RN || node.source?.value !== RN || node.exportKind === 'type') return;
 
         const kept = [];
         const direct = [];
@@ -752,3 +893,4 @@ module.exports = function reactNativeDirectImports(
 
 module.exports.loadMap = loadMap;
 module.exports.loadPackageMap = loadPackageMap;
+module.exports.loadPackageSetup = loadPackageSetup;

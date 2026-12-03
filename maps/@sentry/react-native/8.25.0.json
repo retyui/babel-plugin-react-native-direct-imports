@@ -1,0 +1,382 @@
+{
+  "FeedbackButton": [
+    "dist/js/feedback/FeedbackButton",
+    "FeedbackButton"
+  ],
+  "FeedbackForm": [
+    "dist/js/feedback/FeedbackForm",
+    "FeedbackForm"
+  ],
+  "FeedbackWidget": [
+    "dist/js/feedback/FeedbackForm",
+    "FeedbackForm"
+  ],
+  "GlobalErrorBoundary": [
+    "dist/js/GlobalErrorBoundary",
+    "GlobalErrorBoundary"
+  ],
+  "Mask": [
+    "dist/js/replay/CustomMask",
+    "Mask"
+  ],
+  "NavigationContainer": [
+    "dist/js/NavigationContainer",
+    "NavigationContainer"
+  ],
+  "ReactNativeClient": [
+    "dist/js/client",
+    "ReactNativeClient"
+  ],
+  "SDK_NAME": [
+    "dist/js/version",
+    "SDK_NAME"
+  ],
+  "SDK_VERSION": [
+    "dist/js/version",
+    "SDK_VERSION"
+  ],
+  "TimeToFullDisplay": [
+    "dist/js/tracing/timetodisplay",
+    "TimeToFullDisplay"
+  ],
+  "TimeToInitialDisplay": [
+    "dist/js/tracing/timetodisplay",
+    "TimeToInitialDisplay"
+  ],
+  "TouchEventBoundary": [
+    "dist/js/touchevents",
+    "TouchEventBoundary"
+  ],
+  "Unmask": [
+    "dist/js/replay/CustomMask",
+    "Unmask"
+  ],
+  "appLoaded": [
+    "dist/js/sdk",
+    "appLoaded"
+  ],
+  "appRegistryIntegration": [
+    "dist/js/integrations/appRegistry",
+    "appRegistryIntegration"
+  ],
+  "appStartIntegration": [
+    "dist/js/tracing/integrations/appStart",
+    "appStartIntegration"
+  ],
+  "breadcrumbsIntegration": [
+    "dist/js/integrations/breadcrumbs",
+    "breadcrumbsIntegration"
+  ],
+  "browserReplayIntegration": [
+    "dist/js/replay/browserReplay",
+    "browserReplayIntegration"
+  ],
+  "close": [
+    "dist/js/sdk",
+    "close"
+  ],
+  "crashedLastRun": [
+    "dist/js/sdk",
+    "crashedLastRun"
+  ],
+  "createNativeFramesIntegrations": [
+    "dist/js/tracing/integrations/nativeFrames",
+    "createNativeFramesIntegrations"
+  ],
+  "createReactNativeRewriteFrames": [
+    "dist/js/integrations/rewriteframes",
+    "createReactNativeRewriteFrames"
+  ],
+  "createTimeToFullDisplay": [
+    "dist/js/tracing/timetodisplay",
+    "createTimeToFullDisplay"
+  ],
+  "createTimeToInitialDisplay": [
+    "dist/js/tracing/timetodisplay",
+    "createTimeToInitialDisplay"
+  ],
+  "debugMetaIntegration": [
+    "dist/js/integrations/debugmeta",
+    "debugMetaIntegration"
+  ],
+  "debugSymbolicatorIntegration": [
+    "dist/js/integrations/debugsymbolicator",
+    "debugSymbolicatorIntegration"
+  ],
+  "deeplinkIntegration": [
+    "dist/js/integrations/deeplink",
+    "deeplinkIntegration"
+  ],
+  "deviceContextIntegration": [
+    "dist/js/integrations/devicecontext",
+    "deviceContextIntegration"
+  ],
+  "disableFeedbackOnShake": [
+    "dist/js/feedback/FeedbackFormManager",
+    "disableFeedbackOnShake"
+  ],
+  "enableFeedbackOnShake": [
+    "dist/js/feedback/FeedbackFormManager",
+    "enableFeedbackOnShake"
+  ],
+  "eventOriginIntegration": [
+    "dist/js/integrations/eventorigin",
+    "eventOriginIntegration"
+  ],
+  "expoConstantsIntegration": [
+    "dist/js/integrations/expoconstants",
+    "expoConstantsIntegration"
+  ],
+  "expoContextIntegration": [
+    "dist/js/integrations/expocontext",
+    "expoContextIntegration"
+  ],
+  "expoRouterIntegration": [
+    "dist/js/tracing/expoRouterIntegration",
+    "expoRouterIntegration"
+  ],
+  "expoUpdatesListenerIntegration": [
+    "dist/js/integrations/expoupdateslistener",
+    "expoUpdatesListenerIntegration"
+  ],
+  "extendAppStart": [
+    "dist/js/sdk",
+    "extendAppStart"
+  ],
+  "featureFlagsIntegration": [
+    "dist/js/integrations/featureFlags",
+    "featureFlagsIntegration"
+  ],
+  "feedbackIntegration": [
+    "dist/js/feedback/integration",
+    "feedbackIntegration"
+  ],
+  "finishExtendedAppStart": [
+    "dist/js/sdk",
+    "finishExtendedAppStart"
+  ],
+  "flush": [
+    "dist/js/sdk",
+    "flush"
+  ],
+  "getActiveTurboModuleCall": [
+    "dist/js/turbomodule/turboModuleTracker",
+    "getActiveTurboModuleCall"
+  ],
+  "getCurrentReactNativeTracingIntegration": [
+    "dist/js/tracing/reactnativetracing",
+    "getCurrentReactNativeTracingIntegration"
+  ],
+  "getDataFromUri": [
+    "dist/js/wrapper",
+    "getDataFromUri"
+  ],
+  "getDefaultIdleNavigationSpanOptions": [
+    "dist/js/tracing/span",
+    "getDefaultIdleNavigationSpanOptions"
+  ],
+  "getExtendedAppStartSpan": [
+    "dist/js/sdk",
+    "getExtendedAppStartSpan"
+  ],
+  "getReactNativeTracingIntegration": [
+    "dist/js/tracing/reactnativetracing",
+    "getReactNativeTracingIntegration"
+  ],
+  "getTurboModuleCallStack": [
+    "dist/js/turbomodule/turboModuleTracker",
+    "getTurboModuleCallStack"
+  ],
+  "graphqlIntegration": [
+    "dist/js/integrations/graphql",
+    "graphqlIntegration"
+  ],
+  "hermesProfilingIntegration": [
+    "dist/js/profiling/integration",
+    "hermesProfilingIntegration"
+  ],
+  "hideFeedbackButton": [
+    "dist/js/feedback/FeedbackFormManager",
+    "hideFeedbackButton"
+  ],
+  "init": [
+    "dist/js/sdk",
+    "init"
+  ],
+  "logEnricherIntegration": [
+    "dist/js/integrations/logEnricherIntegration",
+    "logEnricherIntegration"
+  ],
+  "mobileReplayIntegration": [
+    "dist/js/replay/mobilereplay",
+    "mobileReplayIntegration"
+  ],
+  "modulesLoaderIntegration": [
+    "dist/js/integrations/modulesloader",
+    "modulesLoaderIntegration"
+  ],
+  "nativeCrash": [
+    "dist/js/sdk",
+    "nativeCrash"
+  ],
+  "nativeFramesIntegration": [
+    "dist/js/tracing/integrations/nativeFrames",
+    "nativeFramesIntegration"
+  ],
+  "nativeLinkedErrorsIntegration": [
+    "dist/js/integrations/nativelinkederrors",
+    "nativeLinkedErrorsIntegration"
+  ],
+  "nativeReleaseIntegration": [
+    "dist/js/integrations/release",
+    "nativeReleaseIntegration"
+  ],
+  "pauseAppHangTracking": [
+    "dist/js/sdk",
+    "pauseAppHangTracking"
+  ],
+  "popTurboModuleCall": [
+    "dist/js/turbomodule/turboModuleTracker",
+    "popTurboModuleCall"
+  ],
+  "primitiveTagIntegration": [
+    "dist/js/integrations/primitiveTagIntegration",
+    "primitiveTagIntegration"
+  ],
+  "pushTurboModuleCall": [
+    "dist/js/turbomodule/turboModuleTracker",
+    "pushTurboModuleCall"
+  ],
+  "reactNativeErrorHandlersIntegration": [
+    "dist/js/integrations/reactnativeerrorhandlers",
+    "reactNativeErrorHandlersIntegration"
+  ],
+  "reactNativeInfoIntegration": [
+    "dist/js/integrations/reactnativeinfo",
+    "reactNativeInfoIntegration"
+  ],
+  "reactNativeNavigationIntegration": [
+    "dist/js/tracing/reactnativenavigation",
+    "reactNativeNavigationIntegration"
+  ],
+  "reactNativeTracingIntegration": [
+    "dist/js/tracing/reactnativetracing",
+    "reactNativeTracingIntegration"
+  ],
+  "reactNavigationIntegration": [
+    "dist/js/tracing/reactnavigation",
+    "reactNavigationIntegration"
+  ],
+  "reportFullyDisplayed": [
+    "dist/js/tracing/timetodisplay",
+    "reportFullyDisplayed"
+  ],
+  "resumeAppHangTracking": [
+    "dist/js/sdk",
+    "resumeAppHangTracking"
+  ],
+  "screenshotIntegration": [
+    "dist/js/integrations/screenshot",
+    "screenshotIntegration"
+  ],
+  "sdkInfoIntegration": [
+    "dist/js/integrations/sdkinfo",
+    "sdkInfoIntegration"
+  ],
+  "sentryTraceGesture": [
+    "dist/js/tracing/gesturetracing",
+    "sentryTraceGesture"
+  ],
+  "showFeedbackButton": [
+    "dist/js/feedback/FeedbackFormManager",
+    "showFeedbackButton"
+  ],
+  "showFeedbackForm": [
+    "dist/js/feedback/FeedbackFormManager",
+    "showFeedbackForm"
+  ],
+  "showFeedbackWidget": [
+    "dist/js/feedback/FeedbackFormManager",
+    "showFeedbackForm"
+  ],
+  "spotlightIntegration": [
+    "dist/js/integrations/spotlight",
+    "spotlightIntegration"
+  ],
+  "stallTrackingIntegration": [
+    "dist/js/tracing/integrations/stalltracking",
+    "stallTrackingIntegration"
+  ],
+  "startIdleNavigationSpan": [
+    "dist/js/tracing/span",
+    "startIdleNavigationSpan"
+  ],
+  "startIdleSpan": [
+    "dist/js/tracing/span",
+    "startIdleSpan"
+  ],
+  "startTimeToFullDisplaySpan": [
+    "dist/js/tracing/timetodisplay",
+    "startTimeToFullDisplaySpan"
+  ],
+  "startTimeToInitialDisplaySpan": [
+    "dist/js/tracing/timetodisplay",
+    "startTimeToInitialDisplaySpan"
+  ],
+  "supabaseIntegration": [
+    "dist/js/integrations/supabase",
+    "supabaseIntegration"
+  ],
+  "timeToDisplayIntegration": [
+    "dist/js/tracing/integrations/timeToDisplayIntegration",
+    "timeToDisplayIntegration"
+  ],
+  "turboModuleContextIntegration": [
+    "dist/js/integrations/turboModuleContext",
+    "turboModuleContextIntegration"
+  ],
+  "userInteractionIntegration": [
+    "dist/js/tracing/integrations/userInteraction",
+    "userInteractionIntegration"
+  ],
+  "viewHierarchyIntegration": [
+    "dist/js/integrations/viewhierarchy",
+    "viewHierarchyIntegration"
+  ],
+  "withGlobalErrorBoundary": [
+    "dist/js/GlobalErrorBoundary",
+    "withGlobalErrorBoundary"
+  ],
+  "withScope": [
+    "dist/js/sdk",
+    "withScope"
+  ],
+  "withTouchEventBoundary": [
+    "dist/js/touchevents",
+    "withTouchEventBoundary"
+  ],
+  "wrap": [
+    "dist/js/sdk",
+    "wrap"
+  ],
+  "wrapExpoAsset": [
+    "dist/js/tracing/expoAsset",
+    "wrapExpoAsset"
+  ],
+  "wrapExpoImage": [
+    "dist/js/tracing/expoImage",
+    "wrapExpoImage"
+  ],
+  "wrapExpoRouter": [
+    "dist/js/tracing/expoRouter",
+    "wrapExpoRouter"
+  ],
+  "wrapExpoRouterErrorBoundary": [
+    "dist/js/tracing/expoRouterErrorBoundary",
+    "wrapExpoRouterErrorBoundary"
+  ],
+  "wrapTurboModule": [
+    "dist/js/turbomodule/wrapTurboModule",
+    "wrapTurboModule"
+  ]
+}

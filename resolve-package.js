@@ -183,7 +183,15 @@ const isTypeOnly = (node) =>
   node.importKind === 'typeof' ||
   node.exportKind === 'type';
 
-const createPackageResolver = ({ types: t, parseSync }) => {
+// `options` (used by the map generator, not at runtime):
+//   entry         - entry file relative to the package root, instead of the
+//                   one `package.json` points at
+//   ignoreExports - ignore the `exports` field: paths are file locations, for
+//                   packages whose deep paths are meant to be imported anyway
+const createPackageResolver = (
+  { types: t, parseSync, traverse },
+  options = {},
+) => {
   const nameOf = (node) => (t.isIdentifier(node) ? node.name : node.value);
 
   const analyses = new Map();
@@ -353,8 +361,11 @@ const createPackageResolver = ({ types: t, parseSync }) => {
     const manifest = JSON.parse(
       fs.readFileSync(nodePath.join(root, 'package.json'), 'utf8'),
     );
-    const exportsMap = normalizeExports(manifest.exports);
+    const exportsMap = options.ignoreExports
+      ? null
+      : normalizeExports(manifest.exports);
     const field =
+      options.entry ??
       (exportsMap && pickTarget(exportsMap['.'])) ??
       ENTRY_FIELDS.map((key) => manifest[key]).find(
         (value) => typeof value === 'string',
@@ -404,13 +415,25 @@ const createPackageResolver = ({ types: t, parseSync }) => {
     return [...names];
   };
 
+  // The import specifier of `file` from outside the package
+  // (`'<package>/<path>'`), or `null` when its `exports` field hides it.
+  const specifierOf = ({ root, exportsMap }, packageName, file) => {
+    const relative = nodePath.relative(root, file).split(nodePath.sep).join('/');
+    if (exportsMap) {
+      const subpath = findExportedSubpath(exportsMap, `./${relative}`);
+      return subpath === null ? null : `${packageName}/${subpath.slice(2)}`;
+    }
+    return `${packageName}/${relative.replace(/\.(?:[cm]?[jt]sx?)$/, '')}`;
+  };
+
   const resolved = new Map();
 
   // Returns `['<package>/<path>', exportName]` for the module defining
   // `importedName` (`'default'` for the default export), or `null` if the
   // import should stay as it is.
   const resolveImport = (packageName, fromDir, importedName) => {
-    const { root, entry, exportsMap } = loadPackage(packageName, fromDir);
+    const loaded = loadPackage(packageName, fromDir);
+    const { entry } = loaded;
 
     const cacheKey = `${entry}\0${importedName}`;
     if (resolved.has(cacheKey)) return resolved.get(cacheKey);
@@ -419,29 +442,175 @@ const createPackageResolver = ({ types: t, parseSync }) => {
     let result = null;
     // Names declared in the entry file itself have nowhere else to go.
     if (origin && origin.file !== entry) {
-      const relative = nodePath
-        .relative(root, origin.file)
-        .split(nodePath.sep)
-        .join('/');
-
-      if (exportsMap) {
-        const subpath = findExportedSubpath(exportsMap, `./${relative}`);
-        if (subpath !== null) {
-          result = [`${packageName}/${subpath.slice(2)}`, origin.name];
-        }
-      } else {
-        result = [
-          `${packageName}/${relative.replace(/\.(?:[cm]?[jt]sx?)$/, '')}`,
-          origin.name,
-        ];
-      }
+      const specifier = specifierOf(loaded, packageName, origin.file);
+      if (specifier !== null) result = [specifier, origin.name];
     }
 
     resolved.set(cacheKey, result);
     return result;
   };
 
-  return { resolveImport, listExports };
+  // The code the package's entry runs when it is loaded, which a direct
+  // import skips, as lines of a standalone ES module (used to generate maps):
+  //
+  //   import './publicGlobals';
+  //   import { initialize } from './init';
+  //   export { View } from './View';
+  //   const local = 1;
+  //   initialize();
+  //   // ->
+  //   import 'pkg/src/publicGlobals';
+  //   import { initialize } from 'pkg/src/init';
+  //   initialize();
+  //
+  // Kept: bare imports, top-level expression statements (calls) that only
+  // use imports and globals, and the imports those use. Everything else
+  // (exports, declarations, statements using entry-local bindings) is dropped;
+  // `warn` is called for each dropped statement that runs code.
+  const listSetup = (packageName, fromDir, warn = () => {}) => {
+    const loaded = loadPackage(packageName, fromDir);
+    const { entry } = loaded;
+    const code = fs.readFileSync(entry, 'utf8');
+    const ast = parseSync(code, {
+      filename: entry,
+      babelrc: false,
+      configFile: false,
+      sourceType: 'module',
+      parserOpts: { plugins: parserPlugins(entry) },
+    });
+
+    // `./x` -> 'pkg/x'; a file that only exists as `x.native.ts` / `x.ios.ts`
+    // keeps the bare path, which Metro resolves per platform.
+    const PLATFORMS = ['native', 'ios', 'android'];
+    const setupSource = (source) => {
+      if (!source.startsWith('.')) return source;
+      const base = nodePath.resolve(nodePath.dirname(entry), source);
+      const file = resolveFile(base);
+      if (file) return specifierOf(loaded, packageName, file);
+      const candidates = [base, nodePath.join(base, 'index')];
+      for (const candidate of candidates) {
+        for (const platform of PLATFORMS) {
+          if (EXTENSIONS.some((ext) => isFile(`${candidate}.${platform}${ext}`))) {
+            return specifierOf(loaded, packageName, `${candidate}.ts`);
+          }
+        }
+      }
+      return null;
+    };
+
+    // Names each top-level statement reads, and whether it reads a binding
+    // declared in the entry itself (not an import).
+    const usage = new Map();
+    traverse(ast, {
+      ReferencedIdentifier(path) {
+        const statement = path.find((p) => p.parentPath?.isProgram());
+        if (!statement) return;
+        const binding = path.scope.getBinding(path.node.name);
+        if (!binding || binding.scope !== path.scope.getProgramParent()) return;
+        const entryUsage = usage.get(statement.node) ?? {
+          imports: new Set(),
+          usesLocals: false,
+        };
+        if (binding.kind === 'module') entryUsage.imports.add(path.node.name);
+        else entryUsage.usesLocals = true;
+        usage.set(statement.node, entryUsage);
+      },
+    });
+
+    const imports = new Map(); // local name -> { source, specifier node }
+    for (const node of ast.program.body) {
+      if (!t.isImportDeclaration(node) || isTypeOnly(node)) continue;
+      for (const spec of node.specifiers) {
+        if (!isTypeOnly(spec)) {
+          imports.set(spec.local.name, { source: node.source.value, spec });
+        }
+      }
+    }
+
+    const importLine = (source, spec) => {
+      const local = spec.local.name;
+      if (t.isImportDefaultSpecifier(spec)) {
+        return `import ${local} from '${source}';`;
+      }
+      if (t.isImportNamespaceSpecifier(spec)) {
+        return `import * as ${local} from '${source}';`;
+      }
+      const imported = nameOf(spec.imported);
+      if (imported === local) return `import { ${local} } from '${source}';`;
+      const name = t.isValidIdentifier(imported, false)
+        ? imported
+        : JSON.stringify(imported);
+      return `import { ${name} as ${local} } from '${source}';`;
+    };
+
+    const lines = [];
+    const imported = new Set();
+    const where = (node) =>
+      `${nodePath.relative(loaded.root, entry)}:${node.loc.start.line}`;
+
+    for (const node of ast.program.body) {
+      // import './publicGlobals';
+      if (t.isImportDeclaration(node) && node.specifiers.length === 0) {
+        if (isTypeOnly(node)) continue;
+        const source = setupSource(node.source.value);
+        if (source === null) {
+          warn(`can't resolve side-effect import '${node.source.value}' (${where(node)})`);
+          continue;
+        }
+        lines.push(`import '${source}';`);
+        continue;
+      }
+
+      if (!t.isExpressionStatement(node)) continue;
+
+      const { imports: names = new Set(), usesLocals = false } =
+        usage.get(node) ?? {};
+      if (usesLocals) {
+        warn(`skipped, uses a binding declared in the entry (${where(node)})`);
+        continue;
+      }
+
+      const needed = [];
+      let resolvable = true;
+      for (const name of names) {
+        if (imported.has(name)) continue;
+        const { source, spec } = imports.get(name);
+        const resolvedSource = setupSource(source);
+        if (resolvedSource === null) {
+          resolvable = false;
+          break;
+        }
+        needed.push([name, importLine(resolvedSource, spec)]);
+      }
+      if (!resolvable) {
+        warn(`skipped, can't resolve one of its imports (${where(node)})`);
+        continue;
+      }
+
+      const statement = code.slice(node.start, node.end);
+      try {
+        // The setup module is plain JavaScript.
+        parseSync(statement, {
+          babelrc: false,
+          configFile: false,
+          sourceType: 'module',
+        });
+      } catch {
+        warn(`skipped, not plain JavaScript (${where(node)})`);
+        continue;
+      }
+
+      for (const [name, line] of needed) {
+        imported.add(name);
+        lines.push(line);
+      }
+      lines.push(statement.endsWith(';') ? statement : `${statement};`);
+    }
+
+    return lines;
+  };
+
+  return { resolveImport, listExports, listSetup };
 };
 
 module.exports = { createPackageResolver, findPackageRoot };

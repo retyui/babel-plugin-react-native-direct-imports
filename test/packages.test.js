@@ -210,7 +210,7 @@ test('keeps namespace imports', () => {
 
 test('ignores packages that are not listed in `packages`', () => {
   const code = "import { Defs } from 'fake-svg';";
-  assert.strictEqual(transform(code, {}), code);
+  assert.strictEqual(transform(code, { packages: [] }), code);
 });
 
 test('does not add extra interop with the CommonJS transform', () => {
@@ -232,10 +232,11 @@ test('does not add extra interop with the CommonJS transform', () => {
   assert.doesNotMatch(code, /require\("fake-svg"\)/);
 });
 
-test('still rewrites react-native next to other packages', () => {
+test('rewrites react-native next to other packages', () => {
   assert.strictEqual(
     transform(
       "import { Defs } from 'fake-svg';\nimport { Systrace } from 'react-native';",
+      { packages: ['fake-svg', 'react-native'] },
     ),
     [
       "import Defs from 'fake-svg/src/elements/Defs';",
@@ -285,7 +286,7 @@ test('leaves unknown and type-only re-exports on the original export', () => {
 
 test('does not rewrite re-exports of packages that are not listed', () => {
   const code = "export { Defs } from 'fake-svg';";
-  assert.strictEqual(transform(code, {}), code);
+  assert.strictEqual(transform(code, { packages: [] }), code);
 });
 
 test('re-exports work with the CommonJS transform', () => {
@@ -456,13 +457,22 @@ test('onModuleReexport: warn keeps the code and logs, silent only keeps the code
 
 test('onModuleReexport: also controls `module.exports = require("react-native")`', () => {
   const code = "module.exports = require('react-native');";
-  assert.throws(() => transform(code, {}), /is not allowed/);
-  assert.strictEqual(transform(code, { onModuleReexport: 'silent' }), code);
+  assert.throws(() => transform(code, { packages: ['react-native'] }), /is not allowed/);
+  assert.strictEqual(transform(code, { packages: ['react-native'], onModuleReexport: 'silent' }), code);
+});
+
+test('onModuleReexport: also controls a re-exported react-native binding', () => {
+  const code = "const RN = require('react-native');\nmodule.exports = RN;";
+  assert.throws(
+    () => transform(code, { packages: ['react-native'] }),
+    /`module.exports = require\('react-native'\)` is not allowed/,
+  );
+  assert.strictEqual(transform(code, { packages: ['react-native'], onModuleReexport: 'silent' }), code);
 });
 
 test('onModuleReexport: rejects unknown values', () => {
   assert.throws(
-    () => transform('1', { onModuleReexport: 'nope' }),
+    () => transform('1', { packages: [], onModuleReexport: 'nope' }),
     /`onModuleReexport` must be 'error', 'warn' or 'silent'/,
   );
 });
@@ -590,4 +600,309 @@ test('react-native-svg: throws when it is not installed', () => {
       }),
     /Can't find the package "react-native-svg"/,
   );
+});
+
+// ---- the other packages with a shipped map ----
+
+const transformWithMap = (packageName, version, code) => {
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-map-'));
+  try {
+    const root = path.join(project, 'node_modules', packageName);
+    fs.mkdirSync(root, { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'package.json'),
+      JSON.stringify({ name: packageName, version }),
+    );
+    return babel
+      .transformSync(code, {
+        plugins: [[plugin, { packages: [packageName] }]],
+        parserOpts: { plugins: ['typescript'] },
+        filename: path.join(project, 'App.tsx'),
+        babelrc: false,
+        configFile: false,
+      })
+      .code.trim()
+      .replace(/"/g, "'");
+  } finally {
+    fs.rmSync(project, { recursive: true, force: true });
+  }
+};
+
+test('shipped maps: react-native-reanimated (src)', () => {
+  assert.strictEqual(
+    transformWithMap(
+      'react-native-reanimated',
+      '4.8.0',
+      "import { useSharedValue, withTiming } from 'react-native-reanimated';",
+    ),
+    [
+      "import 'babel-plugin-react-native-direct-imports/setup/react-native-reanimated/0';",
+      "import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';",
+      "import { withTiming } from 'react-native-reanimated/src/animation/timing';",
+    ].join('\n'),
+  );
+});
+
+test('shipped maps: react-native-gesture-handler differs between 2.x and 3.x', () => {
+  const code = "import { Swipeable } from 'react-native-gesture-handler';";
+  assert.strictEqual(
+    transformWithMap('react-native-gesture-handler', '2.33.1', code),
+    [
+      `import 'babel-plugin-react-native-direct-imports/setup/react-native-gesture-handler/${plugin.loadPackageSetup('react-native-gesture-handler', '2.33.1')}';`,
+      "import Swipeable from 'react-native-gesture-handler/src/components/Swipeable';",
+    ].join('\n'),
+  );
+  // not exported from the 3.x entry, so it stays
+  assert.strictEqual(
+    transformWithMap('react-native-gesture-handler', '3.5.1', code),
+    code,
+  );
+});
+
+test('shipped maps: scoped @sentry/core uses build/esm paths', () => {
+  assert.strictEqual(
+    transformWithMap(
+      '@sentry/core',
+      '10.0.0',
+      "import { captureException, startSpan } from '@sentry/core';",
+    ),
+    [
+      "import { captureException } from '@sentry/core/build/esm/exports';",
+      "import { startSpan } from '@sentry/core/build/esm/tracing/trace';",
+    ].join('\n'),
+  );
+});
+
+test('shipped maps: @sentry/react-native uses dist/js paths', () => {
+  assert.strictEqual(
+    transformWithMap(
+      '@sentry/react-native',
+      '8.37.0',
+      "import { init, wrap } from '@sentry/react-native';",
+    ),
+    [
+      "import { init } from '@sentry/react-native/dist/js/sdk';",
+      "import { wrap } from '@sentry/react-native/dist/js/sdk';",
+    ].join('\n'),
+  );
+});
+
+test('shipped maps: remaining packages resolve their well-known exports', () => {
+  const cases = [
+    ['react-native-skia', '3.13.1', 'Canvas'],
+    ['react-native-screens', '4.30.1', 'enableScreens'],
+    ['react-native-keyboard-controller', '1.24.0', 'KeyboardProvider'],
+    ['react-native-notify-kit', '10.10.2', 'AndroidImportance'],
+    ['@gorhom/bottom-sheet', '5.2.14', 'BottomSheetModal'],
+  ];
+  for (const [packageName, version, name] of cases) {
+    const output = transformWithMap(
+      packageName,
+      version,
+      `import { ${name} } from '${packageName}';`,
+    );
+    assert.match(output, new RegExp(`from '${packageName}/src/`), packageName);
+  }
+});
+
+// ---- setup modules ----
+
+test('listSetup: keeps bare imports and top-level calls with the imports they use', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-imports-setup-'));
+  try {
+    const files = {
+      'node_modules/fake-setup/package.json': JSON.stringify({
+        'react-native': 'src/index.ts',
+      }),
+      'node_modules/fake-setup/src/index.ts': `
+        'use strict';
+        import './globals';
+        import type { T } from './types';
+        import { initialize, unused } from './init';
+        import * as Registry from './registry';
+        import Platform from 'react-native';
+        export { View } from './View';
+        export * from './more';
+        const local = { start() {} };
+        initialize(Platform.OS);
+        Registry.register(globalThis.__DEV__);
+        local.start();
+        export default local;
+      `,
+      'node_modules/fake-setup/src/globals.ts': 'globalThis.x = 1;',
+      'node_modules/fake-setup/src/init.native.ts': 'export const initialize = () => {}; export const unused = 1;',
+      'node_modules/fake-setup/src/registry.ts': 'export const register = () => {};',
+      'node_modules/fake-setup/src/View.ts': 'export const View = 1;',
+      'node_modules/fake-setup/src/more.ts': 'export const more = 1;',
+      'node_modules/fake-setup/src/types.ts': 'export type T = 1;',
+    };
+    for (const [file, content] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+      fs.writeFileSync(path.join(root, file), content);
+    }
+
+    const { createPackageResolver } = require('../resolve-package');
+    const warnings = [];
+    const lines = createPackageResolver(babel).listSetup(
+      'fake-setup',
+      root,
+      (message) => warnings.push(message),
+    );
+
+    assert.deepStrictEqual(lines, [
+      "import 'fake-setup/src/globals';",
+      // `init` only exists as `init.native.ts`: Metro picks the platform file
+      "import { initialize } from 'fake-setup/src/init';",
+      "import Platform from 'react-native';",
+      'initialize(Platform.OS);',
+      "import * as Registry from 'fake-setup/src/registry';",
+      'Registry.register(globalThis.__DEV__);',
+    ]);
+    // `local.start()` uses a binding declared in the entry
+    assert.strictEqual(warnings.length, 1);
+    assert.match(warnings[0], /declared in the entry/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+const REANIMATED_SETUP = /^import 'babel-plugin-react-native-direct-imports\/setup\/react-native-reanimated\/\d+';$/;
+
+test('setup: the first rewrite of a package with setup adds its setup module, once per file', () => {
+  const output = transformWithMap(
+    'react-native-reanimated',
+    '4.8.0',
+    [
+      "import { useSharedValue } from 'react-native-reanimated';",
+      "import { withTiming } from 'react-native-reanimated';",
+    ].join('\n'),
+  ).split('\n');
+
+  assert.match(output[0], REANIMATED_SETUP);
+  assert.strictEqual(output.filter((line) => line.includes('/setup/')).length, 1);
+  assert.deepStrictEqual(output.slice(1), [
+    "import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';",
+    "import { withTiming } from 'react-native-reanimated/src/animation/timing';",
+  ]);
+});
+
+test('setup: goes right before the first rewritten import, after the imports above it', () => {
+  const output = transformWithMap(
+    'react-native-reanimated',
+    '4.8.0',
+    [
+      "import './polyfills';",
+      "import { View } from './View';",
+      "import { useSharedValue } from 'react-native-reanimated';",
+    ].join('\n'),
+  ).split('\n');
+
+  assert.deepStrictEqual(output.slice(0, 2), [
+    "import './polyfills';",
+    "import { View } from './View';",
+  ]);
+  assert.match(output[2], REANIMATED_SETUP);
+  assert.strictEqual(
+    output[3],
+    "import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';",
+  );
+});
+
+test('setup: a require() binding gets it before its declaration', () => {
+  const output = transformWithMap(
+    'react-native-reanimated',
+    '4.8.0',
+    [
+      "require('./polyfills');",
+      "const Reanimated = require('react-native-reanimated');",
+      'function useIt() { return Reanimated.useSharedValue(0); }',
+    ].join('\n'),
+  ).split('\n');
+
+  assert.strictEqual(output[0], "require('./polyfills');");
+  assert.match(output[1], /^require\('babel-plugin-react-native-direct-imports\/setup\/react-native-reanimated\/\d+'\);$/);
+});
+
+test('setup: a conditional or lazy require() only runs the setup when it runs', () => {
+  const output = transformWithMap(
+    'react-native-gesture-handler',
+    '2.20.0',
+    [
+      'if (cond) {',
+      "  require('react-native-gesture-handler').Gesture;",
+      '}',
+      'function later() {',
+      "  return require('react-native-gesture-handler').Gesture;",
+      '}',
+    ].join('\n'),
+  );
+  const setup = "require('babel-plugin-react-native-direct-imports/setup/react-native-gesture-handler/0')";
+  assert.doesNotMatch(output, /^require\(/m);
+  assert.strictEqual(output.split(`(${setup}, require('react-native-gesture-handler/src/`).length, 3);
+});
+
+test('setup: a top-level require() covers the later rewrites of the file', () => {
+  const output = transformWithMap(
+    'react-native-gesture-handler',
+    '2.20.0',
+    [
+      "const { Gesture } = require('react-native-gesture-handler');",
+      "if (cond) require('react-native-gesture-handler').GestureDetector;",
+    ].join('\n'),
+  );
+  assert.strictEqual(output.split('/setup/').length, 2);
+  assert.match(output.split('\n')[0], /^require\('babel-plugin-react-native-direct-imports\/setup\//);
+});
+
+test('setup: CommonJS files get a require() of the setup module', () => {
+  const output = transformWithMap(
+    'react-native-reanimated',
+    '4.8.0',
+    "const { useSharedValue } = require('react-native-reanimated');",
+  ).split('\n');
+
+  assert.match(
+    output[0],
+    /^require\('babel-plugin-react-native-direct-imports\/setup\/react-native-reanimated\/\d+'\);$/,
+  );
+  assert.strictEqual(
+    output[1],
+    "const useSharedValue = require('react-native-reanimated/src/hook/useSharedValue').useSharedValue;",
+  );
+});
+
+test('setup: re-exports add it too', () => {
+  const output = transformWithMap(
+    'react-native-gesture-handler',
+    '3.5.1',
+    "export { GestureDetector } from 'react-native-gesture-handler';",
+  ).split('\n');
+  assert.match(output[0], /\/setup\/react-native-gesture-handler\/\d+'/);
+});
+
+test('setup: nothing is added when nothing is rewritten, or the package has no setup', () => {
+  // only a type import: nothing rewritten
+  assert.strictEqual(
+    transformWithMap(
+      'react-native-reanimated',
+      '4.8.0',
+      "import type { SharedValue } from 'react-native-reanimated';",
+    ),
+    "import type { SharedValue } from 'react-native-reanimated';",
+  );
+  assert.doesNotMatch(
+    transformWithMap('react-native-svg', '15.16.2', "import { Defs } from 'react-native-svg';"),
+    /\/setup\//,
+  );
+});
+
+test('setup: the shipped setup module runs the entry setup', () => {
+  const index = plugin.loadPackageSetup('react-native-reanimated', '4.8.0');
+  const content = fs.readFileSync(
+    path.join(__dirname, '..', 'setup', 'react-native-reanimated', `${index}.js`),
+    'utf8',
+  );
+  assert.match(content, /import 'react-native-reanimated\/src\/publicGlobals';/);
+  assert.match(content, /\ninitializeReanimatedModule\(ReanimatedModule\);/);
+  assert.doesNotMatch(content, /from 'react-native-reanimated'/);
 });

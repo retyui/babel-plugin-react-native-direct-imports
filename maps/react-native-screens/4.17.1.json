@@ -1,0 +1,117 @@
+{
+  "BottomTabs": [
+    "src/components/bottom-tabs/BottomTabs",
+    "default"
+  ],
+  "BottomTabsScreen": [
+    "src/components/bottom-tabs/BottomTabsScreen",
+    "default"
+  ],
+  "FullWindowOverlay": [
+    "src/components/FullWindowOverlay",
+    "default"
+  ],
+  "InnerScreen": [
+    "src/components/Screen",
+    "InnerScreen"
+  ],
+  "Screen": [
+    "src/components/Screen",
+    "default"
+  ],
+  "ScreenContainer": [
+    "src/components/ScreenContainer",
+    "default"
+  ],
+  "ScreenContentWrapper": [
+    "src/components/ScreenContentWrapper",
+    "default"
+  ],
+  "ScreenContext": [
+    "src/components/Screen",
+    "ScreenContext"
+  ],
+  "ScreenFooter": [
+    "src/components/ScreenFooter",
+    "default"
+  ],
+  "ScreenStack": [
+    "src/components/ScreenStack",
+    "default"
+  ],
+  "ScreenStackHeaderBackButtonImage": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderBackButtonImage"
+  ],
+  "ScreenStackHeaderCenterView": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderCenterView"
+  ],
+  "ScreenStackHeaderConfig": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderConfig"
+  ],
+  "ScreenStackHeaderLeftView": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderLeftView"
+  ],
+  "ScreenStackHeaderRightView": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderRightView"
+  ],
+  "ScreenStackHeaderSearchBarView": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderSearchBarView"
+  ],
+  "ScreenStackHeaderSubview": [
+    "src/components/ScreenStackHeaderConfig",
+    "ScreenStackHeaderSubview"
+  ],
+  "ScreenStackItem": [
+    "src/components/ScreenStackItem",
+    "default"
+  ],
+  "SearchBar": [
+    "src/components/SearchBar",
+    "default"
+  ],
+  "compatibilityFlags": [
+    "src/flags",
+    "compatibilityFlags"
+  ],
+  "enableFreeze": [
+    "src/core",
+    "enableFreeze"
+  ],
+  "enableScreens": [
+    "src/core",
+    "enableScreens"
+  ],
+  "executeNativeBackPress": [
+    "src/utils",
+    "executeNativeBackPress"
+  ],
+  "featureFlags": [
+    "src/flags",
+    "featureFlags"
+  ],
+  "freezeEnabled": [
+    "src/core",
+    "freezeEnabled"
+  ],
+  "isSearchBarAvailableForCurrentPlatform": [
+    "src/utils",
+    "isSearchBarAvailableForCurrentPlatform"
+  ],
+  "screensEnabled": [
+    "src/core",
+    "screensEnabled"
+  ],
+  "useTransitionProgress": [
+    "src/useTransitionProgress",
+    "default"
+  ],
+  "#setup": [
+    "import 'react-native-screens/src/fabric/NativeScreensModule';"
+  ]
+}

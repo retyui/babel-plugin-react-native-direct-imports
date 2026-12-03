@@ -1,0 +1,953 @@
+{
+  "AlphaType": [
+    "src/skia/types/Image/ImageFactory",
+    "AlphaType"
+  ],
+  "Atlas": [
+    "src/renderer/components/shapes/Atlas",
+    "Atlas"
+  ],
+  "BackdropBlur": [
+    "src/renderer/components/backdrop/BackdropBlur",
+    "BackdropBlur"
+  ],
+  "BackdropFilter": [
+    "src/renderer/components/backdrop/BackdropFilter",
+    "BackdropFilter"
+  ],
+  "Blend": [
+    "src/renderer/components/Blend",
+    "Blend"
+  ],
+  "BlendColor": [
+    "src/renderer/components/colorFilters/BlendColor",
+    "BlendColor"
+  ],
+  "BlendMode": [
+    "src/skia/types/Paint/BlendMode",
+    "BlendMode"
+  ],
+  "Blur": [
+    "src/renderer/components/imageFilters/Blur",
+    "Blur"
+  ],
+  "BlurMask": [
+    "src/renderer/components/maskFilters/Blur",
+    "BlurMask"
+  ],
+  "BlurStyle": [
+    "src/skia/types/MaskFilter",
+    "BlurStyle"
+  ],
+  "Box": [
+    "src/renderer/components/shapes/Box",
+    "Box"
+  ],
+  "BoxShadow": [
+    "src/renderer/components/shapes/Box",
+    "BoxShadow"
+  ],
+  "Canvas": [
+    "src/renderer/Canvas",
+    "Canvas"
+  ],
+  "CatmullRomCubicSampling": [
+    "src/skia/types/Image/Image",
+    "CatmullRomCubicSampling"
+  ],
+  "Circle": [
+    "src/renderer/components/shapes/Circle",
+    "Circle"
+  ],
+  "ClipOp": [
+    "src/skia/types/Canvas",
+    "ClipOp"
+  ],
+  "ColorChannel": [
+    "src/skia/types/ImageFilter/ImageFilterFactory",
+    "ColorChannel"
+  ],
+  "ColorMatrix": [
+    "src/renderer/components/colorFilters/Matrix",
+    "ColorMatrix"
+  ],
+  "ColorShader": [
+    "src/renderer/components/shaders/Color",
+    "ColorShader"
+  ],
+  "ColorSpace": [
+    "src/skia/types/Surface/SurfaceFactory",
+    "ColorSpace"
+  ],
+  "ColorType": [
+    "src/skia/types/Image/ColorType",
+    "ColorType"
+  ],
+  "CornerPathEffect": [
+    "src/renderer/components/pathEffects/Corner",
+    "CornerPathEffect"
+  ],
+  "CubicSampling": [
+    "src/skia/types/Image/Image",
+    "CubicSampling"
+  ],
+  "DashPathEffect": [
+    "src/renderer/components/pathEffects/Dash",
+    "DashPathEffect"
+  ],
+  "DiffRect": [
+    "src/renderer/components/shapes/DiffRect",
+    "DiffRect"
+  ],
+  "DiscretePathEffect": [
+    "src/renderer/components/pathEffects/Discrete",
+    "DiscretePathEffect"
+  ],
+  "DisplacementMap": [
+    "src/renderer/components/imageFilters/DisplacementMap",
+    "DisplacementMap"
+  ],
+  "Extrapolate": [
+    "src/animation/functions/interpolate",
+    "Extrapolate"
+  ],
+  "Fill": [
+    "src/renderer/components/shapes/Fill",
+    "Fill"
+  ],
+  "FillType": [
+    "src/skia/types/Path/Path",
+    "FillType"
+  ],
+  "FilterMode": [
+    "src/skia/types/Image/Image",
+    "FilterMode"
+  ],
+  "FitBox": [
+    "src/renderer/components/shapes/FitBox",
+    "FitBox"
+  ],
+  "FontEdging": [
+    "src/skia/types/Font/Font",
+    "FontEdging"
+  ],
+  "FontHinting": [
+    "src/skia/types/Font/Font",
+    "FontHinting"
+  ],
+  "FontSlant": [
+    "src/skia/types/Font/Font",
+    "FontSlant"
+  ],
+  "FontStyle": [
+    "src/skia/types/Font/Font",
+    "FontStyle"
+  ],
+  "FontWeight": [
+    "src/skia/types/Font/Font",
+    "FontWeight"
+  ],
+  "FontWidth": [
+    "src/skia/types/Font/Font",
+    "FontWidth"
+  ],
+  "FractalNoise": [
+    "src/renderer/components/shaders/FractalNoise",
+    "FractalNoise"
+  ],
+  "Glyphs": [
+    "src/renderer/components/text/Glyphs",
+    "Glyphs"
+  ],
+  "Group": [
+    "src/renderer/components/Group",
+    "Group"
+  ],
+  "HAS_REANIMATED_3": [
+    "src/external/reanimated/renderHelpers",
+    "HAS_REANIMATED_3"
+  ],
+  "HAS_REANIMATED_4": [
+    "src/external/reanimated/renderHelpers",
+    "HAS_REANIMATED_4"
+  ],
+  "Image": [
+    "src/renderer/components/image/Image",
+    "Image"
+  ],
+  "ImageFilter": [
+    "src/renderer/components/ImageFilter",
+    "ImageFilter"
+  ],
+  "ImageFormat": [
+    "src/skia/types/Image/Image",
+    "ImageFormat"
+  ],
+  "ImageSVG": [
+    "src/renderer/components/image/ImageSVG",
+    "ImageSVG"
+  ],
+  "ImageShader": [
+    "src/renderer/components/image/ImageShader",
+    "ImageShader"
+  ],
+  "InputState": [
+    "src/skia/types/Skottie",
+    "InputState"
+  ],
+  "JsiSkImage": [
+    "src/skia/web/JsiSkImage",
+    "JsiSkImage"
+  ],
+  "Lerp": [
+    "src/renderer/components/colorFilters/Lerp",
+    "Lerp"
+  ],
+  "Line": [
+    "src/renderer/components/shapes/Line",
+    "Line"
+  ],
+  "Line2DPathEffect": [
+    "src/renderer/components/pathEffects/Line2D",
+    "Line2DPathEffect"
+  ],
+  "LineBreakType": [
+    "src/skia/types/Skottie",
+    "LineBreakType"
+  ],
+  "LinearGradient": [
+    "src/renderer/components/shaders/LinearGradient",
+    "LinearGradient"
+  ],
+  "LinearToSRGBGamma": [
+    "src/renderer/components/colorFilters/LinearToSRGBGamma",
+    "LinearToSRGBGamma"
+  ],
+  "LumaColorFilter": [
+    "src/renderer/components/colorFilters/LumaColorFilter",
+    "LumaColorFilter"
+  ],
+  "MakeCubic": [
+    "src/skia/types/Image/Image",
+    "MakeCubic"
+  ],
+  "Mask": [
+    "src/renderer/components/Mask",
+    "Mask"
+  ],
+  "Matrix4": [
+    "src/skia/types/Matrix4",
+    "Matrix4"
+  ],
+  "MipmapMode": [
+    "src/skia/types/Image/Image",
+    "MipmapMode"
+  ],
+  "MitchellCubicSampling": [
+    "src/skia/types/Image/Image",
+    "MitchellCubicSampling"
+  ],
+  "ModifierKey": [
+    "src/skia/types/Skottie",
+    "ModifierKey"
+  ],
+  "Morphology": [
+    "src/renderer/components/imageFilters/Morphology",
+    "Morphology"
+  ],
+  "Offset": [
+    "src/renderer/components/imageFilters/Offset",
+    "Offset"
+  ],
+  "OpacityMatrix": [
+    "src/renderer/components/colorFilters/Matrix",
+    "OpacityMatrix"
+  ],
+  "Oval": [
+    "src/renderer/components/shapes/Oval",
+    "Oval"
+  ],
+  "Paint": [
+    "src/renderer/components/Paint",
+    "Paint"
+  ],
+  "PaintStyle": [
+    "src/skia/types/Paint/Paint",
+    "PaintStyle"
+  ],
+  "Paragraph": [
+    "src/renderer/components/paragraph/Paragraph",
+    "Paragraph"
+  ],
+  "Patch": [
+    "src/renderer/components/shapes/Patch",
+    "Patch"
+  ],
+  "Path": [
+    "src/renderer/components/shapes/Path",
+    "Path"
+  ],
+  "Path1DEffectStyle": [
+    "src/skia/types/PathEffect",
+    "Path1DEffectStyle"
+  ],
+  "Path1DPathEffect": [
+    "src/renderer/components/pathEffects/Path1D",
+    "Path1DPathEffect"
+  ],
+  "Path2DPathEffect": [
+    "src/renderer/components/pathEffects/Path2D",
+    "Path2DPathEffect"
+  ],
+  "PathOp": [
+    "src/skia/types/Path/Path",
+    "PathOp"
+  ],
+  "PathVerb": [
+    "src/skia/types/Path/Path",
+    "PathVerb"
+  ],
+  "Picture": [
+    "src/renderer/components/Picture",
+    "Picture"
+  ],
+  "PlaceholderAlignment": [
+    "src/skia/types/Paragraph/ParagraphBuilder",
+    "PlaceholderAlignment"
+  ],
+  "PointMode": [
+    "src/skia/types/Point",
+    "PointMode"
+  ],
+  "Points": [
+    "src/renderer/components/shapes/Points",
+    "Points"
+  ],
+  "REANIMATED_VERSION_MAJOR": [
+    "src/external/reanimated/renderHelpers",
+    "REANIMATED_VERSION_MAJOR"
+  ],
+  "RadialGradient": [
+    "src/renderer/components/shaders/RadialGradient",
+    "RadialGradient"
+  ],
+  "Rect": [
+    "src/renderer/components/shapes/Rect",
+    "Rect"
+  ],
+  "ResizePolicy": [
+    "src/skia/types/Skottie",
+    "ResizePolicy"
+  ],
+  "RoundedRect": [
+    "src/renderer/components/shapes/RoundedRect",
+    "RoundedRect"
+  ],
+  "RuntimeShader": [
+    "src/renderer/components/imageFilters/RuntimeShader",
+    "RuntimeShader"
+  ],
+  "SRGBToLinearGamma": [
+    "src/renderer/components/colorFilters/SRGBToLinearGamma",
+    "SRGBToLinearGamma"
+  ],
+  "SaveLayerFlag": [
+    "src/skia/types/Canvas",
+    "SaveLayerFlag"
+  ],
+  "Shader": [
+    "src/renderer/components/shaders/Shader",
+    "Shader"
+  ],
+  "ShaderLib": [
+    "src/renderer/components/shaders/ShaderLib",
+    "ShaderLib"
+  ],
+  "Shadow": [
+    "src/renderer/components/imageFilters/Shadow",
+    "Shadow"
+  ],
+  "Skia": [
+    "src/skia/Skia",
+    "Skia"
+  ],
+  "SkiaGraphiteView": [
+    "src/views/SkiaGraphiteView",
+    "SkiaGraphiteView"
+  ],
+  "SkiaPictureView": [
+    "src/views/SkiaPictureView",
+    "SkiaPictureView"
+  ],
+  "Skottie": [
+    "src/renderer/components/Skottie",
+    "Skottie"
+  ],
+  "StrokeCap": [
+    "src/skia/types/Paint/Paint",
+    "StrokeCap"
+  ],
+  "StrokeJoin": [
+    "src/skia/types/Paint/Paint",
+    "StrokeJoin"
+  ],
+  "SumPathEffect": [
+    "src/renderer/components/pathEffects/Sum",
+    "SumPathEffect"
+  ],
+  "SweepGradient": [
+    "src/renderer/components/shaders/SweepGradient",
+    "SweepGradient"
+  ],
+  "Text": [
+    "src/renderer/components/text/Text",
+    "Text"
+  ],
+  "TextAlign": [
+    "src/skia/types/Paragraph/ParagraphStyle",
+    "TextAlign"
+  ],
+  "TextBaseline": [
+    "src/skia/types/Paragraph/TextStyle",
+    "TextBaseline"
+  ],
+  "TextBlob": [
+    "src/renderer/components/text/TextBlob",
+    "TextBlob"
+  ],
+  "TextDecoration": [
+    "src/skia/types/Paragraph/TextStyle",
+    "TextDecoration"
+  ],
+  "TextDecorationStyle": [
+    "src/skia/types/Paragraph/TextStyle",
+    "TextDecorationStyle"
+  ],
+  "TextDirection": [
+    "src/skia/types/Paragraph/ParagraphStyle",
+    "TextDirection"
+  ],
+  "TextHeightBehavior": [
+    "src/skia/types/Paragraph/ParagraphStyle",
+    "TextHeightBehavior"
+  ],
+  "TextPath": [
+    "src/renderer/components/text/TextPath",
+    "TextPath"
+  ],
+  "TileMode": [
+    "src/skia/types/ImageFilter/ImageFilter",
+    "TileMode"
+  ],
+  "Turbulence": [
+    "src/renderer/components/shaders/Turbulence",
+    "Turbulence"
+  ],
+  "TwoPointConicalGradient": [
+    "src/renderer/components/shaders/TwoPointConicalGradient",
+    "TwoPointConicalGradient"
+  ],
+  "VertexMode": [
+    "src/skia/types/Vertices/Vertices",
+    "VertexMode"
+  ],
+  "VerticalTextAlign": [
+    "src/skia/types/Skottie",
+    "VerticalTextAlign"
+  ],
+  "Vertices": [
+    "src/renderer/components/shapes/Vertices",
+    "Vertices"
+  ],
+  "add": [
+    "src/skia/core/Vector",
+    "add"
+  ],
+  "bottomLeft": [
+    "src/skia/core/Rect",
+    "bottomLeft"
+  ],
+  "bottomRight": [
+    "src/skia/core/Rect",
+    "bottomRight"
+  ],
+  "bounds": [
+    "src/skia/core/Rect",
+    "bounds"
+  ],
+  "canvas2Cartesian": [
+    "src/renderer/processors/math/Coordinates",
+    "canvas2Cartesian"
+  ],
+  "canvas2Polar": [
+    "src/renderer/processors/math/Coordinates",
+    "canvas2Polar"
+  ],
+  "cartesian2Canvas": [
+    "src/renderer/processors/math/Coordinates",
+    "cartesian2Canvas"
+  ],
+  "cartesian2Polar": [
+    "src/renderer/processors/math/Coordinates",
+    "cartesian2Polar"
+  ],
+  "center": [
+    "src/skia/core/Rect",
+    "center"
+  ],
+  "clamp": [
+    "src/renderer/processors/math/Math",
+    "clamp"
+  ],
+  "convertToAffineMatrix": [
+    "src/skia/types/Matrix4",
+    "convertToAffineMatrix"
+  ],
+  "convertToColumnMajor": [
+    "src/skia/types/Matrix4",
+    "convertToColumnMajor"
+  ],
+  "convertToColumnMajor3": [
+    "src/skia/types/Matrix4",
+    "convertToColumnMajor3"
+  ],
+  "createPicture": [
+    "src/skia/core/Picture",
+    "createPicture"
+  ],
+  "deflate": [
+    "src/dom/nodes/datatypes/Rect",
+    "deflate"
+  ],
+  "dist": [
+    "src/skia/core/Vector",
+    "dist"
+  ],
+  "drawAsImage": [
+    "src/renderer/Offscreen",
+    "drawAsImage"
+  ],
+  "drawAsImageFromPicture": [
+    "src/renderer/Offscreen",
+    "drawAsImageFromPicture"
+  ],
+  "drawAsPicture": [
+    "src/renderer/Offscreen",
+    "drawAsPicture"
+  ],
+  "enumKey": [
+    "src/dom/nodes/datatypes/Enum",
+    "enumKey"
+  ],
+  "fitRects": [
+    "src/dom/nodes/datatypes/Fitting",
+    "fitRects"
+  ],
+  "fitbox": [
+    "src/renderer/components/shapes/FitBox",
+    "fitbox"
+  ],
+  "getPreferredHighBitDepthCanvasFormat": [
+    "src/views/formats",
+    "getPreferredHighBitDepthCanvasFormat"
+  ],
+  "getRect": [
+    "src/dom/nodes/datatypes/Gradient",
+    "getRect"
+  ],
+  "inflate": [
+    "src/dom/nodes/datatypes/Rect",
+    "inflate"
+  ],
+  "interpolate": [
+    "src/animation/functions/interpolate",
+    "interpolate"
+  ],
+  "interpolateColors": [
+    "src/animation/functions/interpolateColors",
+    "interpolateColors"
+  ],
+  "interpolatePaths": [
+    "src/animation/functions/interpolatePaths",
+    "interpolatePaths"
+  ],
+  "interpolateVector": [
+    "src/animation/functions/interpolateVector",
+    "interpolateVector"
+  ],
+  "invert4": [
+    "src/skia/types/Matrix4",
+    "invert4"
+  ],
+  "isCircleScalarDef": [
+    "src/dom/nodes/datatypes/Circle",
+    "isCircleScalarDef"
+  ],
+  "isColorFilter": [
+    "src/skia/types/ColorFilter/ColorFilter",
+    "isColorFilter"
+  ],
+  "isCubicSampling": [
+    "src/skia/types/Image/Image",
+    "isCubicSampling"
+  ],
+  "isEdge": [
+    "src/dom/nodes/datatypes/Rect",
+    "isEdge"
+  ],
+  "isImageFilter": [
+    "src/skia/types/ImageFilter/ImageFilter",
+    "isImageFilter"
+  ],
+  "isMaskFilter": [
+    "src/skia/types/MaskFilter",
+    "isMaskFilter"
+  ],
+  "isMatrix": [
+    "src/skia/types/Matrix",
+    "isMatrix"
+  ],
+  "isOnMainThread": [
+    "src/renderer/Offscreen",
+    "isOnMainThread"
+  ],
+  "isPaint": [
+    "src/skia/types/Paint/Paint",
+    "isPaint"
+  ],
+  "isPath": [
+    "src/skia/types/Path/Path",
+    "isPath"
+  ],
+  "isPathDef": [
+    "src/dom/nodes/datatypes/Path",
+    "isPathDef"
+  ],
+  "isPathEffect": [
+    "src/skia/types/PathEffect",
+    "isPathEffect"
+  ],
+  "isRNModule": [
+    "src/skia/types/Data/Data",
+    "isRNModule"
+  ],
+  "isRRect": [
+    "src/skia/types/RRect",
+    "isRRect"
+  ],
+  "isRect": [
+    "src/skia/types/Rect",
+    "isRect"
+  ],
+  "isShader": [
+    "src/skia/types/Shader/Shader",
+    "isShader"
+  ],
+  "listFontFamilies": [
+    "src/skia/core/Font",
+    "listFontFamilies"
+  ],
+  "loadData": [
+    "src/skia/core/Data",
+    "loadData"
+  ],
+  "loadImage": [
+    "src/skia/core/Image",
+    "loadImage"
+  ],
+  "mapPoint3d": [
+    "src/skia/types/Matrix4",
+    "mapPoint3d"
+  ],
+  "matchFont": [
+    "src/skia/core/Font",
+    "matchFont"
+  ],
+  "matrixVecMul4": [
+    "src/skia/types/Matrix4",
+    "matrixVecMul4"
+  ],
+  "mix": [
+    "src/renderer/processors/math/Math",
+    "mix"
+  ],
+  "mixColors": [
+    "src/animation/functions/interpolateColors",
+    "mixColors"
+  ],
+  "mixVector": [
+    "src/animation/functions/interpolateVector",
+    "mixVector"
+  ],
+  "multiply4": [
+    "src/skia/types/Matrix4",
+    "multiply4"
+  ],
+  "neg": [
+    "src/skia/core/Vector",
+    "neg"
+  ],
+  "notifyChange": [
+    "src/external/reanimated/interpolators",
+    "notifyChange"
+  ],
+  "perspective": [
+    "src/skia/types/Matrix4",
+    "perspective"
+  ],
+  "pivot": [
+    "src/skia/types/Matrix4",
+    "pivot"
+  ],
+  "point": [
+    "src/skia/core/Vector",
+    "point"
+  ],
+  "polar2Canvas": [
+    "src/renderer/processors/math/Coordinates",
+    "polar2Canvas"
+  ],
+  "polar2Cartesian": [
+    "src/renderer/processors/math/Coordinates",
+    "polar2Cartesian"
+  ],
+  "processCircle": [
+    "src/dom/nodes/datatypes/Circle",
+    "processCircle"
+  ],
+  "processColor": [
+    "src/dom/nodes/datatypes/Gradient",
+    "processColor"
+  ],
+  "processGradientProps": [
+    "src/dom/nodes/datatypes/Gradient",
+    "processGradientProps"
+  ],
+  "processPath": [
+    "src/dom/nodes/datatypes/Path",
+    "processPath"
+  ],
+  "processRRect": [
+    "src/dom/nodes/datatypes/Rect",
+    "processRRect"
+  ],
+  "processRadius": [
+    "src/dom/nodes/datatypes/Radius",
+    "processRadius"
+  ],
+  "processRect": [
+    "src/dom/nodes/datatypes/Rect",
+    "processRect"
+  ],
+  "processTransform": [
+    "src/skia/types/Matrix",
+    "processTransform"
+  ],
+  "processTransform2d": [
+    "src/skia/core/Matrix",
+    "processTransform2d"
+  ],
+  "processTransform3d": [
+    "src/skia/types/Matrix4",
+    "processTransform3d"
+  ],
+  "processTransformProps": [
+    "src/dom/nodes/datatypes/Transform",
+    "processTransformProps"
+  ],
+  "processTransformProps2": [
+    "src/dom/nodes/datatypes/Transform",
+    "processTransformProps2"
+  ],
+  "processUniforms": [
+    "src/skia/types/Shader/Shader",
+    "processUniforms"
+  ],
+  "rect": [
+    "src/skia/core/Rect",
+    "rect"
+  ],
+  "rect2rect": [
+    "src/dom/nodes/datatypes/Fitting",
+    "rect2rect"
+  ],
+  "rotate": [
+    "src/renderer/processors/math/Transforms",
+    "rotate"
+  ],
+  "rotateX": [
+    "src/skia/types/Matrix4",
+    "rotateX"
+  ],
+  "rotateY": [
+    "src/skia/types/Matrix4",
+    "rotateY"
+  ],
+  "rotateZ": [
+    "src/skia/types/Matrix4",
+    "rotateZ"
+  ],
+  "rrect": [
+    "src/skia/core/RRect",
+    "rrect"
+  ],
+  "saturate": [
+    "src/renderer/processors/math/Math",
+    "saturate"
+  ],
+  "scale": [
+    "src/skia/types/Matrix4",
+    "scale"
+  ],
+  "select": [
+    "src/renderer/processors/Animations/Animations",
+    "select"
+  ],
+  "setupCamera": [
+    "src/skia/types/Matrix4",
+    "setupCamera"
+  ],
+  "size": [
+    "src/dom/nodes/datatypes/Fitting",
+    "size"
+  ],
+  "sub": [
+    "src/skia/core/Vector",
+    "sub"
+  ],
+  "toDegrees": [
+    "src/skia/types/Matrix",
+    "toDegrees"
+  ],
+  "toMatrix3": [
+    "src/skia/types/Matrix4",
+    "toMatrix3"
+  ],
+  "topLeft": [
+    "src/skia/core/Rect",
+    "topLeft"
+  ],
+  "topRight": [
+    "src/skia/core/Rect",
+    "topRight"
+  ],
+  "transformOrigin": [
+    "src/dom/nodes/datatypes/Gradient",
+    "transformOrigin"
+  ],
+  "translate": [
+    "src/skia/types/Matrix4",
+    "translate"
+  ],
+  "unwrapModule": [
+    "src/skia/types/Data/Data",
+    "unwrapModule"
+  ],
+  "useAnimatedImage": [
+    "src/skia/core/AnimatedImage",
+    "useAnimatedImage"
+  ],
+  "useAnimatedImageValue": [
+    "src/external/reanimated/useAnimatedImageValue",
+    "useAnimatedImageValue"
+  ],
+  "useCanvasRef": [
+    "src/renderer/Canvas",
+    "useCanvasRef"
+  ],
+  "useCanvasSize": [
+    "src/renderer/Canvas",
+    "useCanvasSize"
+  ],
+  "useClock": [
+    "src/external/reanimated/interpolators",
+    "useClock"
+  ],
+  "useCollectionLoading": [
+    "src/skia/core/Data",
+    "useCollectionLoading"
+  ],
+  "useColorBuffer": [
+    "src/external/reanimated/buffers",
+    "useColorBuffer"
+  ],
+  "useData": [
+    "src/skia/core/Data",
+    "useData"
+  ],
+  "useFont": [
+    "src/skia/core/Font",
+    "useFont"
+  ],
+  "useFonts": [
+    "src/skia/core/Font",
+    "useFonts"
+  ],
+  "useImage": [
+    "src/skia/core/Image",
+    "useImage"
+  ],
+  "useImageAsTexture": [
+    "src/external/reanimated/textures",
+    "useImageAsTexture"
+  ],
+  "useLoading": [
+    "src/skia/core/Data",
+    "useLoading"
+  ],
+  "usePathInterpolation": [
+    "src/external/reanimated/interpolators",
+    "usePathInterpolation"
+  ],
+  "usePathValue": [
+    "src/external/reanimated/interpolators",
+    "usePathValue"
+  ],
+  "usePictureAsTexture": [
+    "src/external/reanimated/textures",
+    "usePictureAsTexture"
+  ],
+  "usePointBuffer": [
+    "src/external/reanimated/buffers",
+    "usePointBuffer"
+  ],
+  "useRSXformBuffer": [
+    "src/external/reanimated/buffers",
+    "useRSXformBuffer"
+  ],
+  "useRawData": [
+    "src/skia/core/Data",
+    "useRawData"
+  ],
+  "useRectBuffer": [
+    "src/external/reanimated/buffers",
+    "useRectBuffer"
+  ],
+  "useSVG": [
+    "src/skia/core/SVG",
+    "useSVG"
+  ],
+  "useTexture": [
+    "src/external/reanimated/textures",
+    "useTexture"
+  ],
+  "useTypeface": [
+    "src/skia/core/Typeface",
+    "useTypeface"
+  ],
+  "useVectorInterpolation": [
+    "src/external/reanimated/interpolators",
+    "useVectorInterpolation"
+  ],
+  "validateInterpolationOptions": [
+    "src/animation/functions/interpolate",
+    "validateInterpolationOptions"
+  ],
+  "vec": [
+    "src/skia/core/Vector",
+    "vec"
+  ],
+  "#setup": [
+    "import 'react-native-skia/src/skia/NativeSetup';"
+  ]
+}
