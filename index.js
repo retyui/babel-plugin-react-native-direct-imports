@@ -49,7 +49,7 @@
  *   import Path from 'react-native-svg/src/elements/Path';
  *
  * Packages whose entry runs code on load (`react-native-reanimated`, ...) also
- * get their setup module imported once per file (see `addSetup`).
+ * get their setup module imported where the package used to load (see `setupSource`).
  *
  * `export { Defs } from 'pkg'` re-exports are rewritten the same way, and so is
  * `require('pkg')`, all or nothing: when every usage of
@@ -333,8 +333,9 @@ module.exports = function reactNativeDirectImports(
 
   // Replaces `x.View` with the direct `require()` expression. Returns `false`
   // if the member can't be rewritten. `pkg` is the package `x` was required
-  // from.
-  const replaceMember = (memberPath, state, pkg = RN) => {
+  // from. `inline` is set for `require('pkg').Name`, which gets the setup of
+  // `pkg` where it is evaluated.
+  const replaceMember = (memberPath, state, pkg = RN, inline = false) => {
     if (isMutation(memberPath)) return false;
 
     const name = memberName(memberPath.node);
@@ -347,8 +348,9 @@ module.exports = function reactNativeDirectImports(
         : buildPackageExpression(pkg, name, state);
     if (!expression) return false;
 
-    memberPath.replaceWith(expression);
-    if (pkg !== RN) addSetup(memberPath, state, pkg);
+    memberPath.replaceWith(
+      inline ? withSetup(expression, state, pkg) : expression,
+    );
     return true;
   };
 
@@ -358,6 +360,13 @@ module.exports = function reactNativeDirectImports(
     const { name } = declaratorPath.node.id;
     const binding = declaratorPath.scope.getBinding(name);
     if (!binding || binding.path !== declaratorPath || !binding.constant) {
+      return;
+    }
+
+    // const x = require('react-native'); module.exports = x;
+    const reexport = binding.referencePaths.find(isModuleExportsValue);
+    if (reexport) {
+      reportModuleReexport(reexport.parentPath, RN);
       return;
     }
 
@@ -494,41 +503,78 @@ module.exports = function reactNativeDirectImports(
   };
 
   // A direct import skips what the package's entry runs on load
-  // (`initializeReanimatedModule(...)`, `initialize()`, ...), so the first
-  // rewrite of a package with setup in a file adds its setup module right
-  // before that statement (where the package used to load, so imports above
-  // it, like polyfills, still run first), once per file. Modules are cached,
-  // so the setup runs once per app:
+  // (`initializeReanimatedModule(...)`, `initialize()`, ...), so rewrites of
+  // a package with setup add its setup module where the package used to load.
+  // Modules are cached, so the setup runs once per app:
   //
+  //   import { useSharedValue } from 'react-native-reanimated';
+  //   // ->
   //   import 'babel-plugin-react-native-direct-imports/setup/react-native-reanimated/0';
+  //   import { useSharedValue } from 'react-native-reanimated/src/hook/useSharedValue';
   //
-  // ES module files get an `import`, others a `require()`.
-  const addSetup = (path, state, pkg) => {
-    if (!hasMap(pkg)) return;
+  // `import`/`export ... from` get an `import` right before them (imports
+  // above it, like polyfills, still run first). `require()` keeps its
+  // evaluation site, so a conditional or lazy `require('pkg')` only runs the
+  // setup when it runs:
+  //
+  //   const G = require('pkg');  ->  require('<setup>'); const G = ...;
+  //   if (c) require('pkg').X;   ->  if (c) (require('<setup>'), require('pkg/x')).X;
+  //
+  // Once a setup runs unconditionally at the top level of the file, later
+  // rewrites of the same package in it don't add another.
+
+  // The setup module of `pkg` for the file being compiled, or `null`.
+  const setupSource = (state, pkg) => {
+    if (!hasMap(pkg)) return null;
+    state.setupSources ??= new Map();
+    if (!state.setupSources.has(pkg)) {
+      const index = loadPackageSetup(pkg, installedVersion(pkg, dirOf(state)));
+      state.setupSources.set(
+        pkg,
+        index === null ? null : `${SELF}/setup/${pkg}/${index}`,
+      );
+    }
+    return state.setupSources.get(pkg);
+  };
+
+  // Whether the setup of `pkg` already runs unconditionally above `path`.
+  const hasTopLevelSetup = (state, pkg) => state.setupAdded?.has(pkg) ?? false;
+  const markTopLevelSetup = (state, pkg) => {
     state.setupAdded ??= new Set();
-    if (state.setupAdded.has(pkg)) return;
     state.setupAdded.add(pkg);
+  };
 
-    const index = loadPackageSetup(pkg, installedVersion(pkg, dirOf(state)));
-    if (index === null) return;
+  const requireSetup = (source) =>
+    t.callExpression(t.identifier('require'), [t.stringLiteral(source)]);
 
-    const source = t.stringLiteral(`${SELF}/setup/${pkg}/${index}`);
-    const program = path.scope.getProgramParent().path;
-    const isModule = program.node.body.some(
-      (node) =>
-        t.isImportDeclaration(node) ||
-        t.isExportNamedDeclaration(node) ||
-        t.isExportDefaultDeclaration(node) ||
-        t.isExportAllDeclaration(node),
-    );
-    const statement = path.find((p) => p.parentPath?.isProgram());
-    statement.insertBefore(
-      isModule
-        ? t.importDeclaration([], source)
-        : t.expressionStatement(
-            t.callExpression(t.identifier('require'), [source]),
-          ),
-    );
+  // `import`/`export ... from 'pkg'` (always top-level).
+  const addSetupImport = (path, state, pkg) => {
+    const source = setupSource(state, pkg);
+    if (source === null || hasTopLevelSetup(state, pkg)) return;
+    markTopLevelSetup(state, pkg);
+    path.insertBefore(t.importDeclaration([], t.stringLiteral(source)));
+  };
+
+  // `const ... = require('pkg')`: before its declaration.
+  const addSetupRequire = (declaratorPath, state, pkg) => {
+    const source = setupSource(state, pkg);
+    if (source === null || hasTopLevelSetup(state, pkg)) return;
+    const statement = declaratorPath.getStatementParent();
+    if (statement.parentPath.isProgram()) markTopLevelSetup(state, pkg);
+    statement.insertBefore(t.expressionStatement(requireSetup(source)));
+  };
+
+  // `require('pkg').Name` -> `(require('<setup>'), require('pkg/x')).Name`
+  const withSetup = (expression, state, pkg) => {
+    const source = setupSource(state, pkg);
+    if (source === null || hasTopLevelSetup(state, pkg)) return expression;
+    const wrap = (call) => t.sequenceExpression([requireSetup(source), call]);
+    if (t.isMemberExpression(expression)) {
+      // Wrapping the object keeps `this` of `require('pkg').fn()`.
+      expression.object = wrap(expression.object);
+      return expression;
+    }
+    return wrap(expression);
   };
 
   // `require('<path>').<exportName>` for `importedName` of another package,
@@ -585,7 +631,7 @@ module.exports = function reactNativeDirectImports(
       members.push(memberPath);
     }
 
-    addSetup(declaratorPath, state, pkg);
+    addSetupRequire(declaratorPath, state, pkg);
     for (const memberPath of members) replaceMember(memberPath, state, pkg);
     declaratorPath.remove();
   };
@@ -611,7 +657,7 @@ module.exports = function reactNativeDirectImports(
     }
 
     if (declarators.length === 0) return;
-    addSetup(declaratorPath, state, pkg);
+    addSetupRequire(declaratorPath, state, pkg);
     declaratorPath.replaceWithMultiple(declarators);
   };
 
@@ -649,7 +695,7 @@ module.exports = function reactNativeDirectImports(
     }
 
     if (direct.length === 0) return;
-    addSetup(path, state, node.source.value);
+    addSetupImport(path, state, node.source.value);
 
     if (kept.length > 0) {
       node.specifiers = kept;
@@ -701,7 +747,7 @@ module.exports = function reactNativeDirectImports(
     }
 
     if (direct.length === 0) return;
-    addSetup(path, state, node.source.value);
+    addSetupImport(path, state, node.source.value);
 
     if (kept.length > 0) {
       node.specifiers = kept;
@@ -734,7 +780,7 @@ module.exports = function reactNativeDirectImports(
       // require('react-native').Linking
       MemberExpression(path, state) {
         const pkg = requiredPackage(path.node.object, path.scope);
-        if (pkg) replaceMember(path, state, pkg);
+        if (pkg) replaceMember(path, state, pkg, pkg !== RN);
       },
 
       VariableDeclarator(path, state) {

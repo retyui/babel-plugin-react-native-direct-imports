@@ -55,7 +55,7 @@ Some entry files run **setup code** when they load. A direct import alone would 
 | `react-native-screens` | `NativeScreensModule` |
 | `@sentry/core` 11.x | two side-effect imports |
 
-For these, the plugin ships only that setup code (not the re-exports) as a small module per version. It imports that module right before the first rewritten import of the package in each file, so imports above it (like polyfills) still run first:
+For these, the plugin ships only that setup code (not the re-exports) as a small module per version. It imports that module where the package used to load: right before the first rewritten `import` of the package in each file (imports above it, like polyfills, still run first), or at the `require()` itself, so a conditional or lazy `require('pkg')` only runs the setup when it runs:
 
 ```js
 import { useSharedValue } from 'react-native-reanimated';

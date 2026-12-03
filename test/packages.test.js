@@ -461,6 +461,15 @@ test('onModuleReexport: also controls `module.exports = require("react-native")`
   assert.strictEqual(transform(code, { packages: ['react-native'], onModuleReexport: 'silent' }), code);
 });
 
+test('onModuleReexport: also controls a re-exported react-native binding', () => {
+  const code = "const RN = require('react-native');\nmodule.exports = RN;";
+  assert.throws(
+    () => transform(code, { packages: ['react-native'] }),
+    /`module.exports = require\('react-native'\)` is not allowed/,
+  );
+  assert.strictEqual(transform(code, { packages: ['react-native'], onModuleReexport: 'silent' }), code);
+});
+
 test('onModuleReexport: rejects unknown values', () => {
   assert.throws(
     () => transform('1', { packages: [], onModuleReexport: 'nope' }),
@@ -812,6 +821,37 @@ test('setup: a require() binding gets it before its declaration', () => {
 
   assert.strictEqual(output[0], "require('./polyfills');");
   assert.match(output[1], /^require\('babel-plugin-react-native-direct-imports\/setup\/react-native-reanimated\/\d+'\);$/);
+});
+
+test('setup: a conditional or lazy require() only runs the setup when it runs', () => {
+  const output = transformWithMap(
+    'react-native-gesture-handler',
+    '2.20.0',
+    [
+      'if (cond) {',
+      "  require('react-native-gesture-handler').Gesture;",
+      '}',
+      'function later() {',
+      "  return require('react-native-gesture-handler').Gesture;",
+      '}',
+    ].join('\n'),
+  );
+  const setup = "require('babel-plugin-react-native-direct-imports/setup/react-native-gesture-handler/0')";
+  assert.doesNotMatch(output, /^require\(/m);
+  assert.strictEqual(output.split(`(${setup}, require('react-native-gesture-handler/src/`).length, 3);
+});
+
+test('setup: a top-level require() covers the later rewrites of the file', () => {
+  const output = transformWithMap(
+    'react-native-gesture-handler',
+    '2.20.0',
+    [
+      "const { Gesture } = require('react-native-gesture-handler');",
+      "if (cond) require('react-native-gesture-handler').GestureDetector;",
+    ].join('\n'),
+  );
+  assert.strictEqual(output.split('/setup/').length, 2);
+  assert.match(output.split('\n')[0], /^require\('babel-plugin-react-native-direct-imports\/setup\//);
 });
 
 test('setup: CommonJS files get a require() of the setup module', () => {
