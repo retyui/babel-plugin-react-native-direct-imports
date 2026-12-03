@@ -378,6 +378,41 @@ test('require: member usages of a binding get inline requires and the binding go
   );
 });
 
+test('require: JSX member tags of a binding get a variable each', () => {
+  const transformJsx = (code) =>
+    babel
+      .transformSync(code, {
+        plugins: [[plugin, { packages: ['fake-svg'] }]],
+        parserOpts: { plugins: ['jsx'] },
+        filename: path.join(dir, 'App.js'),
+        babelrc: false,
+        configFile: false,
+      })
+      .code.trim()
+      .replace(/"/g, "'");
+
+  assert.strictEqual(
+    transformJsx(
+      [
+        "const S = require('fake-svg');",
+        'module.exports = <S.Svg><S.Circle /></S.Svg>;',
+      ].join('\n'),
+    ),
+    [
+      "var _Svg = require('fake-svg/src/elements/Svg').default;",
+      "var _Circle = require('fake-svg/src/elements/Circle').default;",
+      'module.exports = <_Svg><_Circle /></_Svg>;',
+    ].join('\n'),
+  );
+
+  // all or nothing, like the member access
+  const unknown = [
+    "const S = require('fake-svg');",
+    'module.exports = <S.Svg><S.Nope /></S.Svg>;',
+  ].join('\n');
+  assert.strictEqual(squash(transformJsx(unknown)), squash(unknown));
+});
+
 test('require: rewrites `require(pkg).Name`', () => {
   assert.strictEqual(
     transform("const x = require('fake-svg').Circle;"),
