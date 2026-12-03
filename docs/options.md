@@ -44,4 +44,5 @@ There is no option for it. The plugin reads the installed version from `node_mod
 
 - If React Native can't be found, the latest known map is used.
 - An unknown version uses the closest older map. A `0.88.2` or `0.89.0` app builds with the `0.88.1` map, so upgrading React Native doesn't break the build. Update the plugin to get the exact map.
-- A version older than every map (`< 0.70.0`) fails the build.
+- A nightly (`0.0.0-...`) uses the latest map.
+- A version older than every map (`< 0.70.0`) fails the build on the first `react-native` import.

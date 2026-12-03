@@ -187,10 +187,13 @@ module.exports = function reactNativeDirectImports(
   }
   // `react-native` is only rewritten when it is listed in `packages`.
   const REWRITE_RN = packages.includes(RN);
-  // The react-native map of the file being compiled, set in `pre()`: the
-  // version installed next to the file (like the other packages), or the
-  // latest known one when it isn't installed.
+  // The react-native version of the file being compiled, set in `pre()`: the
+  // version installed next to the file (like the other packages), or `null`
+  // (the latest known map) when it isn't installed. Its map is loaded on the
+  // first react-native import, so files that don't import it never fail.
+  let rnVersion = null;
   let MAP = null;
+  const rnMap = () => (MAP ??= loadMap(rnVersion));
   const PACKAGES = new Set(packages.filter((name) => name !== RN));
   const { resolveImport: resolveByAnalysis } = createPackageResolver(api);
 
@@ -226,7 +229,7 @@ module.exports = function reactNativeDirectImports(
   // Returns the direct `require()` expression for a name from
   // `react-native`, or `null` if the name is not in the map.
   const buildDirectExpression = (importedName) => {
-    const entry = MAP[importedName];
+    const entry = rnMap()[importedName];
     if (!entry && importedName === 'unstable_batchedUpdates') {
       return buildBatchedUpdates();
     }
@@ -335,7 +338,7 @@ module.exports = function reactNativeDirectImports(
     const expression =
       pkg === RN
         ? (name === 'Platform' &&
-            MAP.Platform &&
+            rnMap().Platform &&
             platformIdentifier(memberPath, state)) ||
           buildDirectExpression(name)
         : buildPackageExpression(pkg, name, state);
@@ -454,17 +457,19 @@ module.exports = function reactNativeDirectImports(
   };
 
   // Version of `react-native` installed next to the file being compiled, or
-  // `null` (the latest map) when it can't be found.
+  // `null` (the latest map) when it can't be found. Nightlies
+  // (`0.0.0-<date>-<sha>`) are built from main, so they use the latest map too.
   const detectReactNativeVersion = (fromDir) => {
     const cacheKey = `${RN}\0${fromDir}`;
     if (installedVersions.has(cacheKey)) return installedVersions.get(cacheKey);
     const root = findPackageRoot(RN, fromDir);
-    const version = root
+    let version = root
       ? String(
           JSON.parse(fs.readFileSync(nodePath.join(root, 'package.json'), 'utf8'))
             .version,
         ).replace(/[-+].*/, '')
       : null;
+    if (version === '0.0.0') version = null;
     installedVersions.set(cacheKey, version);
     return version;
   };
@@ -704,7 +709,8 @@ module.exports = function reactNativeDirectImports(
     name: 'react-native-direct-imports',
     pre() {
       if (REWRITE_RN) {
-        MAP = loadMap(detectReactNativeVersion(dirOf(this)));
+        rnVersion = detectReactNativeVersion(dirOf(this));
+        MAP = null;
       }
     },
     visitor: {

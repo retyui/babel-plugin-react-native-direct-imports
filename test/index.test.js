@@ -134,6 +134,23 @@ test('throws for an installed version older than every map', () => {
   });
 });
 
+test('leaves files without react-native imports alone on a version older than every map', () => {
+  withReactNative('0.1.0', (filename) => {
+    assert.strictEqual(
+      transformAt(filename, "import { add } from './math';"),
+      "import { add } from './math';",
+    );
+  });
+});
+
+test('uses the latest map for a nightly react-native', () => {
+  const imports = "import { View, ActionSheetIOS } from 'react-native';";
+  const latest = withReactNative(null, (filename) => transformAt(filename, imports));
+  withReactNative('0.0.0-20261201-2152-abcdef0', (filename) => {
+    assert.strictEqual(transformAt(filename, imports), latest);
+  });
+});
+
 test('requires CommonJS modules as a whole in older versions', () => {
   const code = withReactNative('0.70.0', (filename) =>
     transformAt(filename, "import { Image, TurboModuleRegistry } from 'react-native';"),
