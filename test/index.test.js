@@ -292,6 +292,114 @@ test('keeps the require() binding when some usages cannot be rewritten', () => {
   );
 });
 
+const transformJsx = (code) =>
+  babel
+    .transformSync(code, {
+      plugins: [rn],
+      parserOpts: { plugins: ['jsx'] },
+      babelrc: false,
+      configFile: false,
+    })
+    .code.trim()
+    .replace(/"/g, "'");
+
+test('rewrites JSX member tags on a require() binding', () => {
+  assert.strictEqual(
+    transformJsx(
+      [
+        "var react_native_1 = require('react-native');",
+        'module.exports = <react_native_1.View><react_native_1.Text /></react_native_1.View>;',
+      ].join('\n'),
+    ),
+    [
+      "var _View = require('react-native/Libraries/Components/View/View').default;",
+      "var _Text = require('react-native/Libraries/Text/Text').default;",
+      'module.exports = <_View><_Text /></_View>;',
+    ].join('\n'),
+  );
+});
+
+test('rewrites nested JSX member tags and mixes them with member access', () => {
+  assert.strictEqual(
+    transformJsx(
+      [
+        "var rn = require('react-native');",
+        'rn.Alert.alert();',
+        'module.exports = <rn.Animated.View />;',
+      ].join('\n'),
+    ),
+    [
+      "var _Animated = require('react-native/Libraries/Animated/Animated').default;",
+      "require('react-native/Libraries/Alert/Alert').default.alert();",
+      'module.exports = <_Animated.View />;',
+    ].join('\n'),
+  );
+});
+
+test('declares the JSX tag where the binding was required', () => {
+  assert.strictEqual(
+    transformJsx(
+      [
+        'function f() {',
+        "  var rn = require('react-native');",
+        '  return <rn.View />;',
+        '}',
+      ].join('\n'),
+    ),
+    [
+      'function f() {',
+      "  var _View = require('react-native/Libraries/Components/View/View').default;",
+      '  return <_View />;',
+      '}',
+    ].join('\n'),
+  );
+});
+
+test('does not reuse a name that is taken for a JSX tag', () => {
+  assert.strictEqual(
+    transformJsx(
+      [
+        'var _View = 1;',
+        "var rn = require('react-native');",
+        'module.exports = <rn.View />;',
+      ].join('\n'),
+    ),
+    [
+      'var _View = 1;',
+      "var _View2 = require('react-native/Libraries/Components/View/View').default;",
+      'module.exports = <_View2 />;',
+    ].join('\n'),
+  );
+});
+
+test('keeps the require() binding when a JSX tag cannot be rewritten', () => {
+  assert.strictEqual(
+    transformJsx(
+      [
+        "var rn = require('react-native');",
+        'module.exports = <rn.Unknown />;',
+      ].join('\n'),
+    ),
+    [
+      "var rn = require('react-native');",
+      'module.exports = <rn.Unknown />;',
+    ].join('\n'),
+  );
+  assert.strictEqual(
+    transformJsx(
+      [
+        "var rn = require('react-native');",
+        'module.exports = [<rn.View />, <rn.Unknown />];',
+      ].join('\n'),
+    ),
+    [
+      "var _View = require('react-native/Libraries/Components/View/View').default;",
+      "var rn = require('react-native');",
+      'module.exports = [<_View />, <rn.Unknown />];',
+    ].join('\n'),
+  );
+});
+
 test('rewrites two require() bindings of react-native', () => {
   assert.strictEqual(
     transform(

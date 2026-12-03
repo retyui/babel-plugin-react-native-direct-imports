@@ -354,8 +354,46 @@ module.exports = function reactNativeDirectImports(
     return true;
   };
 
+  // `<x.View>` -> the name `View`, anything else -> null
+  const jsxMemberName = (ref) => {
+    const { parentPath } = ref;
+    return parentPath.isJSXMemberExpression() &&
+      parentPath.node.object === ref.node
+      ? parentPath.node.property.name
+      : null;
+  };
+
+  // `<x.View>` ... `</x.View>` -> `<_View>` ... `</_View>`. A tag can't hold a
+  // `require()`, so `var _View = require(...)` goes where `x` was required, and
+  // both tags share it (`declared`). Returns `false` if the name can't be
+  // rewritten.
+  const replaceJsxMember = (ref, declaratorPath, state, pkg, declared) => {
+    const memberPath = ref.parentPath;
+    const name = jsxMemberName(ref);
+    let local = declared.get(name);
+
+    if (!local) {
+      const expression =
+        pkg === RN
+          ? buildDirectExpression(name)
+          : buildPackageExpression(pkg, name, state);
+      if (!expression) return false;
+
+      local = declaratorPath.scope.generateUidIdentifier(name);
+      declaratorPath
+        .getStatementParent()
+        .insertBefore(
+          t.variableDeclaration('var', [t.variableDeclarator(local, expression)]),
+        );
+      declared.set(name, local);
+    }
+
+    memberPath.replaceWith(t.jsxIdentifier(local.name));
+    return true;
+  };
+
   // var x = require('react-native');
-  // x.View; x.Platform.OS;
+  // x.View; x.Platform.OS; <x.View />
   const rewriteBinding = (declaratorPath, state) => {
     const { name } = declaratorPath.node.id;
     const binding = declaratorPath.scope.getBinding(name);
@@ -371,12 +409,15 @@ module.exports = function reactNativeDirectImports(
     }
 
     let rewroteAll = true;
+    const declared = new Map();
     for (const ref of binding.referencePaths) {
       const memberPath = ref.parentPath;
-      const rewritten =
-        memberPath.isMemberExpression() &&
-        memberPath.node.object === ref.node &&
-        replaceMember(memberPath, state);
+      const rewritten = memberPath.isJSXMemberExpression()
+        ? jsxMemberName(ref) !== null &&
+          replaceJsxMember(ref, declaratorPath, state, RN, declared)
+        : memberPath.isMemberExpression() &&
+          memberPath.node.object === ref.node &&
+          replaceMember(memberPath, state);
       if (!rewritten) rewroteAll = false;
     }
 
@@ -618,8 +659,19 @@ module.exports = function reactNativeDirectImports(
     }
 
     const members = [];
+    const jsxRefs = [];
     for (const ref of binding.referencePaths) {
       const memberPath = ref.parentPath;
+      if (memberPath.isJSXMemberExpression()) {
+        if (
+          jsxMemberName(ref) === null ||
+          !buildPackageExpression(pkg, jsxMemberName(ref), state)
+        ) {
+          return;
+        }
+        jsxRefs.push(ref);
+        continue;
+      }
       if (
         !memberPath.isMemberExpression() ||
         memberPath.node.object !== ref.node ||
@@ -633,6 +685,10 @@ module.exports = function reactNativeDirectImports(
 
     addSetupRequire(declaratorPath, state, pkg);
     for (const memberPath of members) replaceMember(memberPath, state, pkg);
+    const declared = new Map();
+    for (const ref of jsxRefs) {
+      replaceJsxMember(ref, declaratorPath, state, pkg, declared);
+    }
     declaratorPath.remove();
   };
 
