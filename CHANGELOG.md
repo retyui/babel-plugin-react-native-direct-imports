@@ -1,5 +1,11 @@
 # babel-plugin-react-native-direct-imports
 
+## 2.0.1
+
+### Patch Changes
+
+- [#14](https://github.com/retyui/babel-plugin-react-native-direct-imports/pull/14) [`ad27e2b`](https://github.com/retyui/babel-plugin-react-native-direct-imports/commit/ad27e2b6f68f6dccf7c9f2335f17a37e74207c00) Thanks [@retyui](https://github.com/retyui)! - Rewrite JSX member tags on a `require()` binding. Compiled CommonJS like `var react_native_1 = require('react-native'); <react_native_1.View />` kept the whole `require('react-native')` in the bundle, because a JSX tag is not a member expression. `<x.View>` is now rewritten to `<_View>` with `var _View = require('react-native/...')` where `x` was required, for `react-native` and every other listed package.
+
 ## 2.0.0
 
 ### Major Changes
