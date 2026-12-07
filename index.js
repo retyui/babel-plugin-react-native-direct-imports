@@ -484,6 +484,30 @@ module.exports = function reactNativeDirectImports(
     return true;
   };
 
+  // `import { NativeSyntheticEvent } from 'react-native'` in a Flow file is a
+  // type imported as a value. Flow strip types only removes `import type`, so
+  // this import would keep `react-native/index.js` in the bundle. Returns
+  // whether `spec` is a value import used only in Flow types
+  // (`(e: NativeSyntheticEvent<void>) => mixed`, `implements X`, ...).
+  const isFlowTypeOnly = (path, spec) => {
+    if (
+      !t.isImportSpecifier(spec) ||
+      spec.importKind === 'type' ||
+      spec.importKind === 'typeof'
+    ) {
+      return false;
+    }
+    const binding = path.scope.getBinding(spec.local.name);
+    return (
+      Boolean(binding) &&
+      binding.referencePaths.length > 0 &&
+      binding.referencePaths.every(
+        // `(X: T)` holds a value
+        (ref) => t.isFlow(ref.parent) && !t.isTypeCastExpression(ref.parent),
+      )
+    );
+  };
+
   // const { View, Text: RNText } = require('react-native');
   const rewritePattern = (declaratorPath) => {
     const { node } = declaratorPath;
@@ -938,6 +962,7 @@ module.exports = function reactNativeDirectImports(
 
         const kept = [];
         const direct = [];
+        let dropped = false;
 
         for (const spec of node.specifiers) {
           const declaration =
@@ -946,20 +971,27 @@ module.exports = function reactNativeDirectImports(
             buildDirect(nameOf(spec.imported), t.identifier(spec.local.name));
 
           if (!declaration) {
-            kept.push(spec);
+            if (isFlowTypeOnly(path, spec)) {
+              path.scope.removeBinding(spec.local.name);
+              dropped = true;
+            } else {
+              kept.push(spec);
+            }
             continue;
           }
 
           direct.push(declaration);
         }
 
-        if (direct.length === 0) return;
+        if (direct.length === 0 && !dropped) return;
 
         if (kept.length > 0) {
           node.specifiers = kept;
-          path.insertAfter(direct);
-        } else {
+          if (direct.length > 0) path.insertAfter(direct);
+        } else if (direct.length > 0) {
           path.replaceWithMultiple(direct);
+        } else {
+          path.remove();
         }
       },
 

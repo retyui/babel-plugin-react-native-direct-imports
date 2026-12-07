@@ -78,6 +78,52 @@ test('leaves unknown names on the original import', () => {
   );
 });
 
+const transformFlow = (code) =>
+  babel
+    .transformSync(code, {
+      plugins: [rn],
+      parserOpts: { plugins: ['flow'] },
+      babelrc: false,
+      configFile: false,
+    })
+    .code.replace(/"/g, "'");
+
+// @react-native-picker/picker/js/PickerAndroid.android.js
+test('drops names that are only used in Flow types', () => {
+  const code = transformFlow(
+    [
+      "import { findNodeHandle, NativeSyntheticEvent } from 'react-native';",
+      'type Props = { onBlur?: (e: NativeSyntheticEvent<void>) => mixed };',
+      'class C implements NativeSyntheticEvent {}',
+      'findNodeHandle(null);',
+    ].join('\n'),
+  );
+  assert.doesNotMatch(code, /from 'react-native'/);
+  assert.match(
+    code,
+    /const findNodeHandle = require\('react-native\/Libraries\/ReactNative\/RendererProxy'\)\.findNodeHandle;/,
+  );
+
+  assert.doesNotMatch(
+    transformFlow(
+      "import { NativeSyntheticEvent } from 'react-native';\ntype Props = { e: NativeSyntheticEvent<void> };",
+    ),
+    /import/,
+  );
+});
+
+test('keeps names used in Flow types that are also used as values', () => {
+  for (const usage of ['NativeSyntheticEvent;', 'const x = (NativeSyntheticEvent: any);']) {
+    assert.match(
+      transformFlow(
+        `import { NativeSyntheticEvent } from 'react-native';\ntype P = NativeSyntheticEvent<void>;\n${usage}`,
+      ),
+      /import \{ NativeSyntheticEvent \} from 'react-native';/,
+      usage,
+    );
+  }
+});
+
 test('does not add interop helpers with the CommonJS transform', () => {
   const { code } = babel.transformSync(
     "import { View, Platform } from 'react-native';\nexport const x = [View, Platform];",
