@@ -1,5 +1,11 @@
 # babel-plugin-react-native-direct-imports
 
+## 2.0.3
+
+### Patch Changes
+
+- [#18](https://github.com/retyui/babel-plugin-react-native-direct-imports/pull/18) [`3d0aa92`](https://github.com/retyui/babel-plugin-react-native-direct-imports/commit/3d0aa92f50e8d25470f8aa7795699d33f0dd6aa6) Thanks [@retyui](https://github.com/retyui)! - Drop `react-native` names that a Flow file imports as values but only uses in types. `import { NativeSyntheticEvent } from 'react-native'` in `@react-native-picker/picker` kept `react-native/index.js` in the bundle: the name isn't in the map, and Flow strip types only removes `import type`. A name that is only used in Flow types is now removed from the import, and the import is removed when nothing is left.
+
 ## 2.0.2
 
 ### Patch Changes
