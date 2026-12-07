@@ -1,0 +1,8 @@
+{
+  "repo": "reactive-resume/reactive-resume",
+  "ref": "649d04bc5e832822f12f6603e1c0ca8187254ea3",
+  "appDir": "apps/mobile",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.ts"
+}

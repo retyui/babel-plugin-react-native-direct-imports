@@ -1,0 +1,10 @@
+{
+  "repo": "kortix-ai/CompanyOS",
+  "ref": "e6cbf4451e06b296005985869fc837284f2802cd",
+  "appDir": "apps/mobile",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "node_modules/expo-router/entry.js",
+  "preBundle": "cd apps/mobile && cp .env.example .env && npx patch-package",
+  "broken": "plugin: throws on `import * as RN from 'react-native'` in app source apps/mobile/components/kortix/sheet-parts.tsx (baseline builds fine)"
+}

@@ -1,0 +1,11 @@
+{
+  "repo": "mrzmyr/pixy-mood-tracker-app",
+  "ref": "bc99a3b567ef5d2d7715e3a30336e5cfaf626ca2",
+  "appDir": ".",
+  "install": "bun install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "node_modules/expo-router/entry.js",
+  "env": {
+    "EXPO_PUBLIC_APP_VARIANT": "production"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "repo": "pagopa/io-app",
+  "ref": "73308ed7e50e201fc40250a090f90c4e14b9f860",
+  "appDir": "apps/main-app",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.js",
+  "preBundle": "pnpm nx run @io-app/api-types:generate",
+  "broken": "install: root devDependency @pagopa/oxlint-config (gh:0.0.5) is only on npm.pkg.github.com and needs an auth token (their CI uses NODE_AUTH_TOKEN=github.token); 401 without it"
+}

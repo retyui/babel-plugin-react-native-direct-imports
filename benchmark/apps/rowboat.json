@@ -1,0 +1,12 @@
+{
+  "repo": "rowboatlabs/rowboat",
+  "ref": "169ca1dd42840bcbf8391c87d3b087719ab2df8c",
+  "appDir": "apps/x/apps/mobile",
+  "install": "cd apps/harbor && pnpm install --frozen-lockfile --filter ./packages/protocol --filter ./packages/agent-runtime && cd ../x && pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "node_modules/expo-router/entry.js",
+  "env": {
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1"
+  },
+  "preBundle": "cd apps/harbor && pnpm --filter ./packages/protocol --filter ./packages/agent-runtime run build && cd ../x && pnpm --filter @x/shared --filter @x/spaces-client --filter @x/client run build"
+}

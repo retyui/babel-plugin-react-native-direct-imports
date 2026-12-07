@@ -1,0 +1,8 @@
+{
+  "repo": "RocketChat/Rocket.Chat.ReactNative",
+  "ref": "86034952d66a7ba65f3f67f9a8577171ff928a75",
+  "appDir": ".",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "react-native",
+  "entry": "index.js"
+}

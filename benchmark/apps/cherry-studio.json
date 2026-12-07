@@ -1,0 +1,8 @@
+{
+  "repo": "CherryHQ/cherry-studio-app",
+  "ref": "bb99ef9405a9d2b1484427d3ad7bdd7732b8246c",
+  "appDir": ".",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.ts"
+}

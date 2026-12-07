@@ -1,0 +1,8 @@
+{
+  "repo": "MissingCore/Music",
+  "ref": "4670273eb17bc7d65ad6b5be8fd2b8aca715e5ab",
+  "appDir": "mobile",
+  "install": "mkdir -p .yarn-shim && corepack enable --install-directory .yarn-shim yarn && cd mobile && PATH=\"$PWD/../.yarn-shim:$PATH\" pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.ts"
+}
