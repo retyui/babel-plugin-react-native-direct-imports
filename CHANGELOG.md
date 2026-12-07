@@ -1,5 +1,11 @@
 # babel-plugin-react-native-direct-imports
 
+## 2.0.2
+
+### Patch Changes
+
+- [#16](https://github.com/retyui/babel-plugin-react-native-direct-imports/pull/16) [`f674b12`](https://github.com/retyui/babel-plugin-react-native-direct-imports/commit/f674b12ef3cb52bc4eb1a154eb77b21ee0b95d69) Thanks [@retyui](https://github.com/retyui)! - Rewrite the `react-native` namespace import of `@legendapp/list`. Its `react-native.mjs` has `import * as ReactNative from 'react-native'`, which failed the build, and only reads `ReactNative.unstable_batchedUpdates`. In files under `node_modules/@legendapp/list/`, a namespace import whose usages all read a known name is now rewritten to direct `require()`s and removed. `unstable_batchedUpdates` is required from `RendererProxy` before React Native 0.86, and inlined as `(fn, bookkeeping) => fn(bookkeeping)` from 0.86. Namespace imports anywhere else still fail the build.
+
 ## 2.0.1
 
 ### Patch Changes
