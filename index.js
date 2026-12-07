@@ -83,6 +83,12 @@ const { createPackageResolver, findPackageRoot } = require('./resolve-package');
 
 const RN = 'react-native';
 
+// `import * as ... from 'react-native'` is only rewritten in these files, and
+// fails the build anywhere else. `@legendapp/list/react-native.mjs` has
+// `import * as ReactNative from 'react-native'` and only reads
+// `ReactNative.unstable_batchedUpdates`.
+const NAMESPACE_IMPORT_FILES = /[\\/]node_modules[\\/]@legendapp[\\/]list[\\/]/;
+
 let warnedBatchedUpdates = false;
 
 const compareVersions = (a, b) => {
@@ -250,6 +256,12 @@ module.exports = function reactNativeDirectImports(
     const [modulePath, exportName] = entry;
     return buildRequire(`${RN}/${modulePath}`, exportName);
   };
+
+  // Whether `buildDirectExpression` knows `importedName`. Unlike it, this has
+  // no side effects (no `unstable_batchedUpdates` warning).
+  const hasDirectExpression = (importedName) =>
+    importedName === 'unstable_batchedUpdates' ||
+    Boolean(rnMap()[importedName]);
 
   // Returns the `require()` declaration for a name from `react-native`, or
   // `null` if the name is not in the map.
@@ -437,6 +449,39 @@ module.exports = function reactNativeDirectImports(
     }
 
     if (rewroteAll) declaratorPath.remove();
+  };
+
+  // import * as RN from 'react-native';
+  // RN.View; RN.Platform.OS; RN.unstable_batchedUpdates;
+  //
+  // Only in `NAMESPACE_IMPORT_FILES`. All or nothing: the namespace would load
+  // the whole barrel, so when a usage can't be rewritten (`fn(RN)`,
+  // `RN.Unknown`, `RN.View = ...`, `<RN.View />`) nothing is touched and
+  // `false` is returned. Otherwise the usages become direct `require()`s and
+  // the namespace specifier is removed.
+  const rewriteNamespaceImport = (specifierPath, state) => {
+    if (!NAMESPACE_IMPORT_FILES.test(state.filename || '')) return false;
+
+    const binding = specifierPath.scope.getBinding(specifierPath.node.local.name);
+    if (!binding || binding.referencePaths.length === 0) return false;
+
+    const members = [];
+    for (const ref of binding.referencePaths) {
+      const memberPath = ref.parentPath;
+      if (
+        !memberPath.isMemberExpression() ||
+        memberPath.node.object !== ref.node ||
+        isMutation(memberPath) ||
+        !hasDirectExpression(memberName(memberPath.node))
+      ) {
+        return false;
+      }
+      members.push(memberPath);
+    }
+
+    for (const memberPath of members) replaceMember(memberPath, state);
+    specifierPath.remove();
+    return true;
   };
 
   // const { View, Text: RNText } = require('react-native');
@@ -876,12 +921,19 @@ module.exports = function reactNativeDirectImports(
         }
         if (!REWRITE_RN || node.source.value !== RN || node.importKind === 'type') return;
 
-        if (
-          node.specifiers.some((spec) => t.isImportNamespaceSpecifier(spec))
-        ) {
-          throw path.buildCodeFrameError(
-            "`import * as ... from 'react-native'` is not allowed, use named imports instead: `import { View } from 'react-native'`",
-          );
+        const namespacePath = path
+          .get('specifiers')
+          .find((spec) => spec.isImportNamespaceSpecifier());
+        if (namespacePath) {
+          if (!rewriteNamespaceImport(namespacePath, state)) {
+            throw path.buildCodeFrameError(
+              "`import * as ... from 'react-native'` is not allowed, use named imports instead: `import { View } from 'react-native'`",
+            );
+          }
+          if (node.specifiers.length === 0) {
+            path.remove();
+            return;
+          }
         }
 
         const kept = [];

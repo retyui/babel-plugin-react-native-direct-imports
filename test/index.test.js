@@ -116,6 +116,57 @@ test('throws on namespace import of react-native', () => {
   );
 });
 
+// Compiles `code` as `@legendapp/list/react-native.mjs` in a project with
+// `react-native` `version` installed (none when `version` is null).
+const transformInLegendList = (version, code) =>
+  withReactNative(version, (filename) =>
+    transformAt(
+      require('node:path').join(
+        filename,
+        '../node_modules/@legendapp/list/react-native.mjs',
+      ),
+      code,
+    ),
+  );
+
+const legendListCode = [
+  "import * as ReactNative from 'react-native';",
+  'var unstableBatchedUpdates = ReactNative.unstable_batchedUpdates;',
+].join('\n');
+
+test('rewrites the namespace import of @legendapp/list by react-native version', () => {
+  assert.strictEqual(
+    transformInLegendList(null, legendListCode),
+    'var unstableBatchedUpdates = (fn, bookkeeping) => fn(bookkeeping);',
+  );
+  assert.strictEqual(
+    transformInLegendList('0.85.3', legendListCode),
+    'var unstableBatchedUpdates = require("react-native/Libraries/ReactNative/RendererProxy").unstable_batchedUpdates;',
+  );
+});
+
+test('throws on a namespace import outside @legendapp/list', () => {
+  assert.throws(() => transform(legendListCode), /is not allowed/);
+  assert.throws(
+    () => withReactNative(null, (filename) => transformAt(filename, legendListCode)),
+    /is not allowed/,
+  );
+});
+
+test('throws on a namespace import in @legendapp/list that cannot be rewritten', () => {
+  for (const usage of ['fn(RN);', 'RN.Unknown;', 'RN.View = null;']) {
+    assert.throws(
+      () =>
+        transformInLegendList(
+          null,
+          `import * as RN from 'react-native';\nRN.Text;\n${usage}`,
+        ),
+      /is not allowed/,
+      usage,
+    );
+  }
+});
+
 test('uses the map of the installed version', () => {
   withReactNative('0.87.1', (filename) => {
     assert.match(

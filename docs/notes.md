@@ -10,6 +10,7 @@ This applies when `react-native` is listed in [`packages`](./options.md#packages
 - Unknown names and type-only imports are left as they are.
 - `Platform` stays a local `Platform` variable, so Metro's `Platform.OS` / `Platform.select` inlining keeps working. This doesn't work for aliases like `Platform as P`.
 - `import * as RN from 'react-native'` fails the build. So does `module.exports = require('react-native')`, unless [`onModuleReexport`](./options.md#onmodulereexport) says otherwise.
+- The one exception is [`@legendapp/list`](https://github.com/LegendApp/legend-list). Its `react-native.mjs` has `import * as ReactNative from 'react-native'` and only reads `ReactNative.unstable_batchedUpdates`. In files of that package, the usages become direct `require()`s and the import is removed, as long as every usage reads a known name.
 - The generated paths point to React Native internals. That is why there is a map per version.
 
 ## Why `require()` and not `import`?
