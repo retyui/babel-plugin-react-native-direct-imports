@@ -1,0 +1,8 @@
+{
+  "repo": "BlueWallet/BlueWallet",
+  "ref": "7e088c2c31e1e54eef181a92b48fe2cd139b048f",
+  "appDir": ".",
+  "install": "npm ci --no-audit --no-fund",
+  "bundler": "react-native",
+  "entry": "index.js"
+}

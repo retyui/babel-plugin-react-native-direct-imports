@@ -1,0 +1,9 @@
+{
+  "repo": "standardnotes/app",
+  "ref": "9cd8ddcf6aca08cca504310ad3b3aa144dc93079",
+  "appDir": "packages/mobile",
+  "install": "yarn install --immutable",
+  "bundler": "react-native",
+  "entry": "index.js",
+  "preBundle": "yarn build:snjs"
+}

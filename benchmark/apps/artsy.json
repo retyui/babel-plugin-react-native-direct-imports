@@ -1,0 +1,10 @@
+{
+  "repo": "artsy/eigen",
+  "ref": "1a928e662193ed6e00342dece1a00fd3b5dbbb0b",
+  "appDir": ".",
+  "install": "yarn install --immutable --mode=skip-build",
+  "bundler": "expo",
+  "entry": "index.js",
+  "preBundle": "cp keys.example.json keys.shared.json && cp metaflags.example.json metaflags.json && ./scripts/setup/update-echo && yarn relay",
+  "broken": "plugin: TypeError \"Cannot read properties of null (reading 'end')\" in node_modules/react-native-get-random-values/index.js: destructured require(react-native) rewrite leaves a stale scope binding that babel-plugin-polyfill-regenerator (babel-preset-expo hermes profile) evaluates (baseline builds fine)"
+}

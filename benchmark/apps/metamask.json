@@ -1,0 +1,15 @@
+{
+  "repo": "MetaMask/metamask-mobile",
+  "ref": "d2794c6e6ed039d4ea0cab92e6a82bce1cb65870",
+  "appDir": ".",
+  "install": "yarn install --immutable",
+  "bundler": "expo",
+  "entry": "index.js",
+  "env": {
+    "METAMASK_BUILD_TYPE": "main",
+    "METAMASK_ENVIRONMENT": "production",
+    "npm_config_force": "true"
+  },
+  "preBundle": "cp .js.env.example .js.env && ./scripts/build-inpage-bridge.sh && yarn patch-package --error-on-fail && mkdir -p app/util/termsOfUse && echo 'export default \"\";' > app/util/termsOfUse/termsOfUseContent.ts",
+  "broken": "harness: app babelTransformerPath (metro.transform.js) drops Metro `plugins` arg, so the plugin is never applied (all 3 bundles byte-identical)"
+}

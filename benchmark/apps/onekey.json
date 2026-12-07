@@ -1,0 +1,15 @@
+{
+  "repo": "OneKeyHQ/app-monorepo",
+  "ref": "4f346f81bf3cdb9cd92acb7d938c8ead5969eba8",
+  "appDir": "apps/mobile",
+  "install": "yarn install --immutable",
+  "bundler": "expo",
+  "entry": "index.ts",
+  "env": {
+    "ENABLE_NATIVE_BACKGROUND_THREAD": "true",
+    "SENTRY_DISABLE_AUTO_UPLOAD": "true",
+    "NODE_OPTIONS": "--max-old-space-size=8192",
+    "ONEKEY_MODULE_ID_REGISTRY_STRICT": "false"
+  },
+  "preBundle": "sed -i.bak -e \"s/module.exports.transform = async ({ src, filename, options }) => {/module.exports.transform = async (args) => { const { src, filename, options } = args;/\" -e \"s/return upstreamTransformer.transform({ src, filename, options });/return upstreamTransformer.transform(args);/\" apps/mobile/svgx-transformer.js"
+}

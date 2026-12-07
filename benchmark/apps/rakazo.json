@@ -1,0 +1,8 @@
+{
+  "repo": "elie222/rakazo",
+  "ref": "dae67b0907017c81f01e20d8730a6eb111e3e9a9",
+  "appDir": "apps/mobile",
+  "install": "pnpm install --frozen-lockfile --config.engine-strict=false",
+  "bundler": "expo",
+  "entry": "index.ts"
+}

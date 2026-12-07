@@ -1,0 +1,9 @@
+{
+  "repo": "mattermost/mattermost-mobile",
+  "ref": "52c4c85eb3b123e7b1b25c83945456b2b05d4f55",
+  "appDir": ".",
+  "install": "npm ci --no-audit --no-fund --ignore-scripts --engine-strict=false && npx patch-package",
+  "bundler": "react-native",
+  "entry": "index.tsx",
+  "preBundle": "node scripts/generate-assets.js > /dev/null && node scripts/generate-compass-glyph-map.mjs"
+}

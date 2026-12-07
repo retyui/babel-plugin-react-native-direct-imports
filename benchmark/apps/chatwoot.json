@@ -1,0 +1,13 @@
+{
+  "repo": "chatwoot/chatwoot-mobile-app",
+  "ref": "dd57dc32e97504a6be54b11133f7fb068ac49ed0",
+  "appDir": ".",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "node_modules/expo/AppEntry.js",
+  "env": {
+    "EXPO_PUBLIC_CHATWOOT_BASE_URL": "https://app.chatwoot.com",
+    "EXPO_PUBLIC_MINIMUM_CHATWOOT_VERSION": "4.1.0",
+    "EXPO_STORYBOOK_ENABLED": "false"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "repo": "off-grid-ai/OGAM",
+  "ref": "697496ef4b7f896f9addb2cd1ed6fc89e9761c5b",
+  "appDir": ".",
+  "install": "npm ci --no-audit --no-fund",
+  "bundler": "react-native",
+  "entry": "index.js",
+  "broken": "depends on the private sibling repo off-grid-ai/shared (package.json file:../shared/packages/* and metro.config.js aliases to their built dist/); not clonable without a token"
+}

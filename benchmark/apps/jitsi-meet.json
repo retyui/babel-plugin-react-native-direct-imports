@@ -1,0 +1,9 @@
+{
+  "repo": "jitsi/jitsi-meet",
+  "ref": "f1fa2295bfaba55679250a98f4b537b7ada12b69",
+  "appDir": ".",
+  "install": "npm ci --no-audit --no-fund",
+  "bundler": "react-native",
+  "entry": "index.android.js",
+  "preBundle": "sed -i.bak -e \"s/module.exports.transform = async ({ src, filename, options }) => {/module.exports.transform = async (args) => { const { src, filename, options } = args;/\" -e \"s/return upstreamTransformer.transform({ src, filename, options });/return upstreamTransformer.transform(args);/\" node_modules/react-native-svg-transformer/index.js"
+}

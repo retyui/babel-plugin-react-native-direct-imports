@@ -1,0 +1,8 @@
+{
+  "repo": "Expensify/App",
+  "ref": "33c3234f6e3b2e3788c76b3636226b0bbd7ecef3",
+  "appDir": ".",
+  "install": "npm install --no-audit --no-fund --engine-strict=false",
+  "bundler": "react-native",
+  "entry": "index.js"
+}

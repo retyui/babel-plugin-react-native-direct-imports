@@ -1,0 +1,8 @@
+{
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "ref": "3ba4a526b325b2a68a23d30662fa126f67146020",
+  "appDir": "packages/mobile",
+  "install": "cd packages/mobile && npm ci --no-audit --no-fund",
+  "bundler": "expo",
+  "entry": "node_modules/expo-router/entry.js"
+}

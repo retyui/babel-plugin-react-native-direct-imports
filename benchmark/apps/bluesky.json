@@ -1,0 +1,13 @@
+{
+  "repo": "bluesky-social/social-app",
+  "ref": "2d795887199711e0497721a37940d51ea6976952",
+  "appDir": ".",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.ts",
+  "env": {
+    "EXPO_PUBLIC_ENV": "production",
+    "npm_config_force": "true"
+  },
+  "preBundle": "pnpm intl:compile && printf \"module.exports = require('./metro.config.ts').default;\\n\" > metro.config.js"
+}

@@ -1,0 +1,12 @@
+{
+  "repo": "makecindy/cindy",
+  "ref": "4d5da845e0cc4e22dae3777500a1c2ae7a00457d",
+  "appDir": "apps/mobile",
+  "install": "pnpm install --frozen-lockfile --ignore-scripts",
+  "bundler": "expo",
+  "entry": "index.js",
+  "env": {
+    "EXPO_PUBLIC_CINDY_AUTH_REGION": "global"
+  },
+  "broken": "plugin: apps/mobile/src/hooks/useReduceMotion.ts (and useScreenReaderEnabled.ts) use `import * as RN from 'react-native'`, which the plugin rejects by design (\"`import * as ... from 'react-native'` is not allowed\"); baseline builds fine"
+}
