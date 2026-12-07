@@ -1,0 +1,11 @@
+{
+  "repo": "keybase/client",
+  "ref": "59b24b9c83f08c1f4f9fe0d0309f419654f9b736",
+  "appDir": "shared",
+  "install": "cd shared && yarn install --frozen-lockfile --ignore-engines",
+  "bundler": "expo",
+  "entry": "index.android.js",
+  "env": {
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1"
+  }
+}

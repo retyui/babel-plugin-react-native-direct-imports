@@ -1,0 +1,9 @@
+{
+  "repo": "linkwarden/linkwarden",
+  "ref": "a244b74bc31e9fdba3ec5c9c760d7fb05d732292",
+  "appDir": "apps/mobile",
+  "install": "corepack yarn install --immutable --mode=skip-build",
+  "bundler": "expo",
+  "entry": "../../node_modules/expo-router/entry.js",
+  "preBundle": "corepack yarn patch-package"
+}

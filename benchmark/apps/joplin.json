@@ -1,0 +1,11 @@
+{
+  "repo": "laurent22/joplin",
+  "ref": "00e31b7a969a1c67b948a90cf3712d036522ea02",
+  "appDir": "packages/app-mobile",
+  "install": "yarn install --immutable",
+  "bundler": "react-native",
+  "entry": "packages/app-mobile/index.js",
+  "env": {
+    "SKIP_ONENOTE_CONVERTER_BUILD": "1"
+  }
+}

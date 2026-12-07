@@ -1,0 +1,12 @@
+{
+  "repo": "karakeep-app/karakeep",
+  "ref": "7e5d87b0fb374492f11983385f5d2826f45cbf48",
+  "appDir": "apps/mobile",
+  "install": "pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.ts",
+  "env": {
+    "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+  },
+  "broken": "harness: Expo DOM component (web) bundle is serialized after the Android one and overwrites the stats JSON, so compare-*.json describe the DOM bundle; Android bundleBytes in summary.json are valid"
+}

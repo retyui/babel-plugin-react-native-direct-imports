@@ -1,0 +1,8 @@
+{
+  "repo": "dongdongbh/Mindwtr",
+  "ref": "ca9ee4c60d1e618a5b4ca40bac9bf542a2843a70",
+  "appDir": "apps/mobile",
+  "install": "npx -y bun@1.4.4 install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "apps/mobile/index.js"
+}

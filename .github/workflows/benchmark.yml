@@ -1,0 +1,105 @@
+name: Benchmark
+
+# Builds real open-source apps (benchmark/apps/*.json) with Metro three times:
+# without the plugin, with `packages: ['react-native']`, and with every
+# supported package the app has installed. The `bundle-size-report` artifact
+# has index.html (summary) and one react-native-bundle-discovery HTML report
+# per app and variant (Compare tab = against the build without the plugin).
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: Comma-separated app names from benchmark/apps/ (empty = all)
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    name: Apps
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.apps.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: apps
+        env:
+          ONLY: ${{ inputs.apps }}
+        run: |
+          node -e '
+            const only = (process.env.ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const fs = require("fs");
+            // Apps marked `"broken": "<reason>"` are skipped unless asked for by name.
+            const all = fs.readdirSync("benchmark/apps").filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
+            const names = all.filter((n) => !JSON.parse(fs.readFileSync(`benchmark/apps/${n}.json`, "utf8")).broken);
+            const unknown = only.filter((n) => !all.includes(n));
+            if (unknown.length) { console.error(`Unknown apps: ${unknown}`); process.exit(1); }
+            const picked = only.length ? only : names;
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `apps=${JSON.stringify(picked)}\n`);
+          '
+
+  app:
+    name: ${{ matrix.app }}
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.setup.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Package managers used by the apps (corepack picks yarn/pnpm from their packageManager field).
+      - run: corepack enable
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build bundles
+        run: node benchmark/run.mjs "${{ matrix.app }}" --work "$RUNNER_TEMP/bench" --out benchmark-results
+
+      - name: Job summary
+        run: cat benchmark-results/${{ matrix.app }}/compare-*.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-${{ matrix.app }}
+          path: benchmark-results
+          retention-days: 7
+
+  report:
+    name: Report
+    needs: app
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: app-*
+          path: benchmark-results
+          merge-multiple: true
+
+      - run: node benchmark/report.mjs benchmark-results >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bundle-size-report
+          path: benchmark-results
+          retention-days: 30

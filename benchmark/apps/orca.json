@@ -1,0 +1,8 @@
+{
+  "repo": "stablyai/orca",
+  "ref": "88fe75209cbf07a1299a75bce43a18e1dbdb9d0b",
+  "appDir": "mobile",
+  "install": "cd mobile && pnpm install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "index.js"
+}

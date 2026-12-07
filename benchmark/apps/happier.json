@@ -1,0 +1,14 @@
+{
+  "repo": "happier-dev/happier",
+  "ref": "8b2df2ce7f9ba571dea6c2797a99d7530f258490",
+  "appDir": "apps/ui",
+  "install": "yarn install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "apps/ui/index.ts",
+  "env": {
+    "APP_ENV": "production",
+    "EXPO_UNSTABLE_WEB_MODAL": "1",
+    "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+  },
+  "preBundle": "sed -i.bak \"s#(?!ui\\\\[#(?!happier[\\\\\\\\/]|ui[#\" apps/ui/metro.config.js* && cd apps/ui && yarn -s ensure:workspace:built"
+}

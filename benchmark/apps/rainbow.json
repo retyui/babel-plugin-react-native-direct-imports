@@ -1,0 +1,9 @@
+{
+  "repo": "rainbow-me/rainbow",
+  "ref": "e5ee9401402a7bbd81c847753f9d3bcac44d8411",
+  "appDir": ".",
+  "install": "yarn install --immutable",
+  "bundler": "react-native",
+  "entry": "index.js",
+  "preBundle": "cp .env.example .env && cd src/graphql && yarn install && yarn codegen && cd ../.. && METADATA_BASE_URL=https://metadata.p.rainbow.me yarn fetch:networks"
+}

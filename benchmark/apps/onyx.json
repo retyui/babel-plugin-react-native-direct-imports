@@ -1,0 +1,11 @@
+{
+  "repo": "onyx-dot-app/onyx",
+  "ref": "b6b6ff839a53c69ffd39ed682f0a0f382207a3f0",
+  "appDir": "mobile",
+  "install": "(cd web/lib/shared && bun install && bun run build) && cd mobile && bun install --frozen-lockfile",
+  "bundler": "expo",
+  "entry": "node_modules/expo-router/entry.js",
+  "env": {
+    "EXPO_PUBLIC_API_URL": "http://localhost:8080"
+  }
+}
